@@ -11,10 +11,13 @@ module.exports = {
     ],
     link: [
       { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-      { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,700&amp;subset=cyrillic' },
-      { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css?family=Quicksand:300&amp;subset=cyrillic' }
+      { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css?family=Lato' },
+      { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css?family=Muli:700,800' }
     ]
   },
+  css: [
+    { src: 'flexboxgrid2/flexboxgrid2.css', lang: 'css' }
+  ],
   /*
   ** Customize the progress bar color
   */
