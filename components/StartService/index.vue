@@ -29,7 +29,6 @@ export default {
 
 <style scoped>
 .wrapper {
-  display: flex;
   margin: 4rem 1rem;
 }
 

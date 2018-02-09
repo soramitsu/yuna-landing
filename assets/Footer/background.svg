@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1020px" height="594px" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 48.2 (47327) - http://www.bohemiancoding.com/sketch -->
+    <title>Artboard 2</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <linearGradient x1="89250.6399%" y1="40395%" x2="81632.471%" y2="54495%" id="linearGradient-1">
+            <stop stop-color="#DB22E2" offset="0%"></stop>
+            <stop stop-color="#AD23E2" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="54.7893462%" y1="25.8755556%" x2="47.5472155%" y2="69.7466667%" id="linearGradient-2">
+            <stop stop-color="#D932DF" offset="0%"></stop>
+            <stop stop-color="#AC32DF" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="-149984%" y1="-373434%" x2="-133084%" y2="-373434%" id="linearGradient-3">
+            <stop stop-color="#DB22E2" offset="0%"></stop>
+            <stop stop-color="#AD23E2" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="-133084%" y1="-395634%" x2="-108584%" y2="-395634%" id="linearGradient-4">
+            <stop stop-color="#DB22E2" offset="0%"></stop>
+            <stop stop-color="#AD23E2" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="-145484%" y1="-401534%" x2="-120284%" y2="-401534%" id="linearGradient-5">
+            <stop stop-color="#DB22E2" offset="0%"></stop>
+            <stop stop-color="#AD23E2" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="-156184%" y1="-428034%" x2="-140684%" y2="-428034%" id="linearGradient-6">
+            <stop stop-color="#DB22E2" offset="0%"></stop>
+            <stop stop-color="#AD23E2" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="-131784%" y1="-426434%" x2="-104984%" y2="-426434%" id="linearGradient-7">
+            <stop stop-color="#DB22E2" offset="0%"></stop>
+            <stop stop-color="#AD23E2" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="-107984%" y1="-404373%" x2="-107984%" y2="-398797%" id="linearGradient-8">
+            <stop stop-color="#DB22E2" offset="0%"></stop>
+            <stop stop-color="#AD23E2" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="-119649%" y1="-144126%" x2="-112749%" y2="-143374.98%" id="linearGradient-9">
+            <stop stop-color="#DB22E2" offset="0%"></stop>
+            <stop stop-color="#AD23E2" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="-34725.9665%" y1="-498685%" x2="-33107.7607%" y2="-497149%" id="linearGradient-10">
+            <stop stop-color="#DB22E2" offset="0%"></stop>
+            <stop stop-color="#AD23E2" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="50800%" y1="61900%" x2="50800%" y2="44400%" id="linearGradient-11">
+            <stop stop-color="#DB22E2" offset="0%"></stop>
+            <stop stop-color="#AD23E2" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Artboard-2" fill-rule="nonzero">
+            <g id="footer-bg" transform="translate(-54.000000, -19.000000)">
+                <rect id="Rectangle-path" fill="#AD23E2" x="54" y="19" width="1020" height="594"></rect>
+                <polygon id="Shape" fill="url(#linearGradient-1)" opacity="0.5" style="mix-blend-mode: overlay;" points="1073 268 714 444 854 613 1073 613"></polygon>
+                <g id="Group" opacity="0.5" style="mix-blend-mode: overlay;" transform="translate(714.000000, 219.000000)" fill="url(#linearGradient-2)">
+                    <polygon id="Shape" style="mix-blend-mode: screen;" points="193 0 81 17 0 225 413 22"></polygon>
+                </g>
+                <g id="Group" opacity="0.5" style="mix-blend-mode: overlay;" transform="translate(907.000000, 0.000000)" fill="#AE32E1">
+                    <polygon id="Shape" style="mix-blend-mode: overlay;" points="0 219 220 241 241 168 195 0"></polygon>
+                </g>
+                <polygon id="Shape" fill="url(#linearGradient-3)" opacity="0.5" style="mix-blend-mode: overlay;" points="670 444 529 613 854 613 714 444"></polygon>
+                <polygon id="Shape" fill="url(#linearGradient-4)" opacity="0.797271286" style="mix-blend-mode: overlay;" points="425 232 269 316 670 444 655 199"></polygon>
+                <polygon id="Shape" fill="url(#linearGradient-5)" opacity="0.5" style="mix-blend-mode: overlay;" points="269 316 151 520 346 568 670 444"></polygon>
+                <polygon id="Shape" fill="url(#linearGradient-6)" opacity="0.5" style="mix-blend-mode: overlay;" points="39 522 39 675 252 620 150 520"></polygon>
+                <polygon id="Shape" fill="url(#linearGradient-7)" opacity="0.5" style="mix-blend-mode: overlay;" points="54 163 54 431 269 316"></polygon>
+                <polygon id="Shape" fill="url(#linearGradient-8)" opacity="0.5" style="mix-blend-mode: overlay;" points="269 316 425 232 408 110 275 70"></polygon>
+                <polygon id="Shape" fill="#AE32E1" opacity="0.5" style="mix-blend-mode: overlay;" points="782 72 907 219 1102 0 733 20"></polygon>
+                <polygon id="Shape" fill="#662D91" opacity="0.5" style="mix-blend-mode: overlay;" points="549 0 408 110 275 70 375 20"></polygon>
+                <polygon id="Shape" fill="url(#linearGradient-9)" opacity="0.315896739" style="mix-blend-mode: overlay;" points="670 444 714 444 795 236 655 199"></polygon>
+                <polygon id="Shape" fill="url(#linearGradient-10)" opacity="0.5" style="mix-blend-mode: overlay;" points="0 44 54 163 275 70 47 0"></polygon>
+                <polygon id="Shape" fill="url(#linearGradient-11)" style="mix-blend-mode: overlay;" points="346 568 353 614 514 619 529 613 670 444"></polygon>
+            </g>
+        </g>
+    </g>
+</svg>

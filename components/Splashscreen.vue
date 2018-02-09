@@ -13,15 +13,22 @@
             <p>YUNA will prove you are yourself.</p>
             <p>It can help startdash when you want to use a service</p>
           </div>
-          <div class="buttons-wrapper">
-            <a class="button"><img src="~/assets/BadgeAppstore.svg" /></a>
-            <a class="button"><img src="~/assets/BadgeGoogleplay.svg" /></a>
-          </div>
+          <store-buttons />
         </div>
       </div>
     </div>
   </section>
 </template>
+
+<script>
+import StoreButtons from '~/components/common/StoreButtons.vue'
+
+export default {
+  components: {
+    StoreButtons
+  }
+}
+</script>
 
 <style scoped>
 .wrapper {
@@ -42,15 +49,5 @@
 .title {
   color: #B132E4;
   line-height: 1;
-}
-
-.button {
-  display: inline-block;
-  margin-bottom: 1rem;
-  margin-right: 1rem;
-}
-
-.button+.button {
-  margin-right: 0;
 }
 </style>

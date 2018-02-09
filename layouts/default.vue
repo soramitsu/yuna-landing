@@ -24,4 +24,13 @@ html {
 h1, h2, h3, h4, h5, h6 {
   font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
+
+a {
+  cursor: pointer;
+  transition: opacity 0.15s ease-out;
+}
+
+a:hover {
+  opacity: 0.7;
+}
 </style>
