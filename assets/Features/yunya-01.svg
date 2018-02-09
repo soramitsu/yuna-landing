@@ -39,10 +39,11 @@
         </linearGradient>
         <linearGradient x1="8.91241386%" y1="12.7859293%" x2="57.1500787%" y2="69.9585721%" id="linearGradient-10">
             <stop stop-color="#FFFFE0" offset="0%"></stop>
+            <stop stop-color="#FFBCD2" offset="57.9347352%"></stop>
             <stop stop-color="#FF8CC7" offset="100%"></stop>
         </linearGradient>
         <linearGradient x1="16361%" y1="23908%" x2="16361%" y2="26804%" id="linearGradient-11">
-            <stop stop-color="#FFFFE0" offset="0%"></stop>
+            <stop stop-color="#DADA2C" offset="0%"></stop>
             <stop stop-color="#FF8CC7" offset="100%"></stop>
         </linearGradient>
         <linearGradient x1="14.504126%" y1="40.6186361%" x2="118.855235%" y2="55.2167817%" id="linearGradient-12">
@@ -140,65 +141,65 @@
             <path d="M132.07,236.72 L132.07,386.78 C132.07,394.219276 126.039276,400.25 118.6,400.25 L52.33,400.25 C44.89463,400.24448 38.869998,394.215372 38.87,386.78 L38.87,236.72 C38.869998,229.284628 44.89463,223.25552 52.33,223.25 L118.6,223.25 C126.039276,223.25 132.07,229.280724 132.07,236.72 Z" id="Shape" fill="#FFFFFF"></path>
             <path d="M44.79,246.69 L44.79,377.35 L126.14,377.35 L126.14,246.69 L44.79,246.69 Z M85.41,381.22 C81.5440068,381.22 78.41,384.354007 78.41,388.22 C78.41,392.085993 81.5440068,395.22 85.41,395.22 C89.2759932,395.22 92.41,392.085993 92.41,388.22 C92.41,384.354007 89.2759932,381.22 85.41,381.22 Z" id="Shape" fill="#F2F2F2"></path>
             <rect id="Rectangle-path" fill="url(#linearGradient-6)" fill-rule="nonzero" transform="translate(85.865000, 311.975000) rotate(180.000000) translate(-85.865000, -311.975000) " x="45.21" y="246.66" width="81.31" height="130.63"></rect>
-            <g id="Group" transform="translate(40.000000, 339.000000)" fill-rule="nonzero">
-                <circle id="Oval" fill="#DB32E1" cx="17.41" cy="18.39" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="7.54" cy="25.07" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="90.2" cy="19.79" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="50.2" cy="8.93" r="1.08"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="71.17" cy="25.91" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="72.25" cy="3.05" r="1"></circle>
-                <circle id="Oval" fill="#F567D0" cx="78.48" cy="6.85" r="1"></circle>
-                <circle id="Oval" fill="#F567D0" cx="56.3" cy="10.34" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="76.96" cy="18.54" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="27.9" cy="7.61" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="32.31" cy="15.81" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="37.17" cy="7.15" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="21.98" cy="23.56" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="10.14" cy="23.86" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="78.55" cy="23.26" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="89.79" cy="23.82" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="35.05" cy="5.99" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="29.68" cy="9.69" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="18.04" cy="11.41" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="7.71" cy="15.06" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="10.24" cy="1.49" r="1"></circle>
-                <circle id="Oval" fill="#F567D0" cx="20.26" cy="9.99" r="1"></circle>
-                <circle id="Oval" fill="#F567D0" cx="80.55" cy="26.4" r="1"></circle>
-                <circle id="Oval" fill="#F567D0" cx="1.43" cy="20.17" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="38.21" cy="4.15" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="60.9" cy="7.02" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="86.59" cy="6.81" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="79.76" cy="11.07" r="1"></circle>
+            <g id="Group" transform="translate(48.000000, 340.000000)" fill-rule="nonzero">
+                <ellipse id="Oval" fill="#DB32E1" cx="14.5" cy="18" rx="1" ry="1"></ellipse>
+                <ellipse id="Oval" fill="#DB32E1" cx="5.5" cy="24" rx="1" ry="1"></ellipse>
+                <circle id="Oval" fill="#DB32E1" cx="83" cy="19" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="45" cy="8" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="65" cy="25" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="65.34" cy="2.34" r="1"></circle>
+                <circle id="Oval" fill="#F567D0" cx="71.34" cy="6.34" r="1"></circle>
+                <circle id="Oval" fill="#F567D0" cx="51.34" cy="9.34" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="70.34" cy="17.34" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="24.34" cy="6.34" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="29.34" cy="14.34" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="33.34" cy="6.34" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="19.34" cy="22.34" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="8.34" cy="23.34" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="72" cy="22" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="82.44" cy="22.44" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="31.5" cy="4.5" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="26.5" cy="8.5" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="16" cy="11" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="6" cy="14" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="8.5" cy="0.5" r="1"></circle>
+                <circle id="Oval" fill="#F567D0" cx="17.5" cy="8.5" r="1"></circle>
+                <circle id="Oval" fill="#F567D0" cx="73.5" cy="25.5" r="1"></circle>
+                <circle id="Oval" fill="#F567D0" cx="0.5" cy="19.5" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="34" cy="3" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="55.5" cy="5.5" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="79.5" cy="5.5" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="72.5" cy="9.5" r="1"></circle>
             </g>
-            <g id="Group" transform="translate(43.000000, 267.000000)" fill-rule="nonzero">
-                <circle id="Oval" fill="#DB32E1" cx="69.68" cy="16.89" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="78.98" cy="23.18" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="1.06" cy="18.21" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="38.76" cy="7.97" r="1.02"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="19" cy="23.98" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="17.98" cy="2.43" r="1"></circle>
-                <circle id="Oval" fill="#F567D0" cx="12.11" cy="6.01" r="1"></circle>
-                <circle id="Oval" fill="#F567D0" cx="33.01" cy="9.3" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="13.54" cy="17.03" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="59.78" cy="6.73" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="55.63" cy="14.46" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="51.05" cy="6.3" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="65.37" cy="21.76" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="76.53" cy="22.04" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="12.04" cy="21.48" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="1.44" cy="22.01" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="53.05" cy="5.19" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="58.11" cy="8.69" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="69.09" cy="10.31" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="78.82" cy="13.75" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="76.44" cy="0.96" r="1"></circle>
-                <circle id="Oval" fill="#F567D0" cx="66.99" cy="8.97" r="1"></circle>
-                <circle id="Oval" fill="#F567D0" cx="10.15" cy="24.44" r="1"></circle>
-                <circle id="Oval" fill="#F567D0" cx="84.74" cy="18.57" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="50.07" cy="3.47" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="28.68" cy="6.17" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="4.46" cy="5.98" r="1"></circle>
-                <circle id="Oval" fill="#DB32E1" cx="10.9" cy="9.98" r="1"></circle>
+            <g id="Group" transform="translate(47.000000, 267.000000)" fill-rule="nonzero">
+                <circle id="Oval" fill="#DB32E1" cx="64.5" cy="16.5" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="72.5" cy="22.5" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="1" cy="18" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="35" cy="8" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="18" cy="24" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="16.32" cy="2.32" r="1"></circle>
+                <circle id="Oval" fill="#F567D0" cx="10.32" cy="6.32" r="1"></circle>
+                <circle id="Oval" fill="#F567D0" cx="30.32" cy="9.32" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="12.32" cy="17.32" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="54.32" cy="6.32" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="50.32" cy="14.32" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="47.32" cy="6.32" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="60.32" cy="21.32" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="70.32" cy="22.32" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="11" cy="22" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="1.41" cy="22.41" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="49.5" cy="4.5" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="53.5" cy="8.5" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="64" cy="10" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="72" cy="14" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="69.5" cy="0.5" r="1"></circle>
+                <circle id="Oval" fill="#F567D0" cx="61.5" cy="8.5" r="1"></circle>
+                <circle id="Oval" fill="#F567D0" cx="9.5" cy="24.5" r="1"></circle>
+                <circle id="Oval" fill="#F567D0" cx="77.5" cy="18.5" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="46" cy="4" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="26.5" cy="6.5" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="4.5" cy="5.5" r="1"></circle>
+                <circle id="Oval" fill="#DB32E1" cx="10.5" cy="9.5" r="1"></circle>
             </g>
             <path d="M70.63,214.79 C72.4296102,216.17564 74.1584568,217.650833 75.81,219.21 C78.19,221.37 78.12,225 82.3,228.27 C83.2,228.97 79.23,228.6 78.86,228.27 C77.1990643,226.973808 75.377244,225.898195 73.44,225.07 C69.2,222.95 63.74,222.93 61.99,221.87 C58.56,219.77 70.63,214.79 70.63,214.79 Z" id="Shape" fill="#E8C972" fill-rule="nonzero"></path>
             <path d="M86.41,199.83 C86.76,199.75 89.49,198.83 90.2,197.66 C90.47,197.21 90.87,196.15 89.57,195.82 C88.99,195.68 86.98,196.26 85.57,196.53 C83.29,196.96 85.27,200.09 86.41,199.83 Z" id="Shape" fill="#EAD7D3" fill-rule="nonzero"></path>
