@@ -17,8 +17,9 @@
   z-index: 1;
   height: 230px;
   background: url('~/assets/StartService/yunya-registration.svg');
-  background-size: 100% 230px;
+  background-size: auto 230px;
   background-repeat: no-repeat;
+  background-position: center;
 }
 
 .triangle {
