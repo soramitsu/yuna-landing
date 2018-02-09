@@ -2,20 +2,23 @@
   <main>
     <splashscreen />
     <start-service />
+    <features />
     <bottom />
   </main>
 </template>
 
 <script>
-import Splashscreen from '~/components/Splashscreen.vue'
-import StartService from '~/components/StartService'
 import Bottom from '~/components/Footer'
+import Features from '~/components/Features'
+import Splashscreen from '~/components/Splashscreen'
+import StartService from '~/components/StartService'
 
 export default {
   components: {
+    Bottom,
+    Features,
     Splashscreen,
-    StartService,
-    Bottom
+    StartService
   }
 }
 </script>

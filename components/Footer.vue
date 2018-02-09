@@ -92,7 +92,7 @@ export default {
   text-transform: uppercase;
   font-weight: 700;
   font-size: 14px;
-  margin-bottom: 2rem;
+  margin-bottom: 3rem;
 }
 
 @media screen and (min-width: 48rem) {

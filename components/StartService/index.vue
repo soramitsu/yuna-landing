@@ -40,6 +40,6 @@ export default {
 
 .registration {
   max-width: 280px;
+  pointer-events: none;
 }
-
 </style>
