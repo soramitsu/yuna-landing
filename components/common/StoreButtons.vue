@@ -1,7 +1,7 @@
 <template>
   <div class="buttons-wrapper">
-    <a class="button"><img src="~/assets/BadgeAppstore.svg" /></a>
-    <a class="button"><img src="~/assets/BadgeGoogleplay.svg" /></a>
+    <a class="button"><img src="~/assets/BadgeAppstore.svg" class="button-image"/></a>
+    <a class="button"><img src="~/assets/BadgeGoogleplay.svg" class="button-image"/></a>
   </div>
 </template>
 
@@ -14,6 +14,10 @@
   display: inline-block;
   margin-bottom: 1rem;
   margin-right: 1rem;
+}
+
+.button-image {
+   height: 40px;
 }
 
 @media screen and (min-width: 36rem) {
