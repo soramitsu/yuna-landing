@@ -129,7 +129,7 @@
   .bottom {
     height: 60%;
     width: 48%;
-    top: 40%;
+    top: 40.1%;
   }
 }
 </style>
