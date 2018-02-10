@@ -15,7 +15,7 @@
         <div class="row middle-xs">
           <div class="col-xs-12 col-sm-10 col-md-7 col-lg-6">
             <div class="card">
-              <span class="subtitle number">01</span>
+              <span class="title number">01.</span>
               <h3 class="subtitle card-title">You enter information only once</h3>
               <p class="text">Let's register your information with YUNA. Information is stored only on your terminal. It will not be transmitted outside without your permission</p>
             </div>
@@ -34,7 +34,7 @@
         <div class="row middle-xs">
           <div class="col-xs-12 col-sm-offset-2 col-sm-10 col-md-offset-0 col-md-7 col-lg-6">
             <div class="card">
-              <span class="subtitle number">02</span>
+              <span class="title number">02.</span>
               <h3 class="subtitle card-title">Smooth app integration</h3>
               <p class="text">You can complete registration of allied apps smoothly</p>
             </div>
@@ -53,7 +53,7 @@
         <div class="row middle-xs">
           <div class="col-xs-12 col-sm-10 col-md-7 col-lg-6">
             <div class="card">
-              <span class="subtitle number">03</span>
+              <span class="title number">03.</span>
               <h3 class="subtitle card-title">Get and use YUNA point</h3>
               <p class="text">You can get points by using YUNA. You can earn points by activating, such as registering and enjoing YUNA cooperation games.</p>
             </div>
@@ -94,19 +94,27 @@ export default {
 }
 
 .card {
+  position: relative;
   background-color: white;
-  padding: 2rem 1rem;
+  padding: 3rem 2rem 1rem 2rem;
   box-shadow: 4px 4px 0 0 rgba(177,50,228,0.25);
 }
 
 @media screen and (min-width: 36rem) {
   .card {
-    padding: 2rem;
+    padding: 3rem 2rem 2rem 2rem;
     box-shadow: 8px 8px 0 0 rgba(177,50,228,0.25);
   }
 }
 
 @media screen and (min-width: 48rem) {
+  .card {
+    padding: 3rem 2rem;
+  }
+}
+
+
+@media screen and (min-width: 62rem) {
   .card {
     padding: 4rem;
   }
@@ -120,14 +128,13 @@ export default {
 
 .number {
   font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  position: relative;
-  top: -3rem;
+  position: absolute;
+  top: -1.4rem;
   font-weight: 800;
 }
 
 .card-title {
-  position: relative;
-  top: -1.5rem;
+  margin-bottom: 2rem;
 }
 
 .text {
@@ -183,25 +190,48 @@ export default {
   }
 }
 
-.yunya {
+.yunya-container {
+  display: flex;
+  justify-content: flex-end;
   height: 12rem;
   position: relative;
   top: -1rem;
-  margin-bottom: -1.2rem;
+  margin-bottom: -1rem;
+  overflow: hidden;
 }
 
 @media screen and (min-width: 36rem) {
-  .yunya {
+  .yunya-container {
     top: -3.5rem;
-    margin-bottom: -3.7rem;
+    margin-bottom: -3.5rem;
   }
 }
 
 @media screen and (min-width: 48rem) {
+  .yunya-container  {
+    position: initial;
+    overflow: initial;
+    height: initial;
+    margin: 0;
+  }
+}
+
+.yunya-container.left {
+  justify-content: flex-start;
+}
+
+.yunya {
+  display: block;
+  height: 20rem;
+  pointer-events: none;
+}
+
+@media screen and (min-width: 48rem) {
   .yunya {
+    position: relative;
     top: -2rem;
-    margin-bottom: -2.2rem;
-    height: 24rem;
+    margin-bottom: -2rem;
+    height: 24.5rem;
   }
 }
 
@@ -210,13 +240,4 @@ export default {
     height: 34rem;
   }
 }
-
-.yunya-container {
-  text-align: right;
-}
-
-.yunya-container.left {
-  text-align: left;
-}
-
 </style>
