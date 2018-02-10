@@ -34,7 +34,7 @@
   top: 370px;
   z-index: -1;
   height: 230px;
-  background: url('~/assets/StartService/yunya-registration.svg');
+  background: url("~/assets/StartService/yunya-registration.svg");
   background-size: auto 230px;
   background-repeat: no-repeat;
   background-position: center;
@@ -72,7 +72,9 @@
   z-index: -3;
   width: 100%;
   height: 240px;
-  background-image: linear-gradient(-180deg, #AD23E2 0%, #DB22E2 100%);
+  background-image: url("~/assets/StartService/polkadots.svg"),
+    linear-gradient(-180deg, #ad23e2 0%, #db22e2 100%);
+  background-attachment: fixed;
 }
 
 @media screen and (min-width: 48rem) {
@@ -80,6 +82,9 @@
     height: 100%;
     position: absolute;
     top: 0;
+    background-image: url("~/assets/StartService/polkadots.svg"),
+      linear-gradient(-180deg, #ad23e2 0%, #db22e2 100%);
+    background-attachment: fixed;
   }
 }
 
@@ -89,11 +94,10 @@
   top: 165px;
   width: 100%;
   height: 165px;
-  background: url('~/assets/StartService/triangle-mask-top.svg');
+  background: url("~/assets/StartService/triangle-mask-top.svg");
   background-size: 100% 165px;
   background-repeat: no-repeat;
 }
-
 
 @media screen and (min-width: 48rem) {
   .top {
@@ -119,7 +123,7 @@
     width: 30%;
     top: 50%;
     right: 0;
-    background: url('~/assets/StartService/triangle-mask-bottom.svg');
+    background: url("~/assets/StartService/triangle-mask-bottom.svg");
     background-repeat: no-repeat;
     background-size: 100% 100%;
   }
