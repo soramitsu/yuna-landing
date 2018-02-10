@@ -3,12 +3,12 @@
     <div class="wrapper">
       <div class="container">
         <div class="row">
-          <div class="col-xs-12">
+          <div class="col-xs-12 col-md-offset-1 col-md-5 col-lg-4">
             <h2 class="subtitle">Start service smoothly</h2>
             <div class="info">
               <p>YUNA releases you from the troublesome service registration.</p>
             </div>
-            <img src="~/assets/registration.svg" class="registration" />
+            <img src="~/assets/StartService/registration.svg" class="registration" />
           </div>
         </div>
       </div>
@@ -29,7 +29,14 @@ export default {
 
 <style scoped>
 .wrapper {
-  margin: 4rem 1rem;
+  padding: 4rem 1rem;
+}
+
+@media screen and (min-width: 48rem) {
+  .wrapper {
+    padding: 0;
+    min-height: 100vh;
+  }
 }
 
 .info {

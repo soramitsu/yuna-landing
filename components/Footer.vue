@@ -49,6 +49,12 @@ export default {
   background-repeat: no-repeat;
 }
 
+@media screen and (min-width: 48rem) {
+  .footer {
+    padding: 4rem 0 2rem 0;
+  }
+}
+
 @media screen and (min-width: 62rem) {
   .footer {
     padding: 7rem 0 1rem 0;
@@ -105,7 +111,6 @@ export default {
   position: relative;
   float: right;
   top: 2px;
-  display: inline-block;
   width: 16px;
   height: 14px;
   content: '';

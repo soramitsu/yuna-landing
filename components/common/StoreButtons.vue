@@ -1,7 +1,7 @@
 <template>
   <div class="buttons-wrapper">
-    <a class="button"><img src="~/assets/BadgeAppstore.svg" class="button-image"/></a>
-    <a class="button"><img src="~/assets/BadgeGoogleplay.svg" class="button-image"/></a>
+    <a class="button"><img src="~/assets/MarketButtons/BadgeAppstore.svg" class="button-image"/></a>
+    <a class="button"><img src="~/assets/MarketButtons/BadgeGoogleplay.svg" class="button-image"/></a>
   </div>
 </template>
 

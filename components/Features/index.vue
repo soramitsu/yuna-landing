@@ -81,7 +81,7 @@ export default {
 
 <style scoped>
 .wrapper {
-  padding: 4rem 0;
+  padding: 7rem 0 4rem;
 }
 
 .heading-wrapper {
