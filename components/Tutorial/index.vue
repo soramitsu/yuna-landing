@@ -130,6 +130,12 @@ export default {
   margin-bottom: 1rem;
 }
 
+@media screen and (min-width: 48rem) {
+  .number {
+    margin-bottom: 2rem;
+  }
+}
+
 .card {
   text-align: left;
 }
