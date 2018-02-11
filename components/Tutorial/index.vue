@@ -88,31 +88,31 @@ export default {
 <style scoped>
 .wrapper {
   padding: 3rem 1rem 4rem 1rem;
-  min-height: 100vh;
 }
 
 @media screen and (min-width: 36rem) {
   .wrapper {
-    padding: 4rem 0 4rem 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    padding: 4rem 0 4rem 0;
+    min-height: 100vh;
   }
 }
 
 .tutorial-image-wrapper {
-  margin-top: 2rem;
-  height: 20vh;
   display: flex;
   justify-content: center;
+  margin-top: 2rem;
+  height: 20vh;
 }
 
 @media screen and (min-width: 36rem) {
   .tutorial-image-wrapper {
-    margin-top: 0;
-    height: auto;
-    max-height: 50vh;
     justify-content: flex-end;
+    margin-top: 0;
+    max-height: 50vh;
+    height: auto;
   }
 }
 
@@ -129,15 +129,15 @@ export default {
 }
 
 .tutorial-image {
-  height: 300%;
   display: block;
+  height: 300%;
 }
 
 @media screen and (min-width: 36rem) {
   .tutorial-image {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
   }
 }
 
@@ -171,8 +171,8 @@ export default {
 
 .card-title {
   margin-bottom: .5rem;
-  font-size: 24px;
   color: #B132E4;
+  font-size: 24px;
 }
 
 @media screen and (min-width: 36rem) {
@@ -209,19 +209,19 @@ export default {
 }
 
 .button-container.right {
-  left: auto;
   right: 0;
+  left: auto;
 }
 
 .carousel-button {
-  border: none;
   padding: 0;
   width: 4rem;
   height: 4rem;
+  border: none;
   background-color: #B132E4;
   background-image: url("~/assets/Footer/right-arrow.svg");
-  background-size: 2rem;
   background-position: center;
+  background-size: 2rem;
   background-repeat: no-repeat;
   cursor: pointer;
   transition: opacity 0.15s ease-out;
