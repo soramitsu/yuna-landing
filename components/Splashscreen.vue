@@ -18,7 +18,7 @@
           </div>
         </div>
         <div class="hidden-xs hidden-sm col-md-offset-1 col-md-4 col-lg-3 col-xl-2">
-          <figure class="phone-mock-wrapper">
+          <div class="phone-mock-wrapper">
             <img class="phone-mock" src="~/assets/Splashscreen/phone-mock.svg" />
             <div class="phone-screen">
               <div v-if="showCarousel">
@@ -29,6 +29,7 @@
                 :perPage="1" 
                 :paginationEnabled="true"
                 :navigationEnabled="false"
+                :autoplayHoverPause="true"
                 :paginationActiveColor="'#FFE180'">
                   <slide class="slide">
                     <img src="/images/screenshot-1.jpg" class="phone-screenshot" />
@@ -43,7 +44,7 @@
               </div>
             </div>
             <div class="phone-screen placeholder" />
-          </figure>
+          </div>
         </div>
       </div>
     </div>
@@ -134,11 +135,14 @@ export default {
 
 .phone-mock {
   width: 100%;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .phone-screen {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   top: 11.6%;
   left: 7%;
   width: 86.5%;

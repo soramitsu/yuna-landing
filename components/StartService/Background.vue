@@ -10,6 +10,7 @@
 <style scoped>
 .background-wrapper {
   margin-top: -395px;
+  pointer-events: none;
 }
 
 @media screen and (min-width: 48rem) {
