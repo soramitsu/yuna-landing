@@ -14,7 +14,8 @@
       :paginationEnabled="true"
       :navigationEnabled="false"
       :autoplayHoverPause="true"
-      :paginationActiveColor="'#B132E4'">
+      :paginationActiveColor="'#B132E4'"
+      ref="tutorial_carousel">
         <slide class="slide">
            <div class="container large-mobile">
               <div class="row middle-sm center-md">
@@ -52,6 +53,12 @@
           </div>
         </slide>
       </carousel>
+      <div class="button-container hidden-xs hidden-sm hidden-md">
+        <button type="button" class="carousel-button back" @click="slideCarouselBackward"/>
+      </div>
+      <div class="button-container right hidden-xs hidden-sm hidden-md">
+        <button type="button" class="carousel-button" @click="slideCarouselForward"/>    
+      </div>
     </div>
   </section>
 </template>
@@ -61,6 +68,15 @@ export default {
   data () {
     return {
       showCarousel: false
+    }
+  },
+  methods: {
+    slideCarouselForward () {
+      if (this.showCarousel) this.$refs['tutorial_carousel'].advancePage('forward')
+    },
+
+    slideCarouselBackward () {
+      if (this.showCarousel) this.$refs['tutorial_carousel'].advancePage('backward')
     }
   },
   mounted () {
@@ -125,7 +141,6 @@ export default {
   }
 }
 
-
 .number {
   margin-bottom: 1rem;
 }
@@ -183,4 +198,40 @@ export default {
   }
 }
 
+.carousel {
+  position: relative;
+}
+
+.button-container {
+  position: absolute;
+  top: 42.5%;
+  left: 0;
+}
+
+.button-container.right {
+  left: auto;
+  right: 0;
+}
+
+.carousel-button {
+  border: none;
+  padding: 0;
+  width: 4rem;
+  height: 4rem;
+  background-color: #B132E4;
+  background-image: url("~/assets/Footer/right-arrow.svg");
+  background-size: 2rem;
+  background-position: center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  transition: opacity 0.15s ease-out;
+}
+
+.carousel-button.back {
+  transform: rotate(180deg);
+}
+
+.carousel-button:hover {
+  opacity: 0.8;
+}
 </style>
