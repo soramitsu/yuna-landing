@@ -69,7 +69,7 @@
 
 .triangle {
   position: relative;
-  z-index: -3;
+  z-index: -4;
   width: 100%;
   height: 240px;
   background-image: url("~/assets/StartService/polkadots.svg"),
@@ -90,7 +90,7 @@
 
 .top {
   position: relative;
-  z-index: -2;
+  z-index: -3;
   top: 165px;
   width: 100%;
   height: 165px;
@@ -118,7 +118,7 @@
 @media screen and (min-width: 48rem) {
   .bottom {
     position: absolute;
-    z-index: -2;
+    z-index: -3;
     height: 50%;
     width: 30%;
     top: 50%;

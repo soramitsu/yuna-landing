@@ -18,7 +18,32 @@
           </div>
         </div>
         <div class="hidden-xs hidden-sm col-md-offset-1 col-md-4 col-lg-3 col-xl-2">
-          <img src="~/assets/Splashscreen/phone-mock.svg" />
+          <figure class="phone-mock-wrapper">
+            <img class="phone-mock" src="~/assets/Splashscreen/phone-mock.svg" />
+            <div class="phone-screen">
+              <div v-if="showCarousel">
+                <carousel 
+                :autoplay="true"
+                :autoplayTimeout="8000"
+                :loop="true"
+                :perPage="1" 
+                :paginationEnabled="true"
+                :navigationEnabled="false"
+                :paginationActiveColor="'#FFE180'">
+                  <slide class="slide">
+                    <img src="/images/screenshot-1.jpg" class="phone-screenshot" />
+                  </slide>
+                  <slide class="slide">
+                    <img src="/images/screenshot-2.jpg" class="phone-screenshot" />
+                  </slide>                  
+                  <slide class="slide">
+                    <img src="/images/screenshot-3.jpg" class="phone-screenshot" />
+                  </slide>
+                </carousel>
+              </div>
+            </div>
+            <div class="phone-screen placeholder" />
+          </figure>
         </div>
       </div>
     </div>
@@ -31,6 +56,14 @@ import StoreButtons from '~/components/common/StoreButtons.vue'
 export default {
   components: {
     StoreButtons
+  },
+  data () {
+    return {
+      showCarousel: false
+    }
+  },
+  mounted () {
+    this.showCarousel = true
   }
 }
 </script>
@@ -57,7 +90,13 @@ export default {
 @media screen and (min-width: 48rem) {
   .logo {
     width: 4rem;
-    margin-bottom: 3rem;
+    margin-bottom: 1rem;
+  }
+}
+
+@media screen and (min-width: 62rem) {
+  .logo {
+    margin-bottom: 2rem;
   }
 }
 
@@ -74,5 +113,65 @@ export default {
 
 .left {
   text-align: left;
+}
+
+.phone-mock-wrapper {
+  position: relative;
+  width: 10.25rem;
+}
+
+@media screen and (min-width: 62rem) {
+  .phone-mock-wrapper {
+    width: 12rem;
+  }
+}
+
+@media screen and (min-width: 75rem) {
+  .phone-mock-wrapper {
+    width: 14rem;
+  }
+}
+
+.phone-mock {
+  width: 100%;
+}
+
+.phone-screen {
+  position: absolute;
+  z-index: -1;
+  top: 11.6%;
+  left: 7%;
+  width: 86.5%;
+  height: 76%;
+}
+
+.phone-screen.placeholder {
+  z-index: -2;
+  background: url("~/assets/Splashscreen/yuna-logo.svg") no-repeat;
+  background-color: white;
+  background-position: center;
+  background-size: 50%;
+}
+
+.phone-screenshot {
+  height: 100%;
+  width: 100%;
+}
+
+/* Padding to move pagination a little */
+.slide {
+  padding-bottom: 1.5rem;
+}
+
+@media screen and (min-width: 62rem) {
+  .slide {
+    padding-bottom: 2rem;
+  }
+}
+
+@media screen and (min-width: 75rem) {
+  .slide {
+    padding-bottom: 2.5rem;
+  }
 }
 </style>
