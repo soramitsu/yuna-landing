@@ -124,6 +124,12 @@ export default {
 
 @media screen and (min-width: 48rem) {
   .bottom {
+    margin-top: 1rem;
+  }
+}
+
+@media screen and (min-width: 62rem) {
+  .bottom {
     margin-top: 3rem;
   }
 }

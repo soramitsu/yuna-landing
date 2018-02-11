@@ -31,14 +31,8 @@
                 :navigationEnabled="false"
                 :autoplayHoverPause="true"
                 :paginationActiveColor="'#FFE180'">
-                  <slide class="slide">
-                    <img src="/images/screenshot-1.jpg" class="phone-screenshot" />
-                  </slide>
-                  <slide class="slide">
-                    <img src="/images/screenshot-2.jpg" class="phone-screenshot" />
-                  </slide>                  
-                  <slide class="slide">
-                    <img src="/images/screenshot-3.jpg" class="phone-screenshot" />
+                  <slide class="slide" v-for="image in screenshots" :key="image">
+                    <img :src="image" class="phone-screenshot" />
                   </slide>
                 </carousel>
               </div>
@@ -60,7 +54,8 @@ export default {
   },
   data () {
     return {
-      showCarousel: false
+      showCarousel: false,
+      screenshots: ['/images/screenshot-1.jpg', '/images/screenshot-2.jpg', '/images/screenshot-3.jpg']
     }
   },
   mounted () {
@@ -76,22 +71,23 @@ export default {
 
 @media screen and (min-width: 48rem) {
   .wrapper {
-    padding: 0;
-    min-height: 100vh;
     display: flex;
     align-items: center;
+    padding: 0;
+    min-height: 100vh;
   }
 }
 
 .logo {
-  width: 8rem;
   margin-bottom: 4rem;
+  width: 8rem;
+  pointer-events: none;
 }
 
 @media screen and (min-width: 48rem) {
   .logo {
-    width: 4rem;
     margin-bottom: 1rem;
+    width: 4rem;
   }
 }
 
@@ -134,17 +130,17 @@ export default {
 }
 
 .phone-mock {
-  width: 100%;
   position: relative;
   z-index: 1;
+  width: 100%;
   pointer-events: none;
 }
 
 .phone-screen {
   position: absolute;
-  z-index: 0;
   top: 11.6%;
   left: 7%;
+  z-index: 0;
   width: 86.5%;
   height: 76%;
 }
@@ -158,8 +154,9 @@ export default {
 }
 
 .phone-screenshot {
-  height: 100%;
   width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 /* Padding to move pagination a little */

@@ -81,28 +81,34 @@ export default {
 
 <style scoped>
 .wrapper {
-  padding: 7rem 0 4rem;
+  padding: 3rem 0 0 0;
+}
+
+@media screen and (min-width: 48rem) {
+  .wrapper {
+    padding-top: 7rem;
+  }
 }
 
 .heading-wrapper {
   padding: 0 1rem;
-  margin-bottom: 2rem;
 }
 
-.colored {
-  color: #B132E4;
+@media screen and (min-width: 48rem) {
+  .heading-wrapper {
+    margin-bottom: 2rem;
+  }
 }
 
 .card {
   position: relative;
   background-color: white;
-  padding: 3rem 2rem 1rem 2rem;
+  padding: 3rem 2rem 2rem 2rem;
   box-shadow: 4px 4px 0 0 rgba(177,50,228,0.25);
 }
 
 @media screen and (min-width: 36rem) {
   .card {
-    padding: 3rem 2rem 2rem 2rem;
     box-shadow: 8px 8px 0 0 rgba(177,50,228,0.25);
   }
 }
@@ -133,20 +139,16 @@ export default {
   font-weight: 800;
 }
 
-.card-title {
-  margin-bottom: 2rem;
-}
-
-.text {
-  line-height: 1.5;
-}
-
 .card-wrapper {
   margin-top: 4rem;
   margin-bottom: 4rem;
   background: linear-gradient(-180deg, #88DDE1 0%, #68CBEC 100%) no-repeat;
   background-size: 100% 75%;
   background-position-y: bottom;
+}
+
+.card-wrapper:last-child {
+  margin-bottom: 0;
 }
 
 .card-wrapper.green {
