@@ -33,7 +33,7 @@
                 :autoplayHoverPause="true"
                 :paginationActiveColor="'#FFE17F'">
                   <slide class="slide" v-for="image in screenshots" :key="image">
-                    <img :src="image" class="phone-screenshot" />
+                    <img :src="'/images/Screenshots/' + image" class="phone-screenshot" />
                   </slide>
                 </carousel>
               </div>
@@ -58,7 +58,7 @@ export default {
   data () {
     return {
       showCarousel: false,
-      screenshots: ['/images/screenshot-1.jpg', '/images/screenshot-2.jpg', '/images/screenshot-3.jpg']
+      screenshots: ['screenshot-1.jpg', 'screenshot-2.jpg', 'screenshot-3.jpg']
     }
   },
   mounted () {
