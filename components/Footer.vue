@@ -3,23 +3,29 @@
     <div class="container">
       <div class="row middle-lg">
         <div class="col-xs-12 col-md-5 col-lg-4 last-md">
-          <a class="contact-button">CONTACT</a>
+          <div class="contact-container">
+            <a class="contact-button">CONTACT</a>
+          </div>
         </div>
         <div class="col-xs-12 col-md-7 col-lg-8">
-          <a class="link"><img src="~/assets/Footer/yuna.svg" class="icon" /></a>
-          <a class="link"><img src="~/assets/Footer/soramitsu.svg" class="icon" /></a>
-          <a class="link"><img src="~/assets/Footer/iroha.svg" class="icon" /></a>
+          <a class="logo"><img src="~/assets/Footer/yuna.svg" class="icon" /></a>
+          <a class="logo"><img src="~/assets/Footer/soramitsu.svg" class="icon" /></a>
+          <a class="logo"><img src="~/assets/Footer/iroha.svg" class="icon" /></a>
         </div>
       </div>
       <div class="bottom">
         <div class="row middle-md">
           <div class="col-xs-12 col-md-7 col-lg-5">
-            <a class="link">YUNA</a>
-            <a class="link">privacy policy</a>
-            <a class="link">Soramitsu</a>
+            <div class="links-container">
+              <a class="link">YUNA</a>
+              <a class="link">Privacy policy</a>
+              <a class="link">Soramitsu</a>
+            </div>
           </div>
           <div class="col-xs-12 col-md-5 col-lg-4 last-lg">
-            <store-buttons />
+            <div class="buttons-container">
+              <store-buttons />
+            </div>
           </div>
           <div class="col-xs-12 col-lg-3 first-lg">
             © 2018 Soramitsu Co., Ltd.
@@ -57,7 +63,7 @@ export default {
 
 @media screen and (min-width: 62rem) {
   .footer {
-    padding: 7rem 0 1rem 0;
+    padding: 7rem 0 2rem 0;
   }
 }
 
@@ -65,20 +71,19 @@ export default {
   height: 4rem;
 }
 
-.link {
-  margin-bottom: 2rem;
+.logo {
   margin-right: 3rem;
   display: inline-block;
 }
 
 @media screen and (min-width: 62rem) {
-  .link {
+  .logo {
     margin-bottom: 0;
     margin-right: 4rem;
   }
 }
 
-.link:last-child {
+.logo:last-child {
   margin-right: 0;
 }
 
@@ -88,6 +93,7 @@ export default {
 }
 
 .contact-button {
+  text-align: left;
   display: inline-block;
   letter-spacing: 1px;
   padding: 1rem 2rem;
@@ -131,6 +137,67 @@ export default {
 @media screen and (min-width: 62rem) {
   .bottom {
     margin-top: 3rem;
+  }
+}
+
+@media screen and (min-width: 48rem) {
+  .buttons {
+    display: block;
+    margin-left: auto;
+    margin-right: 0;
+  }
+}
+
+.links-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.link {
+  padding: 1rem 0;
+  display: inline-block;
+}
+
+@media screen and (min-width: 48rem) {
+  .link {
+    margin-right: 2rem;
+  }
+}
+
+@media screen and (min-width: 62rem) {
+  .link {
+    padding: 0;
+    margin-bottom: 0;
+    margin-right: 4rem;
+  }
+}
+
+.link:last-child {
+  margin-right: 0;
+}
+
+.links-container {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+@media screen and (min-width: 48rem) {
+  .links-container {
+    flex-direction: row;
+    align-items: center;
+    margin: 0;
+  }
+}
+
+@media screen and (min-width: 48rem) {
+  .contact-container {
+    text-align: right;
+  }
+}
+
+@media screen and (min-width: 48rem) {
+  .buttons-container {
+    text-align: right;
   }
 }
 </style>

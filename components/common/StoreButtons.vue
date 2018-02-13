@@ -23,6 +23,7 @@ export default {
 <style scoped>
 .buttons-wrapper{
   margin-top: 1rem;
+  font-size: 0;
 }
 
 .button {
