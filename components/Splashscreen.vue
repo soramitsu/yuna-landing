@@ -1,5 +1,6 @@
 <template>
   <section id="top" class="wrapper">
+    <language-selector class="language"/>
     <div class="container">
       <div class="row center-xs">
         <div class="col-xs-12">
@@ -30,7 +31,7 @@
                 :paginationEnabled="true"
                 :navigationEnabled="false"
                 :autoplayHoverPause="true"
-                :paginationActiveColor="'#FFE180'">
+                :paginationActiveColor="'#FFE17F'">
                   <slide class="slide" v-for="image in screenshots" :key="image">
                     <img :src="image" class="phone-screenshot" />
                   </slide>
@@ -46,10 +47,12 @@
 </template>
 
 <script>
+import LanguageSelector from '~/components/common/LanguageSelector.vue'
 import StoreButtons from '~/components/common/StoreButtons.vue'
 
 export default {
   components: {
+    LanguageSelector,
     StoreButtons
   },
   data () {
@@ -65,8 +68,19 @@ export default {
 </script>
 
 <style scoped>
+.language {
+  position: absolute;
+  top: 1rem;
+  right: .75rem;
+}
+
+@media screen and (min-width: 48rem) {
+  .language {
+    right: 2rem;
+  }
+}
 .wrapper {
-  padding: 4rem 1rem;
+  padding: 6rem 1rem 2rem 1rem;
 }
 
 @media screen and (min-width: 48rem) {

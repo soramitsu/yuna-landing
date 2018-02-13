@@ -40,5 +40,11 @@ module.exports = {
       }
     }
   },
-  plugins: [{ src: '~/plugins/vue-carousel', ssr: false }]
+  plugins: ['~/plugins/i18n.js', { src: '~/plugins/vue-carousel', ssr: false }],
+  router: {
+    middleware: 'i18n'
+  },
+  generate: {
+    routes: ['/', '/en', '/ru']
+  }
 }

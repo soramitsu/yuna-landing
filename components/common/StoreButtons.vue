@@ -1,9 +1,24 @@
 <template>
   <div class="buttons-wrapper">
-    <a class="button"><img src="~/assets/MarketButtons/BadgeAppstore.svg" class="button-image"/></a>
-    <a class="button"><img src="~/assets/MarketButtons/BadgeGoogleplay.svg" class="button-image"/></a>
+    <a class="button"><img :src="badgeGooglePlay" class="button-image"/></a>
+    <a class="button"><img :src="badgeAppStore" class="button-image"/></a>
   </div>
 </template>
+
+<script>
+import { mapState } from 'vuex'
+
+export default {
+  name: 'LanguageSelector',
+  computed: {
+    badgeAppStore: function () { return '/images/MarketButtons/AppStore/Download_on_the_App_Store_Badge_' + this.locale + '.svg' },
+    badgeGooglePlay: function () { return '/images/MarketButtons/GooglePlay/' + this.locale + '_get.svg' },
+    ...mapState([
+      'locale'
+    ])
+  }
+}
+</script>
 
 <style scoped>
 .buttons-wrapper{
