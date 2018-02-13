@@ -9,7 +9,7 @@
       <div class="row middle-md center-md">
         <div class="col-xs-12 col-md-5 col-lg-4">
           <div class="left">
-            <h2 class="title">CONNECTING+<br/>IDENTITY</h2>
+            <h2 class="title gradient">CONNECTING+<br/>IDENTITY</h2>
             <div class="info">
               <p>YUNA will prove you are yourself.</p>
               <p>It can help startdash when you want to use a service</p>

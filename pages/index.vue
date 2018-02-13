@@ -41,6 +41,20 @@ export default {
   color: #B132E4;
 }
 
+.gradient {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  background-image: linear-gradient(to right, #ad23e2, #db22e2);
+}
+
+.gradient-reverse {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, #db22e2, #ad23e2);
+}
+
 .card-title {
   margin-bottom: 2rem;
 }

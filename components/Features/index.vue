@@ -4,7 +4,7 @@
       <div class="row center-sm">
         <div class="col-xs-12">
           <div class="heading-wrapper">
-            <h2 class="title colored">YUNA will prove yourself.</h2>
+            <h2 class="title gradient-reverse">YUNA will prove yourself.</h2>
           </div>
         </div>
       </div>
