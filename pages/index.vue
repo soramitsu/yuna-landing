@@ -42,6 +42,7 @@ export default {
 }
 
 .gradient {
+  display: inline-block;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
@@ -49,6 +50,7 @@ export default {
 }
 
 .gradient-reverse {
+  display: inline-block;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

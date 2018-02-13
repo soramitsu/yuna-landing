@@ -1,5 +1,5 @@
 <template>
-  <section class="wrapper">
+  <section id="top" class="wrapper">
     <div class="container">
       <div class="row center-xs">
         <div class="col-xs-12">
