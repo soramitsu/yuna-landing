@@ -173,7 +173,13 @@ export default {
 
 /* Padding to move pagination a little */
 .slide {
-  padding-bottom: 1.5rem;
+  padding-bottom: .75rem;
+}
+
+@media screen and (min-width: 48rem) {
+  .slide {
+    padding-bottom: 1.5rem;
+  }
 }
 
 @media screen and (min-width: 62rem) {
