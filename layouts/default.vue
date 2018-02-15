@@ -27,7 +27,7 @@ body {
 }
 
 @media screen and (min-width: 48rem) {
-  .card {
+  body {
     font-size: 18px;
   }
 }
