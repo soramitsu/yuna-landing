@@ -16,10 +16,8 @@
       <div class="bottom">
         <div class="row middle-md">
           <div class="col-xs-12 col-md-7 col-lg-5">
-            <div class="links-container">
-              <a class="link">YUNA</a>
-              <a class="link">Privacy policy</a>
-              <a class="link">Soramitsu</a>
+            <div class="hidden-xs hidden-sm">
+              <Navigation />
             </div>
           </div>
           <div class="col-xs-12 col-md-5 col-lg-4 last-lg">
@@ -37,10 +35,12 @@
 </template>
 
 <script>
+import Navigation from '~/components/common/Navigation.vue'
 import StoreButtons from '~/components/common/StoreButtons.vue'
 
 export default {
   components: {
+    Navigation,
     StoreButtons
   }
 }
@@ -145,47 +145,6 @@ export default {
     display: block;
     margin-left: auto;
     margin-right: 0;
-  }
-}
-
-.links-container {
-  display: flex;
-  flex-direction: column;
-}
-
-.link {
-  padding: 1rem 0;
-  display: inline-block;
-}
-
-@media screen and (min-width: 48rem) {
-  .link {
-    margin-right: 2rem;
-  }
-}
-
-@media screen and (min-width: 62rem) {
-  .link {
-    padding: 0;
-    margin-bottom: 0;
-    margin-right: 4rem;
-  }
-}
-
-.link:last-child {
-  margin-right: 0;
-}
-
-.links-container {
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-}
-
-@media screen and (min-width: 48rem) {
-  .links-container {
-    flex-direction: row;
-    align-items: center;
-    margin: 0;
   }
 }
 

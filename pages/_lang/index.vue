@@ -1,5 +1,6 @@
 <template>
   <main>
+    <top />
     <splashscreen />
     <start-service />
     <features />
@@ -11,6 +12,7 @@
 <script>
 import Bottom from '~/components/Footer'
 import Features from '~/components/Features'
+import Top from '~/components/Header'
 import Splashscreen from '~/components/Splashscreen'
 import StartService from '~/components/StartService'
 import Tutorial from '~/components/Tutorial'
@@ -19,6 +21,7 @@ export default {
   components: {
     Bottom,
     Features,
+    Top,
     Splashscreen,
     StartService,
     Tutorial

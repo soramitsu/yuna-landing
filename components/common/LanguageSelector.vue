@@ -20,21 +20,15 @@ export default {
 <style scoped>
 .link {
   color: black;
-  padding: .5rem .75rem;
+  padding: .5rem;
   text-decoration: none;
   font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 @media screen and (min-width: 48rem) {
   .link {
     color: white;
-  }
-}
-
-@media screen and (min-width: 62rem) {
-  .link {
-    padding: .5rem;
   }
 }
 

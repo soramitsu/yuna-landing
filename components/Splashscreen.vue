@@ -1,6 +1,5 @@
 <template>
   <section id="top" class="wrapper">
-    <language-selector class="language"/>
     <div class="container">
       <div class="row center-xs">
         <div class="col-xs-12">
@@ -47,12 +46,10 @@
 </template>
 
 <script>
-import LanguageSelector from '~/components/common/LanguageSelector.vue'
 import StoreButtons from '~/components/common/StoreButtons.vue'
 
 export default {
   components: {
-    LanguageSelector,
     StoreButtons
   },
   data () {
@@ -68,17 +65,6 @@ export default {
 </script>
 
 <style scoped>
-.language {
-  position: absolute;
-  top: 1rem;
-  right: .75rem;
-}
-
-@media screen and (min-width: 48rem) {
-  .language {
-    right: 2rem;
-  }
-}
 .wrapper {
   padding: 6rem 1rem 2rem 1rem;
 }
