@@ -26,8 +26,9 @@ export default {
   color: black;
 }
 
-@media screen and (min-width: 48rem) {
+@media screen and (min-width: 36rem) {
   .link {
+    padding: 0;
     margin: 0;
     margin-right: 2rem;
     color: white;
@@ -56,12 +57,11 @@ export default {
   flex-wrap: wrap;
 }
 
-@media screen and (min-width: 48rem) {
+@media screen and (min-width: 36rem) {
   .links-container {
     justify-content: flex-start;
-    flex-direction: center;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
   }
 }
 </style>
