@@ -6,8 +6,8 @@
           <img src="~/assets/Splashscreen/yuna-logo.svg" class="logo" />
         </div>
       </div>
-      <div class="row middle-md center-md">
-        <div class="col-xs-12 col-md-5 col-lg-4">
+      <div class="row middle-sm center-sm">
+        <div class="col-xs-12 col-sm-7 col-md-5 col-lg-4">
           <div class="left">
             <h2 class="title gradient">CONNECTING+<br/>IDENTITY</h2>
             <div class="info">
@@ -17,7 +17,7 @@
             <store-buttons />
           </div>
         </div>
-        <div class="hidden-xs hidden-sm col-md-offset-1 col-md-4 col-lg-3 col-xl-2">
+        <div class="hidden-xs col-sm-offset-1 col-sm-4 col-md-4 col-lg-3 col-xl-2">
           <div class="phone-mock-wrapper">
             <img class="phone-mock" src="~/assets/Splashscreen/phone-mock.svg" />
             <div class="phone-screen">
@@ -84,6 +84,13 @@ export default {
   pointer-events: none;
 }
 
+@media screen and (min-width: 36rem) {
+  .logo {
+    margin-bottom: 2rem;
+    width: 5rem;
+  }
+}
+
 @media screen and (min-width: 48rem) {
   .logo {
     margin-bottom: 1rem;
@@ -114,9 +121,14 @@ export default {
 
 .phone-mock-wrapper {
   position: relative;
-  width: 10.25rem;
+  width: 7rem;
 }
 
+@media screen and (min-width: 48rem) {
+  .phone-mock-wrapper {
+    width: 10.25rem;
+  }
+}
 @media screen and (min-width: 62rem) {
   .phone-mock-wrapper {
     width: 12rem;
