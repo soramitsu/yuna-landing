@@ -19,6 +19,7 @@
 
 .title {
   color: white;
+  padding: 0 1rem;
 }
 
 .background-wrapper {
