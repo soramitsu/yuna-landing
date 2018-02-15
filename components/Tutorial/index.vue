@@ -27,7 +27,7 @@
                   </div>
                   <div class="col-xs-12 first-xs last-sm col-sm-8 col-sm-offset-1 col-md-8 col-lg-6 col-xl-5">
                     <div class="card">
-                      <p class="subtitle number colored hidden-xs">01.</p>
+                      <p class="subtitle number colored hidden-xs">01</p>
                       <h3 class="subtitle card-title">You enter information only once</h3>
                       <p class="text">Let's register your information with YUNA. Information is stored only on your terminal. It will not be transmitted outside without your permission</p>
                     </div>
@@ -45,7 +45,7 @@
                   </div>
                   <div class="col-xs-12 first-xs last-sm col-sm-8 col-sm-offset-1 col-md-8 col-lg-6 col-xl-5">
                     <div class="card">
-                      <p class="subtitle number colored hidden-xs">02.</p>
+                      <p class="subtitle number colored hidden-xs">02</p>
                       <h3 class="subtitle card-title">Second tutorial slide</h3>
                       <p class="text">First wasn't enough? Well, read this one as well. Huh.</p>
                   </div>
@@ -145,6 +145,7 @@ export default {
 }
 
 .number {
+  font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   margin-bottom: 1rem;
 }
 

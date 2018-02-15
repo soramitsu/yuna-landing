@@ -93,9 +93,7 @@ export default {
 }
 
 .header a {
-  color: white;
   text-decoration: none;
-  font-weight: bold;
 }
 
 .menu-wrapper {

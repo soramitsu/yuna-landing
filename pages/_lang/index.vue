@@ -30,16 +30,29 @@ export default {
 </script>
 
 <style>
+
+
 .title {
-  font-size: 2.25rem;
+  font-size: 28px;
   font-weight: 800;
 }
 
+@media screen and (min-width: 48rem) {
+  .title {
+    font-size: 2.25rem;
+  }
+}
+
 .subtitle {
-  font-size: 1.75rem;
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
+@media screen and (min-width: 48rem) {
+  .subtitle {
+    font-size: 1.75rem;
+  }
+}
 .colored {
   color: #B132E4;
 }

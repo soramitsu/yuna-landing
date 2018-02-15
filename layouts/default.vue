@@ -23,7 +23,13 @@ html {
 
 body {
   overflow-x: hidden;
-  font-size: 18px;
+  font-size: 16px;
+}
+
+@media screen and (min-width: 48rem) {
+  .card {
+    font-size: 18px;
+  }
 }
 
 h1, h2, h3, h4, h5, h6 {
