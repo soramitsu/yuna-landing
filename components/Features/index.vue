@@ -1,8 +1,8 @@
 <template>
   <section class="wrapper">
     <div class="container">
-      <div class="row center-sm">
-        <div class="col-xs-12">
+      <div class="row center-xs">
+        <div class="col-xs-12 hidden-xs hidden-sm">
           <div class="heading-wrapper">
             <h2 class="title gradient-reverse">YUNA will prove yourself.</h2>
           </div>
@@ -80,9 +80,6 @@ export default {
 </script>
 
 <style scoped>
-.wrapper {
-  padding: 3rem 0 0 0;
-}
 
 @media screen and (min-width: 48rem) {
   .wrapper {
@@ -178,8 +175,8 @@ export default {
 }
 
 .card-wrapper {
-  margin-top: 4rem;
-  margin-bottom: 4rem;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
 }
 
 .card-wrapper:last-child {
@@ -188,6 +185,8 @@ export default {
 
 @media screen and (min-width: 36rem) {
   .card-wrapper {
+    margin-top: 4rem;
+    margin-bottom: 4rem;
     background: linear-gradient(-180deg, #88DDE1 0%, #68CBEC 100%) no-repeat;
     background-position-y: bottom;
     background-size: 100% 75%;

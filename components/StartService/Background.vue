@@ -2,12 +2,25 @@
   <div class="background-wrapper">
     <div class="yunya" />
     <div class="top" />
-    <div class="triangle" />
-    <div class="bottom hidden-xs hidden-sm" />
+    <div class="triangle">
+      <div class="container hidden-md hidden-lg hidden-xl">
+        <div class="row center-xs">
+          <div class="col-xs-12">
+            <h2 class="title">YUNA will prove yourself.</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom" />
   </div>
 </template>
 
 <style scoped>
+
+.title {
+  color: white;
+}
+
 .background-wrapper {
   margin-top: -395px;
   pointer-events: none;
@@ -69,13 +82,16 @@
 }
 
 .triangle {
+  display: flex;
+  align-items: flex-end;
   position: relative;
   z-index: -4;
   width: 100%;
-  height: 240px;
+  height: 360px;
   background-image: url("~/assets/StartService/polkadots.svg"),
     linear-gradient(-180deg, #ad23e2 0%, #db22e2 100%);
   background-attachment: fixed;
+  padding-bottom: 3rem;
 }
 
 @media screen and (min-width: 48rem) {

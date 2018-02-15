@@ -1,7 +1,7 @@
 <template>
   <footer class="footer">
     <div class="container">
-      <div class="row middle-lg">
+      <div class="row middle-lg center-xs start-md">
         <div class="col-xs-12 col-md-5 col-lg-4 last-md">
           <div class="contact-container">
             <a class="contact-button">CONTACT</a>
@@ -14,7 +14,7 @@
         </div>
       </div>
       <div class="bottom">
-        <div class="row middle-md">
+        <div class="row middle-md center-xs start-md">
           <div class="col-xs-12 col-md-7 col-lg-5">
             <div class="hidden-xs hidden-sm">
               <Navigation />
@@ -26,7 +26,9 @@
             </div>
           </div>
           <div class="col-xs-12 col-lg-3 first-lg">
-            © 2018 Soramitsu Co., Ltd.
+            <div class="copyright-container">
+              © 2018 Soramitsu Co., Ltd.
+            </div>
           </div>
         </div>
       </div>
@@ -154,9 +156,26 @@ export default {
   }
 }
 
+.buttons-container {
+  margin: 2.5rem 0 1rem;
+}
+
 @media screen and (min-width: 48rem) {
   .buttons-container {
     text-align: right;
+    margin: 0;
+  }
+}
+
+@media screen and (min-width: 48rem) {
+  .copyright-container {
+    margin-top: 1rem;
+  }
+}
+
+@media screen and (min-width: 62rem) {
+  .copyright-container {
+    margin-top: 0;
   }
 }
 </style>

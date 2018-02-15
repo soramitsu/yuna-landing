@@ -2,7 +2,7 @@
   <section>
     <div class="wrapper">
       <div class="container">
-        <div class="row center-sm">
+        <div class="row center-xs">
           <div class="col-xs-12">
             <h2 class="title">HOW TO USE</h2>
             <h3>YUNA iOS / Android</h3>
