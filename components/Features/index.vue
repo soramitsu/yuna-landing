@@ -13,7 +13,7 @@
     <article class="card-wrapper">
       <div class="container">
         <div class="row middle-xs">
-          <div class="col-xs-12 col-sm-10 col-md-7 col-lg-6">
+          <div class="col-xs-12 col-md-7 col-lg-6">
             <div class="card">
               <span class="title number">01</span>
               <h3 class="subtitle card-title">You enter information only once</h3>
@@ -32,7 +32,7 @@
     <article class="card-wrapper green left">
       <div class="container">
         <div class="row middle-xs">
-          <div class="col-xs-12 col-sm-offset-2 col-sm-10 col-md-offset-0 col-md-7 col-lg-6">
+          <div class="col-xs-12 col-md-7 col-lg-6">
             <div class="card">
               <span class="title number">02</span>
               <h3 class="subtitle card-title">Smooth app integration</h3>
@@ -51,7 +51,7 @@
     <article class="card-wrapper orange">
       <div class="container">
         <div class="row middle-xs">
-          <div class="col-xs-12 col-sm-10 col-md-7 col-lg-6">
+          <div class="col-xs-12 col-md-7 col-lg-6">
             <div class="card">
               <span class="title number">03</span>
               <h3 class="subtitle card-title">Get and use YUNA point</h3>
@@ -241,9 +241,9 @@ export default {
   top: -3rem;
   display: flex;
   overflow: hidden;
-  margin-bottom: -3rem;
   justify-content: center;
-  padding-left: 2rem;
+  margin-bottom: -3rem;
+  padding-left: 3rem;
   height: 16rem;
 }
 
@@ -251,12 +251,6 @@ export default {
   .yunya-container {
     top: -3.5rem;
     margin-bottom: -3.5rem;
-    justify-content: flex-end;
-    padding-left: 0;
-  }
-
-  .yunya-container.left {
-    justify-content: flex-start;
   }
 }
 
@@ -264,8 +258,14 @@ export default {
   .yunya-container  {
     position: initial;
     overflow: initial;
+    justify-content: flex-end;
     margin: 0;
+    padding-left: 0;
     height: initial;
+  }
+
+  .yunya-container.left {
+    justify-content: flex-start;
   }
 }
 
@@ -279,6 +279,7 @@ export default {
   .yunya {
     position: relative;
     top: -2rem;
+    margin-right: 0;
     margin-bottom: -2rem;
     height: 24.5rem;
   }
