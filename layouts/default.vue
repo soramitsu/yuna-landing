@@ -14,11 +14,16 @@ html {
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
   box-sizing: border-box;
+  line-height: 1.5;
 }
 
 *, *:before, *:after {
   box-sizing: border-box;
   margin: 0;
+}
+
+p+p {
+  margin-top: .5rem;
 }
 
 body {

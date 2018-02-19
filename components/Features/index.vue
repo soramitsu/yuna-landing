@@ -16,8 +16,8 @@
           <div class="col-xs-12 col-md-7 col-lg-6">
             <div class="card">
               <span class="title number">01</span>
-              <h3 class="subtitle card-title">You enter information only once</h3>
-              <p class="text">Let's register your information with YUNA. Information is stored only on your terminal. It will not be transmitted outside without your permission</p>
+              <h3 class="subtitle card-title">{{ $t('features.first.title') }}</h3>
+              <div class="text"><p v-for="p in $t('features.first.text')" :key="p">{{ p }}</p></div>
             </div>
           </div>
           <div class="col-xs-12 col-md-5 col-lg-6 yunya-wrapper">
@@ -35,8 +35,8 @@
           <div class="col-xs-12 col-md-7 col-lg-6">
             <div class="card">
               <span class="title number">02</span>
-              <h3 class="subtitle card-title">Smooth app integration</h3>
-              <p class="text">You can complete registration of allied apps smoothly</p>
+              <h3 class="subtitle card-title">{{ $t('features.second.title') }}</h3>
+              <div class="text"><p v-for="p in $t('features.second.text')" :key="p">{{ p }}</p></div>
             </div>
           </div>
           <div class="col-xs-12 col-md-5 col-lg-6 first-md yunya-wrapper-green">
@@ -54,8 +54,8 @@
           <div class="col-xs-12 col-md-7 col-lg-6">
             <div class="card">
               <span class="title number">03</span>
-              <h3 class="subtitle card-title">Get and use YUNA point</h3>
-              <p class="text">You can get points by using YUNA. You can earn points by activating, such as registering and enjoing YUNA cooperation games.</p>
+              <h3 class="subtitle card-title">{{ $t('features.third.title') }}</h3>
+              <div class="text"><p v-for="p in $t('features.third.text')" :key="p">{{ p }}</p></div>
             </div>
           </div>
           <div class="col-xs-12 col-md-5 col-lg-6 yunya-wrapper-orange">

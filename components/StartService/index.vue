@@ -4,9 +4,9 @@
       <div class="container">
         <div class="row">
           <div class="col-xs-12 col-md-offset-1 col-md-5 col-lg-4">
-            <h2 class="subtitle">Start service smoothly</h2>
+            <h2 class="subtitle">{{ $t('start.title') }}</h2>
             <div class="info">
-              <p>YUNA releases you from the troublesome service registration.</p>
+              <p v-for="p in $t('start.text')" :key="p">{{ p }}</p>
             </div>
             <img src="~/assets/StartService/registration.svg" class="registration" />
           </div>

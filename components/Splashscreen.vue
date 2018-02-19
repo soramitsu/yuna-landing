@@ -11,8 +11,7 @@
           <div class="left">
             <h2 class="title gradient">CONNECTING+<br/>IDENTITY</h2>
             <div class="info">
-              <p>YUNA will prove you are yourself.</p>
-              <p>It can help startdash when you want to use a service</p>
+              <p v-for="p in $t('splashscreen.description')" :key="p">{{ p }}</p>
             </div>
             <store-buttons />
           </div>
