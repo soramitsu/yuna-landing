@@ -10,7 +10,7 @@
         <div class="col-xs-12 col-sm-7 col-md-5 col-lg-4">
           <div class="left">
             <div class="info-container">
-              <h2 class="title gradient">CONNECTING+<br/>IDENTITY</h2>
+              <h2 class="title gradient connectingidentity">CONNECTING+<br/>IDENTITY</h2>
               <div class="info">
                 <p v-for="p in $t('splashscreen.description')" :key="p">{{ p }}</p>
               </div>
@@ -205,15 +205,21 @@ export default {
   }
 }
 
+.connectingidentity {
+  font-size: 36px;
+}
+
 .info-container {
   text-align: left;
   display: inline-block;
+  max-width: 280px;
 }
 
 @media screen and (min-width: 36rem) {
   .info-container {
     text-align: left;
     display: block;
+    max-width: initial;
   }
 }
 </style>
