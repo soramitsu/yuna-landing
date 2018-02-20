@@ -11,8 +11,7 @@ export default ({ app, store }) => {
     fallbackLocale: 'en',
     messages: {
       'en': require('~/locales/en.json'),
-      'ja': require('~/locales/ja.json'),
-      'ru': require('~/locales/ru.json')
+      'ja': require('~/locales/ja.json')
     }
   })
 }

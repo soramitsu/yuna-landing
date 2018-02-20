@@ -45,6 +45,6 @@ module.exports = {
     middleware: 'i18n'
   },
   generate: {
-    routes: ['/', '/en', '/ru']
+    routes: ['/', '/en']
   }
 }

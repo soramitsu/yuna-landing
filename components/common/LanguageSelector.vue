@@ -2,7 +2,6 @@
   <div>
     <nuxt-link to="/en" :class="locale === 'en' ? 'link link-active' : 'link'">en</nuxt-link>
     <nuxt-link to="/" :class="locale === 'ja' ? 'link link-active' : 'link'">ja</nuxt-link>
-    <nuxt-link to="/ru" :class="locale === 'ru' ? 'link link-active' : 'link'">ru</nuxt-link>
   </div>
 </template>
 

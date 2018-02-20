@@ -1,5 +1,5 @@
 export const state = () => ({
-  locales: ['ja', 'en', 'ru'],
+  locales: ['ja', 'en'],
   locale: 'ja'
 })
 
