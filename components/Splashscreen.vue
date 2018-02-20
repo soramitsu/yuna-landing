@@ -6,14 +6,16 @@
           <img src="~/assets/Splashscreen/yuna-logo.svg" class="logo" />
         </div>
       </div>
-      <div class="row middle-sm center-sm">
+      <div class="row middle-sm center-xs">
         <div class="col-xs-12 col-sm-7 col-md-5 col-lg-4">
           <div class="left">
-            <h2 class="title gradient">CONNECTING+<br/>IDENTITY</h2>
-            <div class="info">
-              <p v-for="p in $t('splashscreen.description')" :key="p">{{ p }}</p>
+            <div class="info-container">
+              <h2 class="title gradient">CONNECTING+<br/>IDENTITY</h2>
+              <div class="info">
+                <p v-for="p in $t('splashscreen.description')" :key="p">{{ p }}</p>
+              </div>
+              <store-buttons />
             </div>
-            <store-buttons />
           </div>
         </div>
         <div class="hidden-xs col-sm-offset-1 col-sm-4 col-md-4 col-lg-3 col-xl-2">
@@ -190,6 +192,28 @@ export default {
 @media screen and (min-width: 75rem) {
   .slide {
     padding-bottom: 2.5rem;
+  }
+}
+
+.left {
+  text-align: center;
+}
+
+@media screen and (min-width: 36rem) {
+  .left {
+    text-align: left;
+  }
+}
+
+.info-container {
+  text-align: left;
+  display: inline-block;
+}
+
+@media screen and (min-width: 36rem) {
+  .info-container {
+    text-align: left;
+    display: block;
   }
 }
 </style>
