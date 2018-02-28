@@ -166,7 +166,7 @@ export default {
 
 .phone-screen.placeholder {
   z-index: -2;
-  background: url("~/assets/Splashscreen/yuna-logo.svg") no-repeat;
+  /* background: url("~/assets/Splashscreen/yuna-logo.svg") no-repeat; */
   background-color: white;
   background-position: center;
   background-size: 50%;
