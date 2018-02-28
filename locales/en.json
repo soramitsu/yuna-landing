@@ -33,5 +33,31 @@
         "Look forward♪"
       ]
     }
+  },
+  "tutorial": {
+    "title": "HOW TO USE",
+    "subtitle": "YUNA iOS / Android",
+    "lessons": [
+      {
+        "title": "Registration your information",
+        "text": "Let's type in step-by-step. No plobrem to skip it and enter later."
+      },
+      {
+        "title": "Get YUNA points!",
+        "text": "You can earn points according to information input. Points acquired along with \"GET points\" are displayed. In addition to weekly getting points, more you use YUNA, the more points you earn."
+      },
+      {
+        "title": "HOME",
+        "text": "When the initial registration is completed, the HOME screen will be displayed. Initial registration, ID registration, SNS registration becomes possible. As a function to be usable in the future, the upper left button will be able to access the QR scan function camera and the upper right button will be able to access the marketplace."
+      },
+      {
+        "title": "ID registration",
+        "text": "Register ID card. You can register driving licence, pssport, SSN card here. Let's take pocture of the card and passport."
+      },
+      {
+        "title": "ID selfie",
+        "text": "You will be able to shoot ID selfie, after you register the card and passport. This is necessary to prove that the users themselves own the card. \"Your code\" is your own 6 digit code. To shoot ID selfie, hold hand with ID card and your code as one set, take selfie by your mobile phone."
+      }
+    ]
   }
 }

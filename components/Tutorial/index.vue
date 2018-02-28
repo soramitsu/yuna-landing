@@ -17,40 +17,23 @@
         :autoplayHoverPause="true"
         :paginationActiveColor="'#B132E4'"
         ref="tutorial_carousel">
-          <slide class="slide">
+          <slide class="slide" v-for="(item, index) in $t('tutorial.lessons')" :key="'slide-'+index">
             <div class="container large-mobile">
                 <div class="row middle-sm center-md">
                   <div class="col-xs-12 col-sm-3 col-md-3 col-lg-2">
                     <figure class="tutorial-image-wrapper">
-                      <img src="~/assets/Tutorial/tutorial-1.svg" class="tutorial-image">
+                      <img src="~/assets/Tutorial/mock.svg" class="tutorial-image">
+                      <img :src="'/images/Screenshots/' + locale + '/' + screenshots[index]" class="tutorial-screenshot" />
                     </figure>
                   </div>
                   <div class="col-xs-12 first-xs last-sm col-sm-8 col-sm-offset-1 col-md-8 col-lg-6 col-xl-5">
                     <div class="card">
-                      <p class="subtitle number colored hidden-xs">01</p>
-                      <h3 class="subtitle card-title">You enter information only once</h3>
-                      <p class="text">Let's register your information with YUNA. Information is stored only on your terminal. It will not be transmitted outside without your permission</p>
+                      <p class="subtitle number colored hidden-xs">{{'0'+(index+1)}}</p>
+                      <h3 class="subtitle card-title">{{ item.title }}</h3>
+                      <p class="text">{{ item.text }}</p>
                     </div>
                   </div>
                 </div>
-            </div>
-          </slide>
-          <slide class="slide">
-            <div class="container large-mobile">
-                <div class="row middle-sm center-md">
-                  <div class="col-xs-12 col-sm-3 col-md-3 col-lg-2">
-                    <figure class="tutorial-image-wrapper">
-                      <img src="~/assets/Tutorial/tutorial-1.svg" class="tutorial-image">
-                    </figure>
-                  </div>
-                  <div class="col-xs-12 first-xs last-sm col-sm-8 col-sm-offset-1 col-md-8 col-lg-6 col-xl-5">
-                    <div class="card">
-                      <p class="subtitle number colored hidden-xs">02</p>
-                      <h3 class="subtitle card-title">Second tutorial slide</h3>
-                      <p class="text">First wasn't enough? Well, read this one as well. Huh.</p>
-                  </div>
-                </div>
-              </div>
             </div>
           </slide>
         </carousel>
@@ -67,12 +50,18 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
+
 export default {
   data () {
     return {
-      showCarousel: false
+      showCarousel: false,
+      screenshots: ['01_email.png', '02_get_points.png', '03_home_icon.png', '04_id_card.png', '05_photo_selfie.png']
     }
   },
+  computed: mapState([
+    'locale'
+  ]),
   methods: {
     slideCarouselForward () {
       if (this.showCarousel) this.$refs['tutorial_carousel'].advancePage('forward')
@@ -103,7 +92,26 @@ export default {
   }
 }
 
+.tutorial-screenshot {
+  position: absolute;
+  height: 194.5%;
+  top: 80%;
+  margin-left: 5px;
+  border: 1px solid #E6E6E6;
+}
+
+@media screen and (min-width: 36rem) {
+  .tutorial-screenshot {
+    width: 84%;
+    height: auto;
+    margin: 0;
+    right: 4.5%;
+    top: 26%;
+  }
+}
+
 .tutorial-image-wrapper {
+  position: relative;
   display: flex;
   justify-content: center;
   margin-top: 2rem;
@@ -140,7 +148,7 @@ export default {
   .tutorial-image {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
   }
 }
 

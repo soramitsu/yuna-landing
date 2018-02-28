@@ -29,11 +29,13 @@
                 :loop="true"
                 :perPage="1" 
                 :paginationEnabled="true"
+                :paginationPadding="5"
+                :paginationSize="6"
                 :navigationEnabled="false"
                 :autoplayHoverPause="true"
                 :paginationActiveColor="'#FFE17F'">
                   <slide class="slide" v-for="image in screenshots" :key="image">
-                    <img :src="'/images/Screenshots/' + image" class="phone-screenshot" />
+                    <img :src="'/images/Screenshots/' + locale + '/' + image" class="phone-screenshot" />
                   </slide>
                 </carousel>
               </div>
@@ -47,6 +49,7 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 import StoreButtons from '~/components/common/StoreButtons.vue'
 
 export default {
@@ -56,9 +59,12 @@ export default {
   data () {
     return {
       showCarousel: false,
-      screenshots: ['screenshot-1.jpg', 'screenshot-2.jpg', 'screenshot-3.jpg']
+      screenshots: ['00_splash.png', '01_email.png', '02_get_points.png', '03_home_icon.png', '04_id_card.png', '05_photo_selfie.png']
     }
   },
+  computed: mapState([
+    'locale'
+  ]),
   mounted () {
     this.showCarousel = true
   }
