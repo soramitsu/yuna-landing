@@ -23,14 +23,14 @@
             <img class="phone-mock" src="~/assets/Splashscreen/phone-mock.svg" />
             <div class="phone-screen">
               <div v-if="showCarousel">
-                <carousel 
+                <carousel
                 :autoplay="true"
                 :autoplayTimeout="8000"
                 :loop="true"
-                :perPage="1" 
+                :perPage="1"
                 :paginationEnabled="true"
                 :paginationPadding="5"
-                :paginationSize="6"
+                :paginationSize="5"
                 :navigationEnabled="false"
                 :autoplayHoverPause="true"
                 :paginationActiveColor="'#FFE17F'">
@@ -59,7 +59,7 @@ export default {
   data () {
     return {
       showCarousel: false,
-      screenshots: ['00_splash.png', '01_email.png', '02_get_points.png', '03_home_icon.png', '04_id_card.png', '05_photo_selfie.png']
+      screenshots: ['00_splash.png', '01_email.png', '03_home_icon.png', '04_id_card.png', '05_photo_selfie.png']
     }
   },
   computed: mapState([

@@ -10,8 +10,8 @@
         </div>
       </div>
       <div v-if="showCarousel" class="carousel">
-        <carousel 
-        :perPage="1" 
+        <carousel
+        :perPage="1"
         :paginationEnabled="true"
         :navigationEnabled="false"
         :autoplayHoverPause="true"
@@ -41,7 +41,7 @@
           <button type="button" class="carousel-button back" @click="slideCarouselBackward"/>
         </div>
         <div class="button-container right hidden-xs hidden-sm hidden-md">
-          <button type="button" class="carousel-button" @click="slideCarouselForward"/>    
+          <button type="button" class="carousel-button" @click="slideCarouselForward"/>
         </div>
       </div>
     </div>
