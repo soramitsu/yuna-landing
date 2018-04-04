@@ -215,6 +215,12 @@ export default {
   font-size: 36px;
 }
 
+@media screen and (min-width: 48rem) {
+  .connectingidentity {
+    font-size: 50px;
+  }
+}
+
 .info-container {
   text-align: left;
   display: inline-block;
