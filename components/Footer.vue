@@ -10,7 +10,6 @@
         <div class="col-xs-12 col-md-7 col-lg-8">
           <a class="logo"><img src="~/assets/Footer/yuna.svg" class="icon" /></a>
           <a class="logo"><img src="~/assets/Footer/soramitsu.svg" class="icon" /></a>
-          <a class="logo"><img src="~/assets/Footer/iroha.svg" class="icon" /></a>
         </div>
       </div>
       <div class="bottom">
