@@ -51,8 +51,9 @@ export default {
 .footer {
   color: white;
   padding: 4rem 1rem 2rem 1rem;
-  background: url('~/assets/Footer/background.svg');
-  background-size: 100% 100%;
+  background: url('~/assets/Footer/lp_bg_1.svg'), url('~/assets/Footer/lp_bg_2.svg'), url('~/assets/Footer/lp_bg_3.svg');
+  background-size: cover;
+  background-position:center;
   background-repeat: no-repeat;
 }
 
