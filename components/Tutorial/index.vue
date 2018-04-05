@@ -94,9 +94,9 @@ export default {
 
 .tutorial-screenshot {
   position: absolute;
-  height: 194.5%;
-  top: 80%;
-  margin-left: 5px;
+  height: 65%;
+  top: 26%;
+  margin-left: 8px;
   border: 1px solid #E6E6E6;
 }
 
@@ -115,17 +115,14 @@ export default {
   display: flex;
   justify-content: center;
   margin-top: 2rem;
-  margin-bottom: 30vh;
-  height: 20vh;
+  height: auto;
 }
 
 @media screen and (min-width: 36rem) {
   .tutorial-image-wrapper {
     justify-content: flex-end;
     margin-top: 0;
-    margin-bottom: 0;
     max-height: 50vh;
-    height: auto;
   }
 }
 
