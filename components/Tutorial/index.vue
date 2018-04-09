@@ -114,7 +114,6 @@ export default {
   position: relative;
   display: flex;
   justify-content: center;
-  margin-top: 2rem;
   height: auto;
 }
 
@@ -122,19 +121,16 @@ export default {
   .tutorial-image-wrapper {
     justify-content: flex-end;
     margin-top: 0;
-    max-height: 50vh;
   }
 }
 
 @media screen and (min-width: 48rem) {
   .tutorial-image-wrapper {
-    max-height: 60vh;
   }
 }
 
 @media screen and (min-width: 62rem) {
   .tutorial-image-wrapper {
-    max-height: 65vh;
   }
 }
 
@@ -196,6 +192,16 @@ export default {
   .card-title {
     margin-bottom: 2rem;
     font-size: 1.75rem;
+  }
+}
+
+.text {
+  height: 15rem;
+}
+
+@media screen and (min-width: 36rem) {
+  .text {
+    height: auto;
   }
 }
 
