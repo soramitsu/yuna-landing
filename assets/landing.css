@@ -607,3 +607,66 @@ h3,
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* Product landing (2026-11-28) */
+
+.header-nav {
+  align-items: center;
+}
+
+.button.small {
+  min-height: 40px;
+  padding: 6px 16px;
+  font-size: 0.95rem;
+}
+
+.button.large {
+  min-height: 56px;
+  padding: 12px 32px;
+  font-size: 1.1rem;
+}
+
+.button.light {
+  border-color: transparent;
+  background: #fff;
+  color: var(--brand-deep);
+}
+
+.button.light:hover {
+  background: #f6e9ff;
+  color: var(--brand-deep);
+}
+
+.band-deep a.button.light,
+.band-deep a.button.light:hover {
+  color: var(--brand-deep);
+}
+
+@media (min-width: 860px) {
+  .steps.steps-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .steps.steps-3 li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .features {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.closing .wrap {
+  text-align: center;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.closing h2::before {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.closing .actions {
+  justify-content: center;
+}
