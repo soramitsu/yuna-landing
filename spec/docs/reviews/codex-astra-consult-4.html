@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>YUNA Draft 5 adversarial review — growth measurement and guest handoff — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/reviews/codex-astra-consult-4.html">
+<meta property="og:title" content="YUNA Draft 5 adversarial review — growth measurement and guest handoff — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/reviews/codex-astra-consult-4.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html" aria-current="page">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html" aria-current="page">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#findings">Findings</a></li><li><a href="#proposed-measurement-contract">Proposed measurement contract</a><ol><li><a href="#handoff-and-attribution">Handoff and attribution</a></li><li><a href="#k-and-channel-reporting">K and channel reporting</a></li></ol></li><li><a href="#sample-sizes-and-release-decision">Sample sizes and release decision</a></li><li><a href="#corrected-and-additional-acceptance-journeys">Corrected and additional acceptance journeys</a></li><li><a href="#verification-limits">Verification limits</a></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/reviews/codex-astra-consult-4.md</code></p>
+    <article class="markdown">
+<blockquote>
+<p>Review of Draft 5 (<code>a956005</code>) by Codex <code>gpt-6.2-astra</code> at ultra reasoning, read-only, 2026-11-25. Brief: growth measurements against the guest-to-member handoff, privacy and acceptance journeys. Recorded verbatim; Appendix D of SPEC.md records what Draft 6 applied.</p>
+</blockquote>
+<h1 id="yuna-draft-5-adversarial-review--growth-measurement-and-guest-handoff">YUNA Draft 5 adversarial review — growth measurement and guest handoff<a class="h-anchor" href="#yuna-draft-5-adversarial-review--growth-measurement-and-guest-handoff" aria-hidden="true" tabindex="-1">#</a></h1>
+<p><strong>Verdict — the growth row blocks G0 as written.</strong> At <code>a956005</code>, §14.4 requires design-partner baselines at G0, §16 D8 says “partners unassigned,” and the observed denominator for every proposed measure is <strong>zero</strong>. Draft 5 also gives a share token more evidentiary weight than it can bear. It identifies a projection, but cannot establish how many people opened it, who saved it, or whether the guest who acted became the member who later presented it. Keep <strong>40%, 10%, 25% and 60%</strong> visible as hypotheses. Freeze their definitions and evidence plan at G0, test them with consenting partner cohorts at G3, and require a passing result before the single G5 release. The guest publishing and share-back contracts also need correction before journey 32 can meaningfully pass. <a href="/spec/SPEC.html">Growth model</a> · <a href="/spec/SPEC.html">Gates and targets</a> · <a href="/spec/SPEC.html">Owner decisions</a></p>
+<h2 id="findings">Findings<a class="h-anchor" href="#findings" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The replacement wording and protocol choices below are proposals for Draft 6. In particular, I chose <strong>explicit hosting of a published guest card</strong> to preserve the promise that the next recipient can open it on the web and continue the loop.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Sections affected</th>
+<th>Severity</th>
+<th>Proposed fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guest drafting has two incompatible contracts. Step 4 says “share at once,” Card Studio permits a web guest to start a draft, and journey 1 enforces a matrix that denies guests both actions.</td>
+<td>§§2.6, 4.1, 4.4, 7.1, 8.3, 14.5 J1/J32, D9</td>
+<td>must fix in Draft 6</td>
+<td>“A guest may design and explicitly share an unsigned card marked <em>Unverified</em>. A signup draft is a native signup awaiting the four INV-6 readbacks. A member may sign a projection in the native app.” Put <strong>Yes, unsigned level 0</strong> in both pre-member sharing cells. Keep handshake, introductions and signed consent member-only. Update §8.3 to distinguish a standalone guest page from an app-approved member session.</td>
+</tr>
+<tr>
+<td>The next recipient cannot open a draft “kept in their browser.” The only specified public URL maps to “one signed projection,” and §4.4 deletion assumes an account and alias.</td>
+<td>§§2.6, 4.4, 6.1–6.3, 12.2–12.3, 13, J31/J32</td>
+<td>must fix in Draft 6</td>
+<td>“The editable draft stays on this browser. <strong>Publish unverified card</strong> shows the selected fields and explains that YUNA and anyone with the link can read them. Publication creates a separate unsigned, unlisted copy.” Give it a random read token, a separate deletion capability, generic preview metadata and a seven-day expiry. YUNA can moderate the published plaintext, accept reports, withdraw the link and hear appeals without a guest account. Disable serving and purge caches on withdrawal, prevent resurrection on restore, and expire backup copies within a stated period, proposed 30 days. Clearing the browser, withdrawing the hosted copy and deleting a recipient’s saved copy are three different operations. Disclose that distinction before publication.</td>
+</tr>
+<tr>
+<td>The browser lacks an authenticated share-back destination. §4.3 defines an X25519 wrapping key. The enumerated signed <code>YunaCardV1</code> bytes omit it. Level 1 accepts a signing key carried with the card.</td>
+<td>§§2.6, 4.3–4.4, 6.1–6.3, 12.1, Appendix B, J17/J32</td>
+<td>must fix in Draft 6</td>
+<td>“A versioned projection signed by the member binds the share-back purpose, X25519 <strong>public</strong> key, key version and expiry to this network, account, card and revision. Before accepting details, the browser verifies the current account/handle/signing-key binding, projection signature and card status.” Disable share-back for missing or stale bindings, withdrawn cards and level-0 guest cards. Only the public receiving key enters the guest browser.</td>
+</tr>
+<tr>
+<td>“YUNA cannot read them” omits both delivery metadata and malicious page code. §8.3 acknowledges that delivered code can read browser contents. §12.1 describes exposure only for a linked session.</td>
+<td>§§2.6, 8.3, 9.5, 12.1–12.3, 13, J5/J32</td>
+<td>must fix in Draft 6</td>
+<td>“With the specified client, only the intended member can decrypt the share-back. Delivery exposes the source token, destination, submission and pickup times, ciphertext size and network endpoints to the service handling the request. Compromised guest-page code can read form input before encryption.” Delete ciphertext on pickup or after seven days, redact capabilities and endpoints from telemetry, and specify expiry for replay protection. The §6.5 handshake mailbox has its own addressing and retention contract. Sharing details back must never silently publish the guest card or create a Taga consent receipt.</td>
+</tr>
+<tr>
+<td>“First opens” has no person-level denominator. Email signatures, reusable tags and forwarded links can expose one token to many people. One person can open several tokens. §11.3 already says forwarding “proves nothing about who opened it.”</td>
+<td>§§2.6, 6.3–6.6, 11.3, 14.4, 15</td>
+<td>blocks G0</td>
+<td>“Production counts a token once on its first qualifying interactive activation. Raw GET, HEAD, preview, prefetch, known crawler and identified owner-preview requests do not activate it.” Deduplicate retries without an opener identifier. Anonymous owner opens and human-like automation remain indistinguishable. Use <strong>activated tokens</strong> in operational reports and the independently enumerated guest denominator below for the hypothesis.</td>
+</tr>
+<tr>
+<td>“Save” and “make” lack observable completion events. Serving a <code>.vcf</code>, issuing a pass, opening Wallet and mounting a template are all compatible with abandonment. An automatic draft after share-back can double-count one guest.</td>
+<td>§§2.6, 6.3, 7.1, 7.6, 14.4–14.5, 15</td>
+<td>blocks G0</td>
+<td>Reserve <strong>saved</strong> for a confirmed Contacts or Wallet save. Label production events by what happened, such as <strong>vCard delivered</strong> or <strong>Wallet action started</strong>. Count <strong>made</strong> on an explicit successful local draft save. Give each eligible guest one engagement outcome for either a delivered share-back or a completed draft. Saving the received card is a parallel outcome, with no prerequisite to engage.</td>
+</tr>
+<tr>
+<td>A one-recipient token makes a passive count identifying in context. If I gave a link only to Alice, “1 person saved” tells me something about Alice even though the report has no name.</td>
+<td>§§2.6, 9.5, 11.3, 12.2, 13, J5/J35, D4</td>
+<td>blocks G0</td>
+<td>Treat that inference as personal data for product design and take the market-specific classification to §13 counsel. Remove passive open/save counts from individual sharers’ views and exports. Show details a guest deliberately sent back, labelled <em>Unverified</em>. Release passive statistics only for fixed, pooled cohorts across sharers with small-cell and complementary suppression. Twenty tokens cannot establish twenty distinct people.</td>
+</tr>
+<tr>
+<td>A store install, a first launch, carrying cards, and becoming a member are four events. §15 asks for installs and the share of <em>all</em> openers who later join. §14.4 says “25% of those.”</td>
+<td>§§2.6, 4.1, 4.4, 6.3, 8.3–8.4, 14.4–14.5 J33, 15</td>
+<td>blocks G0</td>
+<td>“Of first-opening guests who shared back or completed a draft, count those who explicitly carried an originating card or draft into the app and first reached INV-6 within 30 days of opening.” Keep every eligible engager in the denominator, including those declining carry-over. Report direct-store membership as unattributed. An install that never launches supplies no individual YUNA observation.</td>
+</tr>
+<tr>
+<td>Token creation can precede a cancelled share. A signed offline QR puts its card in a fragment that “is not sent in the page request.” Offline NFC and rich transfer can finish without any server request.</td>
+<td>§§2.6, 6.4–6.6, 14.4, J4/J34, 15</td>
+<td>blocks G0</td>
+<td>Define first-week sharing as delivery of the new member’s own signed card to another person, across any transport. Include every new member in the cohort. Use partner observation or recipient-confirmed delivery for the gate. Keep token issuance, attempted send, authenticated tag tap and completed delivery as separate counts.</td>
+</tr>
+<tr>
+<td>K changes meaning across sections. Its factors use share-back and install, its lever includes <em>Make one like this</em>, and its stated result is new members. It misses a guest who saves, carries the card and joins directly.</td>
+<td>§§2.6, 14.4, 15, D11</td>
+<td>blocks G0</td>
+<td>Define first-year <strong>attributable K</strong> directly as credited first INV-6 memberships divided by all mature referring-cohort members, including zero-recruit members. Include both the engaged and direct paths. Define seeding channel as the inviter’s channel at entry. Keep save rate as a guest-value measure.</td>
+</tr>
+<tr>
+<td>“Replaced … at G0” and “a miss is fixed before G5” supply neither evidence nor a pass rule. G3’s gate text does not name growth. G5 explicitly names commercial acceptance.</td>
+<td>§§14.1–14.5, 15, D5/D8/D11</td>
+<td>blocks G0</td>
+<td>Adopt the gate language below. Keep paying employer and event-community recruitment with the §14.2 owner. Taga adoption under D5, CRM captures, commercial renewal and §14.4’s million-member capacity assumption supply no guest funnel observations.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="proposed-measurement-contract">Proposed measurement contract<a class="h-anchor" href="#proposed-measurement-contract" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Evidence owner for all five rows:</strong> the <strong>YUNA product owner</strong>, accountable through §14.1 workstream 15, Growth. At G0 record the individual holding that role or a named delegate who accepts the evidence record. Draft 5 assigns partner recruitment to the owner and names no individual growth evidence custodian. <a href="/spec/SPEC.html">Workstreams and partner dependency</a></p>
+<p>For the partner test, <strong>O</strong> is the number of consenting non-members independently observed opening a signed member card for the first time. Recruit before the action, admit each guest once, and use a fresh token for one witnessed invitation. Include the guest who opens and immediately leaves. <strong>E</strong> is the subset who engage as defined below. <strong>M</strong> is every first INV-6 completion in the predeclared partner membership cohort, including direct-store and company-seeded entrants. A person bringing an existing SORA Nexus account can still be a new YUNA member. Recovery, rekeying and reinstalling do not create another member. Use UTC elapsed time and half-open intervals, so an event exactly at day 7 or day 30 is outside its window.</p>
+<p>The observability column describes routine product measurement. A consenting partner may verify an outcome on the participant’s device and submit aggregate tallies. Keep that study distinct from passive telemetry. In particular, never recruit the denominator from people who clicked <strong>Save</strong>, answered a follow-up, or completed a handoff.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>Quantity and hypothesis</th>
+<th>Numerator</th>
+<th>Denominator and unit</th>
+<th>Window and anchor</th>
+<th>Exclusions</th>
+<th>Measurable without tracking?</th>
+<th>Observed n · proposed minimum effective n, G0 baseline / G3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Save ≥40%</strong></td>
+<td>Guests with at least one confirmed OS contact import or completed Apple/Google Wallet addition. Verify locally or by partner observation without collecting the contact.</td>
+<td>O, one guest</td>
+<td>First 24 hours from the eligible open</td>
+<td>Cancelled or failed imports, downloads alone, local browser retention alone, repeat saves</td>
+<td><strong>No</strong> for actual saves across all paths. Artifact delivery and button activation are measurable separately.</td>
+<td><strong>0 · 97 / 385</strong> openers</td>
+</tr>
+<tr>
+<td><strong>Share back or make ≥10%</strong></td>
+<td>Guests with a sealed share-back accepted for delivery, an explicitly saved nonempty draft from the template, or both. Count once.</td>
+<td>O, one guest</td>
+<td>First 24 hours from the same open, while still a guest</td>
+<td>Empty or automatic drafts, previews, retries, duplicates. No prior contact save required.</td>
+<td><strong>No</strong> for unique guests across ordinary web traffic. Token activity and a local draft-completion signal can be measured within the defined study.</td>
+<td><strong>0 · 385 / 1,068</strong> openers</td>
+</tr>
+<tr>
+<td><strong>Attributed join ≥25%</strong></td>
+<td>Members of E who selected carry-over and source credit, then first completed all four INV-6 readbacks. Same guest verified in the partner cohort.</td>
+<td>E, one engaged guest, including those with no handoff</td>
+<td>After engagement and before 30 days from the <strong>first eligible open</strong></td>
+<td>Install or signup start alone, incomplete readbacks, existing members, second origins and replay. Direct-store/no-carry stays in E and earns zero attributed credit.</td>
+<td><strong>Lower bound</strong> on membership among this fixed E if same-guest credit is sound. Forwarded public tokens cannot establish that bound.</td>
+<td><strong>0 · 97 / 385</strong> engaged guests</td>
+</tr>
+<tr>
+<td><strong>First-week sharing ≥60%</strong></td>
+<td>New members whose own signed card reached at least one other person, confirmed by a recipient-side result or witnessed delivery, including offline</td>
+<td>M, one new member, including people who never share</td>
+<td>First seven days from that person’s first successful INV-6 readback</td>
+<td>Pre-membership drafts, token mint, QR display alone, self-open, cancelled send, duplicate deliveries</td>
+<td><strong>No</strong> for the full all-transport rate in routine telemetry. Confirmed positives divided by all M give a <strong>lower bound</strong> where other deliveries are unknown.</td>
+<td><strong>0 · 97 / 385</strong> new members</td>
+</tr>
+<tr>
+<td><strong>First-year attributable K</strong>, descriptive</td>
+<td>Distinct first INV-6 recruits credited to one inviter by explicit carry-over, whether or not the recruit engaged. Both first opening and recruit INV-6 fall in the inviter’s first year, and the recruit joins within 30 days of opening.</td>
+<td>All inviters in the entry cohort with a complete 365-day window, one member including zero recruits</td>
+<td><code>[inviter INV-6, +365 days)</code>. Assign the UTC entry month and one seeding channel at inviter entry.</td>
+<td>Existing members, self-credit, second inviter, replay, uncredited direct-store and offline paths. Retain unknown-channel inviters in the overall denominator.</td>
+<td><strong>Lower bound</strong> on eligible introductions followed by membership, under sound single credit. Causal acquisition and network-wide unique reach are <strong>not identifiable</strong> from the tokens.</td>
+<td><strong>0 · 97 / 385</strong> mature inviters <em>only under the variance assumption below</em></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The first three exclusions also apply to cohort admission where relevant. Public email signatures, reusable badges and forwarded event links can contribute to operational counts, but cannot independently establish O. Report enrollment, mature denominator, positives, missing outcomes and observation method for each partner. Unknown outcomes stay visible. If assigning them differently could change the gate, the evidence is inconclusive.</p>
+<h3 id="handoff-and-attribution">Handoff and attribution<a class="h-anchor" href="#handoff-and-attribution" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Proposed replacement for §2.6 step 5 and journey 33:</p>
+<blockquote>
+<p>After installation, the guest returns to the original browser and chooses saved cards or their editable draft in <strong>Open in the app</strong>. The browser hands the selected content to the native app through an explicit local transfer. The guest may also select one originating share for credit. Its share token is the sole attribution identifier carried between browser and app. Import works when source credit is declined. An earlier share-back remains delivered to its original recipient.</p>
+</blockquote>
+<p>Carry the selected projection bytes and draft locally. Strip unrelated origin tokens, exclude the sent share-back envelope, and disclose which draft fields will transfer. A store redirect or an app link alone supplies no verified transfer of browser storage. If storage disappeared or the device changed, ordinary signup still works and gets no source credit.</p>
+<p>For the proposed partner measurement, the app records the first INV-6 decision locally and the consenting participant can demonstrate the qualifying origin and outcome to the partner. YUNA receives the cohort tally. The authenticated signup service has no need to receive the source token, card list or guest browser identifier. <strong>If implementation sends the origin token with an authenticated signup or fetches it in that session, the service learns the guest-origin-to-new-account link at that moment.</strong> Deleting it later or omitting names from a dashboard does not undo that disclosure. Journey 33 must test the actual requests. A reusable token alone also cannot show that the person redeeming it was the one who engaged.</p>
+<h3 id="k-and-channel-reporting">K and channel reporting<a class="h-anchor" href="#k-and-channel-reporting" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>For any one mature cohort, let (J_E) be credited recruits who engaged, (J_D) credited recruits who joined directly after opening, and (M_Y) the full inviter cohort. Then (K_{\rm attr}=(J_E+J_D)/M_Y). On identical units and windows, “opens per inviter × engaged per open × joined per engager” gives only (J_E/M_Y). At the hypotheses, 100 first openers yield 10 engagers and 2.5 expected conditional joins. Multiplying by the 40% save rate would introduce a prerequisite §14.4 never states.</p>
+<p>Count recruits and inviters in the <strong>inviter’s</strong> preassigned employer, event or other seeding cohort. Keep an unknown bucket, publish only sufficiently pooled cells, and compute overall K from summed numerators and denominators. A partner can return these counts without supplying a person-to-person graph. §15’s unrestricted monthly breakdown for <em>every</em> channel has no demonstrated privacy-preserving data source. A 30-day cohort cannot establish a first-year K, and the §2.6 multiplier (1/(1-K)) assumes comparable reproduction across successive generations. An incomplete attributable K does not establish whether growth sustains itself.</p>
+<h2 id="sample-sizes-and-release-decision">Sample sizes and release decision<a class="h-anchor" href="#sample-sizes-and-release-decision" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>I used approximate <strong>95% marginal confidence intervals</strong>. For save, join and first-week sharing, the proposed planning precision is ±10 percentage points for an initial baseline and ±5 points at G3. For the 10% engagement hypothesis, use ±5 and ±3 points respectively. A ten-point margin would give little resolution near that target.</p>
+<p>For an independent proportion, (n=\lceil1.96^2p(1-p)/e^2\rceil). At the four hypothesised rates the G0/G3 calculations give <strong>93/369</strong> for save, <strong>139/385</strong> for engagement, <strong>73/289</strong> for join and <strong>93/369</strong> for first-week sharing. For example, (1.96^2(0.25)(0.75)/0.05^2=288.12), requiring 289 engaged guests. With no empirical prior, the table uses the conservative (p=0.5) minima. At 10% engagement, reaching 97 or 385 engaged guests takes about <strong>970 or 3,850 eligible opens in expectation</strong>. The actual mature engaged count controls the decision.</p>
+<p>K is a mean count per inviter. Plan (n=\lceil(1.96s/e_K)^2\rceil), where (s) is the between-inviter standard deviation in recruit count. <strong>Assuming</strong> (s=1) and half-widths of ±0.20 and ±0.10 recruits gives 97 and 385 mature inviters. There is no evidence yet for that variance. Estimate it from partner-held inviter counts including zeros and revise the requirement. For all measures, allow for clustering by inviter or event, publish partner-specific results, and use cluster-aware uncertainty where appropriate. The two D8 partners cannot establish a Japan-wide baseline.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 3">
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Proposed replacement wording</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>G0</strong></td>
+<td>“Confirm the other §14.4 targets. For growth, retain the four stated hypotheses. Freeze the metric definitions, privacy rules, synthetic counting fixtures, study windows, sample minima and pass rule. Record the accountable evidence owner, dated employer/event recruitment plan and collection dates. Record zero observed units and undefined rates until participants are observed.” The G0 sample figures above are what it would take to claim an <strong>estimated baseline</strong>. They are not observations required to freeze the plan. Preserve the §14.2 partner dependency.</td>
+</tr>
+<tr>
+<td><strong>G3</strong></td>
+<td>“The evidence owner reports counts, coverage and intervals from both paying partners under the frozen protocol. Assess the predeclared pooled partner cohort at the planned readout. Each of the four rates passes when its mature effective denominator meets its minimum, its interval meets the planned precision and its 95% lower confidence limit meets the stated floor.” Use Wilson intervals for independent proportions or the prespecified clustered equivalent. A miss on attributed joins can reflect lost attribution. It still fails to demonstrate the release requirement. Keep first-year K descriptive until mature.</td>
+</tr>
+<tr>
+<td><strong>G5</strong></td>
+<td>“Release requires all four growth tests green on evidence applicable to the release build. Following a miss, record the change and evaluate a fresh, fully mature cohort under the same definitions and decision rule before G5. An underpowered, privacy-invalid or missing result keeps qualification open.” Set the readout and retest plan before observing outcomes. Precision alone does not guarantee that a target will pass.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="corrected-and-additional-acceptance-journeys">Corrected and additional acceptance journeys<a class="h-anchor" href="#corrected-and-additional-acceptance-journeys" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 4">
+<table>
+<thead>
+<tr>
+<th>Journey</th>
+<th>Acceptance criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 and 32 — guest lifecycle</strong></td>
+<td>In a clean browser, save a received card and make a local draft without generating an account key. Verify that share-back alone never publishes it. Explicitly publish selected fields, then open the link on an independent recipient’s device. It shows <em>Unverified</em>, contains only those fields, and offers no member-only actions. Test local deletion, guest withdrawal with the deletion capability, report/takedown, expiry, cache eviction and restore. A previously downloaded copy remains readable.</td>
+</tr>
+<tr>
+<td><strong>5 — privacy across the request path</strong></td>
+<td>Plant recognizable contact fields, tokens and source/recipient identifiers. Exercise normal, failed, retried and external-navigation paths. Inspect ledger transactions, proxy/CDN logs, referrers, §9.5 correlation traces, analytics, crash reports and exports. Fail on contact contents, usable bearer tokens or a reconstructible exchange edge in those sinks. Separately inspect the operational delivery store against the explicit §12.2 metadata and deletion contract.</td>
+</tr>
+<tr>
+<td><strong>32 — sealed share-back</strong></td>
+<td>Verify successful decryption on the intended member’s device. Substitute a different valid X25519 key, alter the signed revision, use an old projection after recovery, withdraw the token and remove the ledger binding. Each case disables submission. Retry a valid delivery and count one engagement. Inspect network traffic and stored payloads for guest plaintext. State the honest-client assumption in the test result.</td>
+</tr>
+<tr>
+<td><strong>33 — handoff and membership</strong></td>
+<td>Exercise all, partial and declined imports, import with attribution declined, missing browser storage, direct-store signup, two possible sources, reinstall and interrupted redemption. Verify the selected objects on the native device and one or zero source credits. A delayed fourth INV-6 readback controls the join time. Test just before and exactly at day 30. Previously delivered share-backs are never resent. Inspect authenticated requests for origin-token leakage.</td>
+</tr>
+<tr>
+<td><strong>34 — first-week sharing</strong></td>
+<td>Cancel <strong>Announce my new card</strong>, send it through the chosen channel, then retry. Assert separate attempt and delivery outcomes. In airplane mode, deliver by signed QR, NFC session and rich transfer to another device. Count witnessed receipt once in the partner tally. Reconnection creates no fabricated online open or recipient edge. Test just before and exactly at day 7.</td>
+</tr>
+<tr>
+<td><strong>35 — singleton inference</strong></td>
+<td>Give one token to a known recipient who saves silently. The sharer cannot infer the save through the UI, API, export, date filters or differences between successive totals. Repeat with overlapping event and employer cohorts. An explicitly sent share-back appears as the guest supplied it. A suppressed channel cell cannot be reconstructed by subtracting the other channels from the total.</td>
+</tr>
+<tr>
+<td><strong>New — opening, saving and engagement</strong></td>
+<td>Replay HEAD, preview unfurl, prefetch, known crawler and owner-preview requests, followed by one eligible interaction and its retries. Expect one activated token. Have two people use the same forwarded token and one person use two tokens. Neither fixture yields a unique-person count. Separately cancel a vCard import and a Wallet addition, complete each, save a draft locally and both make <strong>and</strong> share back. Assert the exact numerator and denominator changes.</td>
+</tr>
+<tr>
+<td><strong>New — reconcile the cohort report</strong></td>
+<td>Seed fixtures with an engaged join, a direct attributable join, an engager who joins from the store without carry, an inviter with zero recruits, and an immature inviter. Check all five measures by hand against the report. Verify mutually exclusive channel credit, inclusion of zero-recruit mature inviters, exclusion of immature cohorts, and an undefined rate for a zero denominator. Synthetic cases never enter the partner sample.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="verification-limits">Verification limits<a class="h-anchor" href="#verification-limits" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>I verified that <code>HEAD</code>, local <code>master</code> and the recorded <code>origin/master</code> resolve to <code>a956005ffc9bcec6a7202f03d7e499cbdb7c6137</code>, and that the working <code>SPEC.md</code> matches its committed blob. I found no design-partner funnel observations in the YUNA materials or in targeted searches of <code>../taga</code>, including the Taga revision cited by Draft 5. The published specification supplies no deployed guest host, signed share-back key binding, tested browser-to-native transfer, measured save-path coverage, partner sample or named individual evidence owner. The proposed windows, hosting lifetimes, sampling precision and gate rules are Draft 6 decisions. No files were edited.</p>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#findings">Findings</a></li><li><a href="#proposed-measurement-contract">Proposed measurement contract</a><ol><li><a href="#handoff-and-attribution">Handoff and attribution</a></li><li><a href="#k-and-channel-reporting">K and channel reporting</a></li></ol></li><li><a href="#sample-sizes-and-release-decision">Sample sizes and release decision</a></li><li><a href="#corrected-and-additional-acceptance-journeys">Corrected and additional acceptance journeys</a></li><li><a href="#verification-limits">Verification limits</a></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

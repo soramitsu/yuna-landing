@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>codex-astra-consult-2 — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/reviews/codex-astra-consult-2.html">
+<meta property="og:title" content="codex-astra-consult-2 — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/reviews/codex-astra-consult-2.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html" aria-current="page">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html" aria-current="page">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    
+    <p class="doc-source">Source: <code>docs/reviews/codex-astra-consult-2.md</code></p>
+    <article class="markdown">
+<p><strong>1. Factual errors</strong></p>
+<ul>
+<li>
+<p><strong>§4.3 — The SDK algorithm claim is false.</strong> “Ed25519 is the only algorithm the SORA Nexus SDKs treat as the account algorithm” confuses the browser implementation with all SDKs. Native JavaScript supports other algorithms through its binding, and Swift recognises several account algorithms. Replace this with a YUNA design choice: standardise on Ed25519 for interoperability with the browser and Taga. See <span class="xref">JavaScript crypto</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/javascript/iroha_js/src/crypto.js:142</code> and <span class="xref">Swift account algorithms</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/IrohaSwift/Sources/IrohaSwift/AccountAddress.swift:771</code>.</p>
+</li>
+<li>
+<p><strong>§§4.1, 4.3 — “Any SORA wallet” is unsupported.</strong> Matching the JavaScript recovery derivation does not establish interoperability with every wallet, especially after signing-key rotation. The upstream signing-key derivation is an example, not a mandatory ecosystem convention; previously used signing keys remain reserved. Specify supported wallets, derivation versions, generation handling, and importing an account with an existing signing key without silently replacing it. See <span class="xref">browser derivation</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/javascript/iroha_js/src/crypto.browser.js:247</code> and <span class="xref">signing-key recipe and reservations</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/specs/account_signing_keys.md:94</code>.</p>
+</li>
+<li>
+<p><strong>§4.4 — Alias expiry does not immediately make an account unrecoverable.</strong> Guardian recovery requires a strictly active alias, but renewal can restore leases during grace or redemption. Possession of the controller or its recovery phrase also remains useful without an active handle. Replace the absolute statement with lifecycle-specific failure states. See <span class="xref">recovery alias resolution</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/account.rs:164</code> and <span class="xref">renewable lease states</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/sns.rs:2422</code>.</p>
+</li>
+<li>
+<p><strong>§4.4 — Controller replacement is not universally available.</strong> Native rekeying rejects several retained account uses, including retail bindings and accounts referenced by immutable settlement receipts. “Bring your existing account” therefore cannot imply guaranteed guardian recovery. Add eligibility checks and recovery qualification after actual account use. This does <strong>not</strong> establish that Taga payroll creates the problematic receipt type; that specific interaction needs verification. See <span class="xref">rekey restrictions</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/multisig.rs:502</code> and <span class="xref"><code>ensure_settlement_receipts_allow_rekey</code></span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/multisig.rs:1431</code>.</p>
+</li>
+<li>
+<p><strong>§4.7 — Narrow “state does not grow.”</strong> A fixed metadata key bounds the current entry, not retained transaction history. The notary must use a non-reserved key and respect <code>max_metadata_value_bytes</code>, whose default is 1 MiB. Specify root encoding, proof retention and parameter checks. See <span class="xref">metadata enforcement</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/account.rs:258</code> and <span class="xref">size limits</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/limits.rs:10</code>. An anchored root proves a commitment existed; it does not establish current nonrevocation or a complete, non-equivocating log.</p>
+</li>
+<li>
+<p><strong>§4.8 — SoraFS does not invariably require a council envelope.</strong> Council approval is policy-dependent; paid public registration can activate immediately when approval is unnecessary. Separate SoraFS from the on-chain content lane and correct the exclusion rationale. See <span class="xref">SoraFS authorisation</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/specs/sorafs_authz_runbook.md:7</code> and <span class="xref">conditional enforcement</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/sorafs.rs:1429</code>.</p>
+</li>
+<li>
+<p><strong>§6.4 — The Petal payload and latency promises conflict.</strong> The 848-byte figure is maximum fountain-atom data, including repair atoms. Even optimistically, <code>848 × 15 fps × 3 seconds = 38,160 bytes</code>, below 64 KiB before losses. Define separate payload-size latency gates; three handshake streams also need a whole-handshake target. See <span class="xref">Petal frame capacity</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/specs/petal_stream.md:316</code> and <span class="xref">frame rate</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/specs/petal_stream.md:354</code>.</p>
+</li>
+<li>
+<p><strong>§5.1 — Taga’s authentication inventory is overstated.</strong> Its routes also include personal-wallet bearers, public exchanges and authenticated provider callbacks. The accurate claim is that it lacks an approved general partner API for delegated company operations. Existing PKCE uses fixed Taga callbacks, so it cannot simply be reused by YUNA. See <span class="xref">route authentication classes</span> <code class="xref-target" title="Not published on this site">~/dev/taga/src/platform/contract_routes.rs:40</code>, <span class="xref">provider callbacks</span> <code class="xref-target" title="Not published on this site">~/dev/taga/src/platform/contract_routes.rs:999</code> and <span class="xref">native callback policy</span> <code class="xref-target" title="Not published on this site">~/dev/taga/src/platform/identity/native.rs:30</code>.</p>
+</li>
+<li>
+<p><strong>§5.3 — The proposed people projection widens Taga’s present privacy contract.</strong> Directory, profile and employment details are owner-only today, including work details. Owner approval can authorise a new publication surface; it does not make that change disappear. See <span class="xref">authorisation contract</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/authorization.md:39</code> and <span class="xref">release rule</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/PLAN.md:95</code>.</p>
+</li>
+<li>
+<p><strong>§5.3 — The existing outbox is not a durable change feed.</strong> It lacks a monotonic change cursor, complete record deltas, tombstones and consumer-retention semantics. Commands produce operation-oriented rows. A revisioned projection and resynchronisation protocol are new work. See <span class="xref"><code>outbox_definition</code></span> <code class="xref-target" title="Not published on this site">~/dev/taga/src/platform/notifications.rs:566</code> and <span class="xref">record-command outbox writes</span> <code class="xref-target" title="Not published on this site">~/dev/taga/src/platform/records.rs:1601</code>.</p>
+</li>
+<li>
+<p><strong>§5.3 — Schema-only client generation is insufficient.</strong> Taga generates clients from both wire schemas and a route/authentication table; current targets are TypeScript, Swift and Kotlin. Commands also bind expected workspace, principal and generation, not merely operation ID and revision. Add a Rust exporter target and preserve the complete command through uncertain outcomes. See <span class="xref">contract sources</span> <code class="xref-target" title="Not published on this site">~/dev/taga/contracts/README.md:14</code> and <span class="xref">command requirements</span> <code class="xref-target" title="Not published on this site">~/dev/taga/contracts/README.md:93</code>. Also, current <span class="xref"><code>contract_admission</code></span> <code class="xref-target" title="Not published on this site">~/dev/taga/src/platform/http.rs:805</code> accepts an absent contract header: explicitly send the pinned digest rather than assuming omission fails closed.</p>
+</li>
+<li>
+<p><strong>§5.5 — Backup compatibility does not prove wallet interoperability.</strong> Taga’s package contains opaque SDK material; its documentation explicitly leaves SDK serialisation and restoration unwired. Its recovery code decrypts a package—it is not an account seed. See <span class="xref">backup material</span> <code class="xref-target" title="Not published on this site">~/dev/taga/apps/WALLET_BACKUP_FORMAT.md:79</code> and <span class="xref">qualification limitations</span> <code class="xref-target" title="Not published on this site">~/dev/taga/apps/WALLET_BACKUP_FORMAT.md:112</code>. Ownership proof also has distinct personal-registration and employment-payout bindings, both requiring adaptation. See <span class="xref"><code>wallet_proof.rs</code></span> <code class="xref-target" title="Not published on this site">~/dev/taga/src/platform/wallet_proof.rs:262</code>. Registered signing-key authority is a different assertion from possession of the spending key.</p>
+</li>
+<li>
+<p><strong>§9.2 — The strongest Kasumi capacity constraint is missing.</strong> The current engine keeps datasets <strong>and indexes</strong> within resident-memory budgets; YUNA’s separate ANN index adds another allocation. The disk-backed redesign remains unqualified. “Target scale” must specify documents, indexes, memory headroom and restart/rebuild time. See <span class="xref">Kasumi boundaries</span> <code class="xref-target" title="Not published on this site">~/dev/kasumi/README.md:382</code>.</p>
+</li>
+<li>
+<p><strong>Appendices A–B — Tighten evidence and signature scope.</strong> Appendix A should cite enforcement symbols, not merely type declarations. Appendix B’s “Every YUNA off-chain signature” excludes neither device/agent signatures nor controller-signed Connect approvals. Give each signature class its own signer and verification rule. Upstream deliberately retains controller signatures for Connect approvals and certain structured authorisations: <span class="xref">signing-key specification</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/specs/account_signing_keys.md:89</code>.</p>
+</li>
+</ul>
+<p><strong>2. Design flaws</strong></p>
+<ul>
+<li>
+<p><strong>§§4.4, 7.2 — Guardian approval currently leaks the vault before recovery succeeds.</strong> Shares are released on approval, before timelock expiry and finalisation. Cancellation can save the account after the vault has already been disclosed. Release must follow verified finalisation, bind the exact request generation and replacement encryption key, and reject superseded requests. Even then, a colluding share quorum can reconstruct the secret outside the app; the ledger cannot impose its timelock on independently held shares. Define weighted-quorum correspondence, resharing, unavailable guardians and guardian-key authentication.</p>
+<p>Guardian rotation is another dependency: policies contain exact account IDs, and membership checks compare those IDs. Updating a guardian’s controller requires repairing dependent policies and encrypted shares. See <span class="xref">guardian representation</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_data_model/src/account/recovery.rs:25</code> and <span class="xref">membership comparison</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_data_model/src/account/recovery.rs:146</code>.</p>
+</li>
+<li>
+<p><strong>§§4.3–4.4, 7.2, 12.1 — The key hierarchy and device-removal promise are incomplete.</strong> Distinguish the seed-derived X25519 keypair, random vault root, per-record encryption keys and recovery wrapping key. Copying the same seed to every device means removing a device does not revoke its cryptographic powers. Deterministic signing-key rotation from a stolen seed may not help. Specify compromised-device recovery using fresh secret material, session revocation, vault-key replacement and backup replacement. The new passkey flow also needs qualified cross-device/platform restoration; “one biometric prompt” is not an established recovery contract.</p>
+</li>
+<li>
+<p><strong>§§8.3, 12.1 — Native-only restrictions are unenforceable while the browser holds the controller seed.</strong> Malicious delivered JavaScript can export it or prepare prohibited transactions itself. An honest transaction inspector protects against malicious transaction bytes, not replacement of the inspector. Keep controller custody outside the web surface and use a native/Connect signer if native approval is a security guarantee. Otherwise admit that web compromise can authorise controller replacement, recovery changes and unrestricted spending.</p>
+</li>
+<li>
+<p><strong>§§5.4, 7.4 — Ninety-day expiry is not offboarding.</strong> A dismissed employee can retain a valid “works here” assertion for nearly three months. Controller replacement also breaks the credential’s subject binding immediately. Require revocable status, explicit online freshness and offline “valid as checked at” wording. Historical attendance should remain a dated historical claim. Giving YUNA the organisation’s general registered signing key also delegates every accepted off-chain purpose, not just credential issuance. Use a constrained issuer delegation or a separately identified issuer account.</p>
+</li>
+<li>
+<p><strong>§§6.1–6.4 — The disclosure policy is not securely represented.</strong> <code>YunaCardV1</code> does not explicitly include <code>share_scope</code> in its signed fields. <code>organization</code> names neither the recipient workspace nor purpose, permitted fields or retention. Moreover, <code>/c/&lt;card id&gt;</code> uses the same identifier carried in signed cards as a bearer capability. A recipient of a narrow share can reconstruct that URL. Separate permanent card identity from per-share random capability tokens, and sign the complete disclosure policy.</p>
+<p>URL fragments avoid the initial HTTP request; they remain accessible to page scripts, history and telemetry. Specify a dedicated parser page, no third-party scripts, bounded decoding, history scrubbing and no fragment logging. Withdrawal cannot erase an offline copy.</p>
+</li>
+<li>
+<p><strong>§§6.2, 6.4–6.5 — Card delivery is not the first handshake leg.</strong> A stable link or card lacks the fresh signed offer required by §6.5. Define transport-specific session initiation, encryption-key agreement, offer binding, transcript types, expiry and resumption. Model loss of A’s final message: A may possess complete evidence while B does not. Optical/NFC exchange also does not prove physical co-presence; screenshots, video and relays defeat that inference. Replace “Met in person” with transport provenance plus an optional human-confirmed meeting.</p>
+<p>Offline certificates cannot prove the ledger’s <strong>current</strong> state. Show historical verification separately, with staleness limits and clock handling.</p>
+</li>
+<li>
+<p><strong>§§4.6, 4.9, 10 — Sponsorship controls do not implement the stated policy.</strong> Enrolled users can submit allowed instructions directly, bypassing YUNA’s daily mutation counter. Native selectors and monetary budgets do not enforce application approval: <span class="xref">sponsor selectors</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/specs/nexus_fee_model.md:124</code>. Reserved recovery capacity needs an actual separate allocation or program, with guardian eligibility defined. Wallet sends are excluded by the allowlist despite INV-4 promising free actions. Resolve that explicitly. A paused sponsor should disable mutations, not prevent the entire backend from serving existing cards and vault sync.</p>
+</li>
+<li>
+<p><strong>§§2.3, 4.4, 14.4 — The ledger privacy invariant contradicts the design.</strong> Public guardian policies expose relationships; transfers contain account pairs. Deletion does not leave merely an address, handle and key events. Promise no business-contact content or exchange/introduction edges on-chain, and list the public exceptions. The five-year tombstone also needs an enforceable namespace reservation strategy rather than assuming an application record controls an expired lease.</p>
+</li>
+<li>
+<p><strong>§§5.4, 7.3, 12.2 — Off-chain graph exposure and withdrawal remain underspecified.</strong> Introduction availability is a server-visible relationship graph, even if never sold. Define bilateral visibility, blocking, enumeration resistance and withdrawal. Relay operators see session participants and endpoints, not merely coincident timing. Specify retention durations. Taga-derived facts in personal briefs need provenance and an access-expiry policy; offboarding cannot recall plaintext already read, but must stop future queries, pending writes and cache use.</p>
+</li>
+<li>
+<p><strong>§§4.1, 4.4 — “Draft member” needs an explicit capability matrix.</strong> Define it as a pre-member state with an unverified card. Specify whether it may publish links, use the relay, create connections, submit CRM captures or issue consent receipts. No account-dependent assurance should appear before INV-6. The revised backup-after-first-exchange narrative also contradicts the signup diagram’s phrase-first flow.</p>
+</li>
+</ul>
+<p><strong>3. Single-release realism</strong></p>
+<p><strong>§§3, 14.2 — Several fallbacks are plainly deferred features.</strong> “CRM sync switches on when Taga is ready” violates the owner’s requirement. Shipping without physical cards, AI or payments likewise contradicts the declared complete scope. These must become release blockers or explicit changes to the release contract now.</p>
+<p>QR can preserve ordinary exchange when iPhone emission is unavailable. Forwarding can preserve selected-email capture. Static QR does not preserve Petal’s rich offline payload. Controller signing is an alternate identity protocol requiring its own verifier, threat model and acceptance evidence; it cannot simultaneously satisfy the mandatory registered-signing-key startup gate.</p>
+<p><strong>§§14.3–14.4 — The gates are categories, not pass criteria.</strong> Missing numbers include supported OS versions, payload-specific exchange latency, signup failure budget, retrieval precision and abstention, maximum stale credentials, dataset size, memory headroom, recovery objectives and sponsor reserve duration.</p>
+<p>Add adversarial journeys for cancelled guardian recovery, guardian rotation, expired aliases, imported-account rekey rejection, credential revocation, lost handshake completion, CRM withdrawal during retries, changed principal permissions, feed gaps, unlinking Taga and restoring backups containing pending operations. The wallet journey must include recovery followed by a corrected payout destination—not merely receiving one payment.</p>
+<p><strong>§14 — The true critical path</strong> is a compatible commissioned SORA Nexus runtime and signing-key activation; settled identity/recovery contracts; Taga’s approved authorisation and record changes; compatible generated clients; integrated financial and offboarding journeys; then security, device, storage and operational qualification. External approvals run alongside this but require concrete flows. Parallel implementation cannot remove those dependency edges.</p>
+<p><strong>4. The Taga integration specifically</strong></p>
+<p><strong>§§5.2–5.3 — The proposed ownership split is appropriate only if Taga actually owns the company workflow at launch.</strong> An alternate YUNA workspace CRM that later synchronises creates duplicate ownership, conflict resolution and migration work. Define the supported non-Taga workspace experience separately; do not use it to excuse missing mandatory integration.</p>
+<p><strong>§5.3 — Make the Taga addition narrower and more native to its architecture:</strong></p>
+<ul>
+<li>Add strict contact/capture, lead and activity families referencing existing customers, suppliers and quotes. A duplicate organisation master and separate opportunity engine are unnecessary for capture → qualification → quote.</li>
+<li>Define immutable legal-entity scope, stable external IDs, deduplication, promotion, correction and merge commands. Existing record families validate scope/status/lookup and impose limits; generic “upsert” is inadequate. See <span class="xref">record-family contract</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/records.md:14</code> and <span class="xref">family limits</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/records.md:76</code>.</li>
+<li>Add one narrowly scoped YUNA connection and delegation contract. Resolve the principal from a Taga-issued credential; never trust a caller-supplied principal name. Intersect current principal grants, connection grants, token scope and exact resource target. Preserve Taga’s same-snapshot authorisation checks: <span class="xref">authorisation persistence</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/authorization.md:64</code>.</li>
+<li>Give ordinary employees a constrained capture-submission path. Today they lack CRM grants and cannot receive explicit grants; casually adding <code>crm.edit</code> risks broad company access. See <span class="xref">employee and explicit-grant rules</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/authorization.md:37</code>.</li>
+<li>Publish an owner-approved work-profile projection, with invitations linking Taga people to independently enrolled YUNA members. Employment rows cannot manufacture device-held identities.</li>
+<li>Use authorised revisioned snapshots/deltas with cursor reset and resynchronisation. Generate Rust through Taga’s exporter and regenerate all existing clients.</li>
+</ul>
+<p><strong>§5.5 — Complete the wallet lifecycle.</strong> Adapt both ownership-proof purposes with authenticated current key-generation evidence. After account replacement, re-prove the destination, apply payout holds and preserve already-signed payouts for reconciliation. Taga already has revision-bound destination changes and holds: <span class="xref">payout-destination contract</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/personal-wallets.md:150</code>.</p>
+<p><strong>§§5.3, 14 — Make one coordinated contract change.</strong> Update Taga’s approved plan and qualify the matching deployment. Do not introduce legacy routes, compatibility adapters or migration corridors; Taga explicitly forbids them. See <span class="xref">AGENTS.md</span> <code class="xref-target" title="Not published on this site">~/dev/taga/AGENTS.md:52</code>. This smaller integration still delivers the requested CRM outcome in one release.</p>
+<p><strong>5. Product and business</strong></p>
+<p><strong>§§2.1, 11.2 — The trust proposition overclaims.</strong> A signature proves key control, not human identity. Employer assertions depend on issuer verification and issuance discipline. “Nobody without a ledger-anchored identity can offer it” is false: portable signed employer assertions do not logically require a ledger. Sell interoperable account continuity, fresh affiliation and auditable business actions.</p>
+<p><strong>§11.2 — Several revenue lines lack a buyer or cost model.</strong> Signals depends on visitor participation and distribution. Opportunities, expert bookings and templates require marketplace liquidity. Premium handles introduce disputes and recurring renewal obligations. Verified organisations substantially overlaps Teams. Define the incremental value of $24 seats alongside Taga, and budget free-user aliases, sponsorship, AI, recovery support, store fees and hardware returns. Paid design partners should validate outcomes and prices before launch.</p>
+<p><strong>§11.3 — Replace categorical legal claims with product policy and market-specific counsel conclusions.</strong> This local review cannot establish those legal absolutes. The replacement also has unresolved contradictions:</p>
+<ul>
+<li>Signing in is not consent to disclose profile fields.</li>
+<li>Company inference needs an identified evidence source, confidence and shared-network limitations.</li>
+<li>“Nothing stored without a share” conflicts with company-level signals.</li>
+<li>Nonmembers need a useful consented enquiry path.</li>
+<li>Consent withdrawal needs recipient propagation and an honest account of data already delivered.</li>
+</ul>
+<p><strong>§§5, 7, 11 — The missing differentiator is an authorised introduction-to-business workflow.</strong> Let a person approve a handoff to a named company; attach current affiliation and a bounded mandate; turn the accepted introduction into a Taga lead, quote and order; report an approved outcome back to the connector or event. Keep amounts and relationships private. That combination supplies measurable follow-through and potentially referral accounting, rather than selling another profile badge. Skeuomorphic cards acquire users; completed business gives organisations a reason to renew.</p>
+<p><strong>6. Clarity</strong></p>
+<p>These sentences permit materially different implementations:</p>
+<ul>
+<li><strong>§4.4:</strong> “The passkey syncs through the member’s Apple or Google account, so a new phone restores the account after one biometric prompt.” Specify supported providers/platform pairs, backup discovery, PRF availability and failure paths.</li>
+<li><strong>§4.4:</strong> “the vault recovery key is split with threshold secret sharing among the same guardians.” Identify the key, threshold mapping, share lifecycle and finalisation predicate.</li>
+<li><strong>§5.3:</strong> “every call names the Taga principal on whose authority it acts.” Specify the credential that establishes this authority.</li>
+<li><strong>§5.4:</strong> “each card carries a <code>share_scope</code> of <code>personal</code> or <code>organization</code>.” Specify recipient, fields, purpose, duration and signed representation.</li>
+<li><strong>§6.5:</strong> “An interrupted handshake stays pending and can be finished later over the network.” Specify expiry, re-consent, key changes and asymmetric completion.</li>
+<li><strong>§8.3:</strong> “wallet sends above a limit require a native app.” Specify amount, asset, time window and enforcement.</li>
+<li><strong>§9.2:</strong> “the platform tenant must pass a capacity gate at target scale.” State the workload and numerical pass conditions.</li>
+<li><strong>§7.2:</strong> “processed, and not kept.” Reconcile this with §9.4’s weaker requirement for a “defined retention period,” including provider logs, caches and automatic briefs.</li>
+</ul>
+<p><strong>7. Verdict: ten changes, ranked</strong></p>
+<p><strong>SPEC.md is not ready to serve as an implementation or release acceptance contract.</strong> Make these edits:</p>
+<ol>
+<li>
+<p><strong>In §§8.3/12.1, replace browser-held controller custody plus native-only restrictions with native/Connect controller signing</strong>, or explicitly accept unrestricted controller compromise from malicious web code.</p>
+</li>
+<li>
+<p><strong>In §4.4, replace share release on approval with a separate finalisation-bound vault-recovery protocol.</strong> Define the key hierarchy, collusion limit, guardian rotation and compromised-device recovery.</p>
+</li>
+<li>
+<p><strong>In §§5.3–5.4, replace named-principal service calls with Taga-issued delegated authority</strong>, exact target checks and an explicit owner-approved work-profile publication contract.</p>
+</li>
+<li>
+<p><strong>In §7.4, replace “short expiry replaces revocation” with immediate status changes and bounded offline freshness.</strong> Replace custody of the organisation’s general signing key with constrained issuance authority.</p>
+</li>
+<li>
+<p><strong>In §§6.2–6.5, specify complete signed card, disclosure and handshake schemas.</strong> Separate card IDs from capability tokens; define session initiation, encryption, retries and historical trust.</p>
+</li>
+<li>
+<p><strong>In §§4.3–4.4/5.5, replace universal wallet/recovery claims with a supported interoperability matrix</strong>, generation-aware derivation, rekey eligibility and payout-destination continuity.</p>
+</li>
+<li>
+<p><strong>In §4.6, replace unenforceable daily-limit claims with enforceable sponsorship policy.</strong> Reserve recovery funding explicitly and resolve wallet-transfer fees against INV-4.</p>
+</li>
+<li>
+<p><strong>In §5.3, reduce the Taga addition to typed capture/CRM records, scoped grants, published projections and revisioned synchronisation.</strong> Include the Rust contract exporter and coordinated client updates.</p>
+</li>
+<li>
+<p><strong>In §§3/9.2/14, replace deferred-feature “fallbacks” with one frozen release contract and numerical gates.</strong> Make mandatory Taga integration a blocker; include Kasumi resident-memory and Petal payload limits.</p>
+</li>
+<li>
+<p><strong>In §§11/15, centre pricing and success metrics on consented business outcomes</strong>, with validated buyers and per-user costs, replacing unsupported verification exclusivity and marketplace assumptions.</p>
+</li>
+</ol>
+
+    </article>
+  </main>
+  
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Requests to commercial counterparts — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/requests/commercial-counterparts.html">
+<meta property="og:title" content="Requests to commercial counterparts — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/requests/commercial-counterparts.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html" aria-current="page">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html" aria-current="page">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#r5a-c1-payment-processor">R5a. C1: Payment processor</a></li><li><a href="#r5b-c1-apple-app-store-and-google-play">R5b. C1: Apple App Store and Google Play</a></li><li><a href="#r5c-c2-ai-provider">R5c. C2: AI provider</a></li><li><a href="#r5d-c3-manufacturing-partner">R5d. C3: Manufacturing partner</a></li><li><a href="#r5e-c5-apple-nfc--se-platform-entitlement">R5e. C5: Apple NFC &amp; SE Platform entitlement</a></li><li><a href="#r5f-c5-google-restricted-scope-verification">R5f. C5: Google restricted-scope verification</a></li><li><a href="#r5g-c5-microsoft-consent-qualification">R5g. C5: Microsoft consent qualification</a></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/requests/commercial-counterparts.md</code></p>
+    <article class="markdown">
+<h1 id="requests-to-commercial-counterparts">Requests to commercial counterparts<a class="h-anchor" href="#requests-to-commercial-counterparts" aria-hidden="true" tabindex="-1">#</a></h1>
+<p><strong>Status:</strong> ready for the owner to send. <strong>Filings R5a–R5g</strong>, one message each. Not sent.
+<strong>Covers:</strong> SPEC.md 16.2 inputs C1 (payment processor and stores), C2 (AI provider), C3 (manufacturer) and C5 (platform entitlements and mailbox approvals), and the platforms' side of F3 (pre-release distribution, in R5b). The owner's checklist carries F3 itself.
+<strong>Prepared from:</strong> <code>yuna</code> at <code>7b4b2c1</code> (SPEC.md Draft 7); the length of pre-release distribution updated for Draft 8 on 2026-11-28. G0 needs only that each message is filed (14.3).</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Message</th>
+<th>Input</th>
+<th>Needed by (16.2)</th>
+<th>Release blocker (14.2)</th>
+<th>Settled by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R5a</td>
+<td>Payment processor</td>
+<td>C1</td>
+<td>Journey 11</td>
+<td>Yes</td>
+<td>A signed processor agreement covering the flows below</td>
+</tr>
+<tr>
+<td>R5b</td>
+<td>Apple App Store and Google Play</td>
+<td>C1, F3</td>
+<td>C1: journey 11, and store approval at G5. F3: G2, before collection.</td>
+<td>C1: yes</td>
+<td>C1: the store agreements, written guidance on the flows below, then store approval of the release build. F3: pre-release distribution approved on both platforms.</td>
+</tr>
+<tr>
+<td>R5c</td>
+<td>AI provider</td>
+<td>C2</td>
+<td>Release</td>
+<td>Yes</td>
+<td>A signed contract stating the retention terms, quoted word for word in the app</td>
+</tr>
+<tr>
+<td>R5d</td>
+<td>Manufacturing partner</td>
+<td>C3</td>
+<td>The device matrix (14.6)</td>
+<td>Yes</td>
+<td>A signed agreement, the samples and the test hardware received</td>
+</tr>
+<tr>
+<td>R5e</td>
+<td>Apple NFC &amp; SE Platform entitlement</td>
+<td>C5</td>
+<td>File on day one</td>
+<td>No: a device condition</td>
+<td>The entitlement granted, or refused in writing</td>
+</tr>
+<tr>
+<td>R5f</td>
+<td>Google restricted-scope verification</td>
+<td>C5</td>
+<td>File on day one</td>
+<td>No: a device condition</td>
+<td>Verification passed, or refused in writing</td>
+</tr>
+<tr>
+<td>R5g</td>
+<td>Microsoft consent qualification</td>
+<td>C5</td>
+<td>File on day one</td>
+<td>No: a device condition</td>
+<td>Qualification passed, or refused in writing</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The C5 items do not delay the release, but they decide what a device can do on release day, so they are filed on day one. The C1 store and processor flows cannot be reviewed from a slide (14.3): send the concrete flows each section names. Each section below is a separate message.</p>
+<hr>
+<h2 id="r5a-c1-payment-processor">R5a. C1: Payment processor<a class="h-anchor" href="#r5a-c1-payment-processor" aria-hidden="true" tabindex="-1">#</a></h2>
+<blockquote>
+<p><strong>Subject: Marketplace payments for YUNA in Japan</strong></p>
+</blockquote>
+<p>YUNA needs a licensed marketplace payment processor (SPEC.md 7.8, 10) for:</p>
+<ul>
+<li>card payments on the web for subscriptions, templates, kits and physical cards;</li>
+<li>marketplace payouts to designers (our working assumption is 70% of net revenue, after store fees and refunds, to the designer; 7.9);</li>
+<li>expert bookings with commission, cancellation, refunds and disputes (our working assumption is a commission of 10–15%; 7.8);</li>
+<li>invoicing for Events, Signals and Opportunities.</li>
+</ul>
+<p>The first market is Japan, with prices in JPY. Please describe your onboarding of designers and experts as sellers, chargeback handling, payout timing, and fees. Our acceptance tests cover purchase, refund, cancellation, a designer payout, a chargeback and a disputed booking (14.5, journey 11). Please reply in writing.</p>
+<h2 id="r5b-c1-apple-app-store-and-google-play">R5b. C1: Apple App Store and Google Play<a class="h-anchor" href="#r5b-c1-apple-app-store-and-google-play" aria-hidden="true" tabindex="-1">#</a></h2>
+<blockquote>
+<p><strong>Subject: YUNA: review of payment and wallet flows before submission</strong></p>
+</blockquote>
+<p>Store billing for digital goods where required, and alternative payment in Japan where the Mobile Software Competition Act permits it (SPEC.md 10). The identity-and-wallet screen receives and sends XOR. It offers no trading, swapping, custody, yield or issuance, and no feature is gated by a token (4.10, 10). The app is published by an organisation account. Before submission, we ask for review of these concrete flows: subscription purchase and entitlement, template purchase, and the wallet screen.</p>
+<p>Before store release, guests and the members of two design partners will install YUNA through TestFlight external testing and Google Play testing, for as long as the growth measurement runs: about 33 weeks at 200 first opens a week, longer at lower volumes and for any retest (SPEC.md 14.4, input F3). No payment goes through these builds. Please tell us what review, tester limits and build lifetimes apply, so that the builds stay installable for the whole period.</p>
+<p>Please reply in writing.</p>
+<h2 id="r5c-c2-ai-provider">R5c. C2: AI provider<a class="h-anchor" href="#r5c-c2-ai-provider" aria-hidden="true" tabindex="-1">#</a></h2>
+<blockquote>
+<p><strong>Subject: YUNA: AI contract and retention terms</strong></p>
+</blockquote>
+<p>The default is Claude Opus 5.5 (<code>claude-opus-5-5</code>), for answers, briefs, drafts, match explanations and Card Studio (SPEC.md 9.4, decision D7). YUNA shows members the provider's retention terms word for word (7.2), so we need them in writing:</p>
+<ul>
+<li>no training on inputs;</li>
+<li>the retention period for inputs, outputs, logs and caches, ideally zero retention;</li>
+<li>regional processing where a market requires it (Japan first);</li>
+<li>structured outputs, batch processing and prompt caching, for cost.</li>
+</ul>
+<p>The sentence members see is worded to match the signed contract exactly. If the terms are zero retention, it says so; if they are 30 days, it says 30 days.</p>
+<h2 id="r5d-c3-manufacturing-partner">R5d. C3: Manufacturing partner<a class="h-anchor" href="#r5d-c3-manufacturing-partner" aria-hidden="true" tabindex="-1">#</a></h2>
+<blockquote>
+<p><strong>Subject: NFC and printed cards for YUNA: samples, prices and terms</strong></p>
+</blockquote>
+<p>YUNA sells NFC cards and tags carrying a withdrawable link (SPEC.md 6.6):</p>
+<ul>
+<li>a standard card with an 888-byte tag holding the link and a signed compact card;</li>
+<li>a premium card with authenticated, dynamic taps, so the server can tell a real tap from a copied link;</li>
+<li>printed cards from print-ready PDF with bleed;</li>
+<li>corporate kits shipped by the box.</li>
+</ul>
+<p>We ask for samples of every tag type you would sell, test hardware for our device matrix (14.6), unit prices, and fulfilment and returns terms, in writing.</p>
+<h2 id="r5e-c5-apple-nfc--se-platform-entitlement">R5e. C5: Apple NFC &amp; SE Platform entitlement<a class="h-anchor" href="#r5e-c5-apple-nfc--se-platform-entitlement" aria-hidden="true" tabindex="-1">#</a></h2>
+<blockquote>
+<p><strong>Subject: NFC &amp; SE Platform entitlement for YUNA (card emulation, Japan)</strong></p>
+</blockquote>
+<p>Without this entitlement, iPhones read tags and act as reader in NFC sessions but do not emit (SPEC.md 6.4). We ask for the entitlement for card emulation on iPhone in Japan, available from iOS 18.1 under a commercial agreement, and for its terms and fees.</p>
+<h2 id="r5f-c5-google-restricted-scope-verification">R5f. C5: Google restricted-scope verification<a class="h-anchor" href="#r5f-c5-google-restricted-scope-verification" aria-hidden="true" tabindex="-1">#</a></h2>
+<blockquote>
+<p><strong>Subject: Restricted-scope verification for YUNA's read-only mailbox connection</strong></p>
+</blockquote>
+<p>Email capture uses a read-only mailbox connection made from the device, with restricted scopes and processing on the device (SPEC.md 7.2, 13). Without approval, email capture on Gmail uses forwarding and the share sheet instead. We ask to start the verification and security assessment now, because it is slow.</p>
+<h2 id="r5g-c5-microsoft-consent-qualification">R5g. C5: Microsoft consent qualification<a class="h-anchor" href="#r5g-c5-microsoft-consent-qualification" aria-hidden="true" tabindex="-1">#</a></h2>
+<blockquote>
+<p><strong>Subject: Consent qualification for YUNA's read-only mailbox connection</strong></p>
+</blockquote>
+<p>Email capture uses a read-only mailbox connection made from the device, with restricted scopes and processing on the device (SPEC.md 7.2, 13). Without approval, email capture on Microsoft mailboxes uses forwarding and the share sheet instead. We ask to start the qualification now, because it is slow.</p>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#r5a-c1-payment-processor">R5a. C1: Payment processor</a></li><li><a href="#r5b-c1-apple-app-store-and-google-play">R5b. C1: Apple App Store and Google Play</a></li><li><a href="#r5c-c2-ai-provider">R5c. C2: AI provider</a></li><li><a href="#r5d-c3-manufacturing-partner">R5d. C3: Manufacturing partner</a></li><li><a href="#r5e-c5-apple-nfc--se-platform-entitlement">R5e. C5: Apple NFC &amp; SE Platform entitlement</a></li><li><a href="#r5f-c5-google-restricted-scope-verification">R5f. C5: Google restricted-scope verification</a></li><li><a href="#r5g-c5-microsoft-consent-qualification">R5g. C5: Microsoft consent qualification</a></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

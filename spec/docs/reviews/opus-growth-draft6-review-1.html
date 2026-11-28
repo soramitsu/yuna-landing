@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>YUNA Draft 6: growth measurement review and counting fixtures — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/reviews/opus-growth-draft6-review-1.html">
+<meta property="og:title" content="YUNA Draft 6: growth measurement review and counting fixtures — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/reviews/opus-growth-draft6-review-1.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html" aria-current="page">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html" aria-current="page">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#verdict">Verdict</a></li><li><a href="#1-findings-and-replacement-wording">1. Findings and replacement wording</a><ol><li><a href="#26-growth">2.6 Growth</a></li><li><a href="#41-the-guestdraftmember-matrix">4.1 The guest/draft/member matrix</a></li><li><a href="#62-the-share-back-key">6.2 The share-back key</a></li><li><a href="#63-links-and-the-web-card">6.3 Links and the web card</a></li><li><a href="#71-75-76-83">7.1, 7.5, 7.6, 8.3</a></li><li><a href="#122-123-13">12.2, 12.3, 13</a></li><li><a href="#143-gates">14.3 Gates</a></li><li><a href="#144-numeric-targets">14.4 Numeric targets</a></li><li><a href="#145-journeys-3238">14.5 Journeys 32–38</a></li><li><a href="#15-metrics">15 Metrics</a></li><li><a href="#162-inputs-f1f6">16.2 Inputs F1–F6</a></li><li><a href="#outside-the-listed-sections">Outside the listed sections</a></li></ol></li><li><a href="#2-arithmetic-and-the-decision-rule">2. Arithmetic and the decision rule</a></li><li><a href="#3-first-week-sharing-is-the-report-sound-and-is-122-right">3. First-week sharing: is the report sound, and is 12.2 right?</a></li><li><a href="#4-synthetic-counting-fixtures-journeys-37-and-38">4. Synthetic counting fixtures (journeys 37 and 38)</a></li><li><a href="#5-not-verified-here">5. Not verified here</a></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/reviews/opus-growth-draft6-review-1.md</code></p>
+    <article class="markdown">
+<blockquote>
+<p>Review of the growth-measurement text of Draft 6 (<code>ba3cdd4</code>), with counting fixtures, by Claude Opus 5.5 at extra-high effort, read-only, 2026-11-25. It ran on Opus because Fable 5.2 had reached its usage limit. Recorded verbatim. The uncommitted edits it noticed were this session's Draft 7 work in progress. Appendix D of SPEC.md records what Draft 7 applied; the fixtures are in <code>docs/acceptance/growth-counting-fixtures.md</code>.</p>
+</blockquote>
+<blockquote>
+<p>Review of the growth-measurement text of <code>SPEC.md</code> Draft 6 (<code>ba3cdd4</code>), read against Draft 5 (<code>a956005</code>), <code>docs/reviews/fable-growth-measurement-1.md</code> and <code>docs/reviews/codex-astra-consult-4.md</code>. Claude Opus 5.5, 2026-11-25. Read-only: no file in the repository was edited, nothing committed. <strong>Inference</strong> marks a deduction not stated in the spec; <strong>Proposal</strong> marks a new rule. Section numbers and line numbers are SPEC.md's.</p>
+</blockquote>
+<h1 id="yuna-draft-6-growth-measurement-review-and-counting-fixtures">YUNA Draft 6: growth measurement review and counting fixtures<a class="h-anchor" href="#yuna-draft-6-growth-measurement-review-and-counting-fixtures" aria-hidden="true" tabindex="-1">#</a></h1>
+<h2 id="verdict">Verdict<a class="h-anchor" href="#verdict" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The design Draft 6 chose holds together: per-browser counters, no passive counts for members, pooled reports, a confirmed/miss/undecided rule on Wilson intervals, and a fresh G3 sample. Every sample size and every G3 boundary in 14.4 is arithmetically correct. But as written, the reports defined in 6.3 cannot produce the figures 14.4 defines (save and engagement lack a first-open anchor, F-11; first-week sharing is in section 3), so journeys 37 and 38 cannot pass. The main gaps:</p>
+<ol>
+<li><strong>The join report lacks what the join rate and K need</strong> (F-12). It carries the token and &quot;within 30 days&quot;. It does not say whether that first open was engaged, or when it happened. So the server cannot compute the numerator of join after engaging, the first-open cohort of a join, or K's 365-day window.</li>
+<li><strong>Engagement &quot;counted once&quot; cannot be computed</strong> (F-9). The server gets separate share-back and guest-card counts with no identifier, and cannot form their union.</li>
+<li><strong>Counting is per token in one sentence of 6.3 and per card in the next</strong> (F-8), and a save made from a second token has no rule.</li>
+<li><strong>K's cohorts cannot be formed</strong> (F-34). The cohort &quot;the loop&quot; needs a link from the join report to the new account, which the design forbids. &quot;How the card travelled&quot; has no data, because tokens record no channel.</li>
+</ol>
+<p>The first-week sharing report is not sound (section 3). Leaving the account out of the report hides nothing, because the tokens identify the account. The server needs no report for the link route. Shares a member makes as a draft are excluded by another rule. And one-way optical transfers cannot be confirmed. 12.2 gets the duration and the content of that exposure wrong.</p>
+<p>The decision rule is coherent, but at these sample sizes it mostly hands the decision to the owner (section 2). A rate whose true value equals its threshold comes out undecided about 95% of the time. The join rate cannot be a miss once 58 unseeded, unattributed members join in the span.</p>
+<hr>
+<h2 id="1-findings-and-replacement-wording">1. Findings and replacement wording<a class="h-anchor" href="#1-findings-and-replacement-wording" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Kinds: <strong>Blocks counting</strong> (a journey cannot pass), <strong>Contradiction</strong>, <strong>Two senses</strong>, <strong>Cross-reference</strong>, <strong>Untestable</strong>, <strong>Wording</strong>.</p>
+<h3 id="26-growth">2.6 Growth<a class="h-anchor" href="#26-growth" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>F-1 · 2.6 step 4 (l.135) · Two senses.</strong> &quot;the receiving key in the member's signed card&quot; is the key 6.2 calls the share-back key, and 6.2 places it in the projection, not the card.</p>
+<blockquote>
+<p>Sharing back sends the details the guest chooses to the member, sealed in the browser to the share-back key in the signed projection the guest received (6.2), so only the member can read them.</p>
+</blockquote>
+<p><strong>F-2 · 2.6 The arithmetic (l.143, 147, 153) · Two senses.</strong> &quot;first opens … by new people&quot; and &quot;first opened by 20 new people&quot;: a first open counts a browser's storage (14.4), and can come from an existing member's browser without a linked session. &quot;People&quot; is not what is counted.</p>
+<blockquote>
+<p>K = first opens of their cards × join rate per first open</p>
+</blockquote>
+<p>and in l.147: &quot;At that rate K reaches 0.5 when a member's cards have 20 first opens a year, and 1 at 40. A first open counts a browser, not a person (14.4).&quot; Lever table, first row: &quot;First opens of their cards&quot;.</p>
+<p><strong>F-3 · 2.6 Measuring without tracking (l.173) · Blocks counting.</strong> The paragraph inherits F-8, F-9, F-12 and F-14. Replace it with:</p>
+<blockquote>
+<p><strong>Measuring without tracking.</strong> Every share has its own token (6.3). The web card counts a first open once per browser for each card, and after it at most one save, one share-back, one guest card and one engagement, using a flag it keeps beside the guest's collection. Each report carries the token, the event and the UTC date of the first open. No identifier of the browser or person is created or sent. The server keeps counts per share and per first-open date, and cannot tell which browser, or which person, produced them. The unit is a browser's storage, not a person: someone who opens a card in two browsers, or after clearing storage, counts twice, and reports say &quot;first opens&quot;, never &quot;people&quot;. A join is credited only when the person carries a card across with <strong>Open in the app</strong> and keeps the credit. The app then reports it once, without its account (6.3). The server adds one to that share's count and keeps no record linking the new member to the share. New members who signed up through a Teams or event seat are seeded. The other new members without a credited join are counted, not identified, as unattributed. There is no fingerprinting, no third-party attribution SDK and no reading of the clipboard.</p>
+</blockquote>
+<p><strong>F-4 · 2.6 What a member sees (l.175) · Untestable.</strong> &quot;No cell under 20&quot; names no unit and no minimum number of contributors, so 20 first opens from one sharer pass. &quot;Neighbouring cells&quot; is not a rule. And journey 35 tests a &quot;date filter&quot; and &quot;the difference between successive totals&quot;, which no rule forbids.</p>
+<blockquote>
+<p>Funnel figures exist only in growth reports pooled across sharers. A report has no row for a single share or member. It withholds every cell with fewer than 20 units (first opens, or members for member-based figures), zero included, or with fewer than 5 sharing members (Proposal: 5). Where a cell is withheld, enough other cells in its row, its column and its totals are withheld that it cannot be derived from what is shown. Reports cover fixed calendar periods, and only after every window in them has ended. They accept no other date range and are not revised after publication except by a recorded correction, so no figure can be found by subtracting one report from another. Teams and event reports follow the same rules (7.5, 7.6; journey 35).</p>
+</blockquote>
+<p><strong>F-5 · 2.6 Launch focus (l.169), 16.2 heading (l.1422) · Two senses.</strong> &quot;Launch cohort&quot; collides with the measurement cohorts in 14.4 and 15.</p>
+<blockquote>
+<p>&quot;The owner decided this launch focus on 2026-11-25 (D11).&quot; Heading: &quot;<strong>D11: the launch focus.</strong>&quot;</p>
+</blockquote>
+<h3 id="41-the-guestdraftmember-matrix">4.1 The guest/draft/member matrix<a class="h-anchor" href="#41-the-guestdraftmember-matrix" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>F-6 · 4.1 (l.227, 230) · Contradiction; Two senses.</strong> The draft's &quot;Share a card: Yes&quot; omits the explicit publishing step that 6.3 requires (&quot;A draft's unsigned card is published the same way&quot;). &quot;Save&quot; in the first row is a third meaning of save (F-10).</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Guest</th>
+<th>Draft</th>
+<th>Member</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Receive cards and keep them</td>
+<td>Yes, in that browser's collection (6.3)</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Share a card</td>
+<td>Only by <strong>Publish unverified card</strong>: an unsigned copy, shown as <em>Unverified</em> (level 0; 6.3)</td>
+<td>By <strong>Publish unverified card</strong>, as a guest does, or card-only from app to app; shown as <em>Unverified</em> (level 0)</td>
+<td>Yes, signed</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Inference: whether a draft may send a level-0 card app to app is not stated anywhere. First-week sharing (14.4) assumes it can. If the owner says no, drop &quot;or card-only from app to app&quot; and narrow first-week sharing to match.</p>
+<h3 id="62-the-share-back-key">6.2 The share-back key<a class="h-anchor" href="#62-the-share-back-key" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><em>Note: while this review ran, uncommitted edits to SPEC.md, not made by this review, appeared in the working tree. They add a separate share-back key with an epoch (4.3) and rewrite this sentence of 6.2. If they stand, F-7 is superseded except for its &quot;stale&quot; wording fix. They also move input F5's &quot;needed by&quot; from G0 to &quot;before collection starts&quot; for Japan, so drop F-26's point that G0 omits F5; the rest of F-26 and the F5 line of F-45 still apply. They change L2 too. Every other passage reviewed here is as it stands at <code>ba3cdd4</code>.</em></p>
+<p><strong>F-7 · 6.2 (l.639) · Wording error.</strong> The share-back key is an X25519 key and is never compared with the signing key. Share-back stops because the old projection no longer verifies against the current signing key and generation. That also happens after guardian recovery and after a plain change of signing-key generation.</p>
+<blockquote>
+<p>After Replace keys, guardian recovery or any change of signing-key generation, an earlier projection no longer verifies against the account's current signing key and generation, so the browser refuses share-back on it until the member signs a new projection (4.4, 6.3). Replace keys also replaces the vault wrapping key, and with it the share-back key.</p>
+</blockquote>
+<p>Also define &quot;stale&quot; in 6.3, Share my details back (l.662): replace &quot;a stale or missing binding&quot; with &quot;a binding the browser cannot confirm against the network at the time&quot;.</p>
+<h3 id="63-links-and-the-web-card">6.3 Links and the web card<a class="h-anchor" href="#63-links-and-the-web-card" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>F-8 · 6.3 Counting (l.666) · Contradiction.</strong> &quot;A token is counted once per browser&quot; contradicts &quot;a flag per card id&quot; and journey 37 (&quot;two tokens of one card in one browser give one, credited to the first&quot;). Nothing says which token later events are credited to.</p>
+<p><strong>F-9 · 6.3 Counting; 14.4 Engagement · Blocks counting.</strong> &quot;Saves, share-backs and guest cards are each reported once per card per browser&quot;. The engagement numerator, though, is the union of share-backs and guest cards, &quot;counted once&quot;. Two anonymous counters cannot give a union. The browser has to send one <code>engaged</code> report.</p>
+<p><strong>F-10 · 6.3 (l.660), 14.4, 4.1 · Two senses.</strong> &quot;Save&quot; means three things: <strong>Save contact</strong> (a vCard or Wallet pass); &quot;Cards a guest saves … are kept in that browser&quot;; and, in 14.4, &quot;saved a non-empty guest card&quot;. The spec never says whether a card can be carried into the app without <strong>Save contact</strong>. If it cannot, a save is an unstated prerequisite of every join credit and of K's non-engaged route, which Codex warned against. Proposal (option A):</p>
+<blockquote>
+<p>l.660: &quot;Every card a guest opens, and every guest card they keep, stays in that browser's storage on the card host, its <strong>collection</strong>, whether or not they use <strong>Save contact</strong>.&quot;</p>
+</blockquote>
+<p>Option B, which suits shared browsers better: keep only saved cards, and say in 14.4 that a join credit requires a save. Fixture 31 below assumes option A.</p>
+<p><strong>F-11 · 6.3 Counting; 14.4 windows · Untestable.</strong> Save and engagement are counted &quot;within 7 days of the first open&quot; and &quot;cohort by first-open date&quot;, but the reports <code>{token, event}</code> carry neither the first-open time nor its date. 6.3 Open in the app passes only &quot;the date of its first open&quot; to the app. So &quot;exactly at day 30, in elapsed time&quot; cannot be decided.</p>
+<p><strong>F-16 · 6.3 Counting; 9.5; journey 5 · Contradiction.</strong> 9.5 makes share tokens personal fields that must not appear in analytics, and journey 5 forbids a &quot;usable token&quot; in any analytics event. Yet counting reports and join reports carry the token.</p>
+<p><strong>F-17 · 6.3 Counting; 14.4 Not counted · Untestable, overclaim.</strong> 14.4 claims crawlers and &quot;the owner's own devices&quot; are not counted. But a script-running link scanner, and the owner's own browser without a linked session, cannot be told apart from a guest. Inference: speculation-rules prerendering runs page scripts before the page is shown. &quot;Test devices&quot; has no mechanism. And opens &quot;in another member's app&quot;, which first-week sharing counts, have no report.</p>
+<p><strong>F-18 · 6.3; 14.4 Not counted · Untestable.</strong> &quot;Withdrawn or expired tokens&quot; does not say whether earlier counts are removed, or whether a join after withdrawal is credited.</p>
+<p>Replacement for <strong>Counting</strong> (l.666), which covers F-8, F-9, F-11 and F-16 to F-18:</p>
+<blockquote>
+<p><strong>Counting.</strong> A card is counted once per browser: on the first <em>qualifying open</em> of any of its tokens there, credited to that token. A qualifying open is a report from the page's own script once the card has rendered while the page is visible and not prerendering. An HTTP request alone is never an open, so HEAD requests, link previews, prefetches and crawlers that run no script count nothing. <code>/s/</code> is closed to crawlers, and the page reports nothing in a browser that declares automation. Script-running scanners that declare nothing still count, and reports say so (14.4). The owner's app previews a card by a path that runs no counting script, and a page in a browser with a linked member session counts nothing (8.3). Another member's app that opens a token reports <code>{token, member-open}</code> once per card, without its account; that report counts only toward the owner's first-week sharing (14.4). Each token records the channel it was made for: QR shown in the app, NFC tag or physical card, link, email signature, announcement or event edition. The page keeps, per card id, the flag, the token first opened, and the server's time of that first open, which the server returns in reply to the first-open report. After that, the page sends at most one each of <code>save</code>, <code>share-back</code> (once the relay has accepted one), <code>guest-card</code> and <code>engaged</code> (sent with the first of a share-back or a kept guest card). Each carries the first token and the UTC date of the first open, and is sent only within 7 days of the first open, measured from the server's time at page load plus the page's monotonic clock. Each report carries a random request id, used only for its own retries and kept for 24 hours to drop them; nothing else identifies the browser. A browser holding the evidence owner's do-not-count flag reports nothing. The counting endpoint resolves the token to its share on receipt and logs neither (9.5). An event that arrives after its token was withdrawn or expired is not counted; earlier counts stay. A card that reached the browser without a token, such as a signed offline QR (6.4), is not counted, sets no flag and offers no share-back, because nothing addresses one. Section 14.4 defines the rates built from these counts.</p>
+</blockquote>
+<p><strong>F-12 · 6.3 Open in the app (l.668) · Blocks counting.</strong> The join report (&quot;the originating token and whether the join came within 30 days&quot;) is missing:</p>
+<ul>
+<li>the engaged flag, which the numerator of join after engaging needs;</li>
+<li>the first-open date, which the cohort by first-open month (15) and K's 365-day window need.</li>
+</ul>
+<p><strong>F-13 · same · Untestable.</strong> Journey 33 requires &quot;at most one share is credited&quot;, but nothing says which share. The choice changes the numerator of join after engaging.</p>
+<p><strong>F-14 · same · Blocks counting.</strong> 14.4 says a seat join is &quot;never a join after engaging&quot;, but the app reports a join regardless of a seat, so the server cannot keep seat joins out.</p>
+<p><strong>F-15 · same · Untestable.</strong> An anonymous report retried after a lost response cannot be de-duplicated, and a forged one cannot be refused. So the &quot;lower bound&quot; is not guaranteed.</p>
+<p>Replacement from &quot;With each card the browser includes…&quot; to the end of the paragraph:</p>
+<blockquote>
+<p>With each card the browser includes its token, the server's time of its first open in this browser, and whether this browser engaged with it within 7 days. The guest may decline credit; import still works and nothing is reported. If more than one carried card has a token, the credit goes to the earliest-opened card this browser engaged with or, if it engaged with none, to the earliest-opened card. A sealed share-back already delivered is not resent. If the browser's storage was cleared or the device changed, signup still works and nothing is credited. After the app reaches INV-6 it sends one join report, without its account or device identity: the credited token, the UTC date of its first open, whether that first open was engaged, and whether INV-6 came less than 30 days after it. It sends none if its signup used a Teams or event seat, if the account is a test or staff account, or if every carried token belongs to a guest card. The report carries a single-use credential issued to the app blindly at INV-6, so the server accepts one report per new member without learning whose it is (Proposal: Privacy Pass, RFC 9578). It is sent at a random time within 7 days of INV-6, or at the next launch after that time, by a path that keeps no network address. Signup requests never carry a token. The server applies accepted reports to per-share counts once a week and keeps no record of which new member sent one. Reports that arrive more than 14 days after INV-6, the <strong>report lag</strong>, are recorded as late and not credited.</p>
+</blockquote>
+<p><strong>F-19 · 6.3 Guest cards (l.664); 14.4 · Contradiction.</strong> First-week sharing counts &quot;a share made as a draft&quot;. A draft can only share through an unsigned published copy, whose token &quot;never enters the funnel&quot; and is &quot;Not counted in any rate&quot;. The fix is the carve-out in F-35.</p>
+<h3 id="71-75-76-83">7.1, 7.5, 7.6, 8.3<a class="h-anchor" href="#71-75-76-83" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>F-20 · 7.5 (l.826), 7.6 (l.832); 14.4 · Two senses; Cross-reference.</strong> 7.6 counts &quot;views&quot;, which 6.3 calls first opens. &quot;Event seat&quot;, which 14.4 relies on, is defined nowhere. 14.4 calls the other seat &quot;company seat&quot; in one place and &quot;Teams seat&quot; in another.</p>
+<blockquote>
+<p>7.5, last sentence: &quot;An employee who signs up from their linked workspace's provisioning joins through a <strong>Teams seat</strong> (14.4). Team reports on how cards are received follow the pooling rules in 2.6.&quot;</p>
+<p>7.6: &quot;Outcome reports use fixed definitions: <strong>a first open is a first open (14.4), a save is a save, an exchange is an exchange, a meeting is a meeting.</strong> None is reported as another. First opens and saves are counted as in 6.3 and pooled under the rules in 2.6, so an exhibitor with few visitors sees fewer figures, not identifiable ones.&quot; Add: &quot;An attendee who signs up from the organiser's invitation joins through an <strong>event seat</strong> (14.4).&quot;</p>
+</blockquote>
+<p><strong>F-21 · 8.3 (l.890) · Untestable.</strong> &quot;A guest page is a standalone page with no session&quot;, yet 6.3 says a browser with a linked member session is not counted. The spec does not say how the page detects the session. Inference: if the web app is on another origin, storage partitioning hides the session from the page.</p>
+<blockquote>
+<p>A guest page is a standalone page that loads no session. If the browser holds a linked member session, the page learns only that one exists, from a first-party marker on the card host, and counts nothing (6.3). Its guest card is unsigned and stays in that browser unless the guest publishes it.</p>
+</blockquote>
+<p><strong>F-47 · 7.1 (l.734) · Wording (outside the listed sections).</strong> &quot;From the template of a card they received&quot; could include a corporate kit's locked logo, which a guest could then publish as an <em>Unverified</em> card. 2.6 says &quot;template family&quot;.</p>
+<blockquote>
+<p>A guest on the web can make a guest card from the template family of a card they received, never from a corporate kit or its locked elements (2.6, 6.3).</p>
+</blockquote>
+<h3 id="122-123-13">12.2, 12.3, 13<a class="h-anchor" href="#122-123-13" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>F-22 · 12.2 (l.1109, 1111).</strong> See section 3 for the reasoning. Replace the last table row with these two:</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>The server can see</th>
+<th>The server cannot see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Per share and first-open date: counts of first opens, saves, share-backs, guest cards, engagements, member-app opens and credited joins (6.3)</td>
+<td>Who opened, saved or shared back; which new member a join came from</td>
+</tr>
+<tr>
+<td>For each new member, until their membership week's count closes: whether their card reached someone in their first week, and whether their app reported an app-to-app transfer (14.4)</td>
+<td>With whom they exchanged</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>and replace &quot;Three exposures remain and are stated. … (8.3).&quot; with:</p>
+<blockquote>
+<p>Three exposures remain and are stated. A join report carries no account, but the server knows when each new member reached INV-6. Reports are sent within 7 days of INV-6 and applied weekly, so the server can narrow the sender to the unseeded new members of about two weeks. While few people join, as during the partner sample, that can show which new member came from which member's share. A first-week report is sent as the member, so the server learns whether that member completed an app-to-app transfer in their first week, and which cards they published as a draft. It keeps this only until the week's count closes. Code delivered to a guest page could read what the guest types before it is sealed (8.3).</p>
+</blockquote>
+<p><strong>F-24 · 12.3 (l.1115) · Untestable.</strong> If pooled figures are recomputed from per-share counters, deleting an account changes published figures, which can then be differenced (journey 35).</p>
+<blockquote>
+<p>Per-share counters are deleted with the member's account. Pooled figures are incremented as each event is counted, hold no token or account, and stay, so deleting an account changes no published figure.</p>
+</blockquote>
+<p><strong>F-25 · 13 (l.1130, 1134) · Cross-reference.</strong> The questions for counsel cover the flag but not the reports that 6.3 and 14.4 add.</p>
+<blockquote>
+<p>Japan, telecommunications, for counsel: &quot;…; the notice that the counting flag, the join report and the first-week report need (6.3, 14.4)&quot;. EU and UK: &quot;…; whether the counting flag on a guest's device needs consent, and if it does, whether a browser may be counted before it consents&quot;.</p>
+</blockquote>
+<h3 id="143-gates">14.3 Gates<a class="h-anchor" href="#143-gates" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>F-26 · G0 (l.1212) · Cross-reference.</strong> 16.2 says counsel's view (F5) is needed by G0, but G0 does not ask for it. The fixtures are not frozen. Inference, for a Japan-first launch: in-app browsers, LINE's above all, keep storage apart from Safari and Chrome and may not hand a universal link to the app; the spike leaves them out. Replace the funnel clause with:</p>
+<blockquote>
+<p>…except the growth funnel, which has no observations. For it, G0 freezes the definitions, exclusions, synthetic counting fixtures (journeys 37 and 38), sample sizes, interval method and decision rule. It names the evidence owner (F1), records counsel's view of the counting flag and reports (F5), and records the collection plan (F2): who recruits the design partners and by when, the first opens and sharing members expected per week, the design effect assumed, and dates. Figures in the plan that depend on unnamed partners are recorded as assumptions.</p>
+</blockquote>
+<p>In the spike list: &quot;…the web card's counting and carry-over: how long each reference browser, and the in-app browsers of LINE and the main mail apps, keep a guest's collection and flags; and <strong>Open in the app</strong> from each, on iOS and Android (6.3).&quot;</p>
+<p><strong>F-27 · G2 (l.1214) · Two senses; Cross-reference.</strong> &quot;First sample&quot; means the baseline sample. F3 and F4 are needed by G2, but G2 does not name them.</p>
+<blockquote>
+<p>The growth funnel's events are emitted, the growth report computes every rate in 14.4 from them, and journeys 32–38 pass. Pre-release distribution (F3) and the partner network (F4) are in place, and collection of the baseline samples starts.</p>
+</blockquote>
+<p><strong>F-28 · G3 (l.1215) · Contradiction.</strong> &quot;Confirmed, changed by the owner or a miss&quot; mixes the baseline action (&quot;changed&quot;) with the G3 outcomes, and leaves out &quot;undecided&quot;.</p>
+<blockquote>
+<p>The growth funnel's G3 samples are met under 14.4, and each rate is confirmed, a miss, or undecided with the owner's written decision (F7).</p>
+</blockquote>
+<p><strong>F-29 · G5 (l.1217) · Untestable.</strong> &quot;No rate stands as a miss&quot; is weaker than G3. And &quot;every gate above still green on the release build&quot; cannot mean collecting the samples again.</p>
+<blockquote>
+<p>Commercial acceptance met, and every growth funnel rate is confirmed or accepted by the owner's decision under 14.4, with none standing as a miss. Every gate above still green on the release build; for the growth funnel, that means journeys 32–38 pass on it, not that the samples are collected again.</p>
+</blockquote>
+<h3 id="144-numeric-targets">14.4 Numeric targets<a class="h-anchor" href="#144-numeric-targets" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>F-30 · Preamble (l.1223) · Contradiction.</strong> The preamble says every target is confirmed or changed at G0, but the funnel thresholds change at the baseline.</p>
+<blockquote>
+<p>Initial targets, confirmed or changed at G0, after which they are the contract. The growth funnel's thresholds are instead confirmed or changed when their baseline samples are met, under the decision rule below.</p>
+</blockquote>
+<p>In the Growth funnel row (l.1243): &quot;G0 freezes the definitions, synthetic fixtures, sample sizes, interval method and decision rule, not the numbers.&quot;</p>
+<p><strong>F-31 · Definitions (l.1249) · Untestable.</strong> The paragraph gives no anchor clock, no rule for windows measured on a device, no definition of a seeded or unattributed member, and no report lag.</p>
+<blockquote>
+<p><em>Definitions.</em> A <strong>first open</strong> is the first qualifying open, in one browser's storage for the card host, of any token of a member's signed card (6.3). The unit is that storage, not a person: a second browser, an in-app browser or cleared storage counts again. Windows are elapsed time on the server's clock, anchored at the server's receipt of the anchoring report, and half-open, so an event exactly at day 7 or day 30 is outside them. A window measured on a device uses its clock corrected by its offset from server time at its last contact. Cohorts and reporting periods are UTC dates and months. The <strong>report lag</strong> is 14 days (6.3). A <strong>new member</strong> is an account that reached INV-6 in the period, other than a test or staff account. A <strong>seeded</strong> new member signed up through a Teams seat (7.5) or an event seat (7.6). <strong>Unattributed</strong> new members are counted, not identified: the unseeded new members of a period less the join reports received for it within the report lag, credited or not.</p>
+</blockquote>
+<p><strong>F-32 · Rate rows: Save, Engagement, Join after engaging (l.1253–1255) · Two senses; Blocks counting.</strong> Replace the three rows with:</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 3">
+<table>
+<thead>
+<tr>
+<th>Rate</th>
+<th>Numerator</th>
+<th>Denominator</th>
+<th>Window and anchor</th>
+<th>What it measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Save</strong></td>
+<td>First opens after which <strong>Save contact</strong> delivered a vCard or a Wallet pass in that browser; both together count once</td>
+<td>First opens</td>
+<td>Within 7 days of the first open; cohort by first-open date</td>
+<td>The action, not a contact actually stored. Web card only.</td>
+</tr>
+<tr>
+<td><strong>Engagement</strong></td>
+<td>First opens after which the relay accepted a sealed share-back from that browser, or the browser kept a guest card with at least one field filled in, or both; counted once, by the <code>engaged</code> report (6.3)</td>
+<td>First opens</td>
+<td>Within 7 days of the first open, and before that browser carried the card into the app</td>
+<td>Web card only</td>
+</tr>
+<tr>
+<td><strong>Join after engaging</strong></td>
+<td>Engaged first opens credited by a join report saying the first open was engaged and INV-6 came less than 30 days after it (6.3)</td>
+<td>Engaged first opens, including those whose guest never joins, joins without credit or joins through a seat</td>
+<td>INV-6 (the last read-back, server time) within 30 days of the first open</td>
+<td>A <strong>lower bound</strong>. An install without <strong>Open in the app</strong>, a declined credit, another browser or device, and cleared storage are unattributed. A person who engaged in two browsers is two engaged first opens and at most one join.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>F-33 · First-week sharing row (l.1256) · Blocks counting; Contradiction.</strong> See section 3.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 4">
+<table>
+<thead>
+<tr>
+<th><strong>First-week sharing</strong></th>
+<th>New members whose own card reached another person in the window: an open of one of their tokens was counted (a first open, or a member-open report from another member's app; 6.3), or their app completed an NFC session, a handshake, or a rich offline transfer that the receiving app acknowledged, with a device of another account. At the end of the window the server checks the member's tokens, including any the app names as published while a draft. The app reports, as the member, whether it completed such a transfer. The server counts each member once, adds one to that membership week's count if either holds, and deletes the per-member result when the week's count closes, one report lag after the last window of the week ends.</th>
+<th>New members reaching INV-6 in that week, seeded or not</th>
+<th>From the start of signup, so a share made as a draft counts, until 7 days after INV-6</th>
+<th><strong>Not a bound.</strong> It reads low because a signed offline QR, a vCard QR, an offline tag read and an unacknowledged optical transfer leave no record (6.4). It reads high because the owner's own browser without a linked session, and script-running link scanners, count as opens (6.3).</th>
+</tr>
+</thead>
+</table>
+</div>
+<p><strong>F-34 · K row (l.1257) · Blocks counting; Untestable.</strong> Three problems:</p>
+<ul>
+<li>The join report has no account, so the server cannot label a new member as having joined through &quot;the loop&quot;.</li>
+<li>Tokens carry no channel, so there is nothing to cut by &quot;how the card travelled&quot;. &quot;Carrier&quot; already names Petal and the QR stream in 6.4.</li>
+<li>&quot;Reported at 30 days&quot; counts first opens on day 29 whose joins have not yet matured.</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 5">
+<table>
+<thead>
+<tr>
+<th><strong>K</strong> (reported, not gated)</th>
+<th>Join credits (6.3) to tokens owned by members of an entry cohort, counting a credit when its first open came less than <em>t</em> days after the owner's INV-6 and its join less than 30 days after that first open</th>
+<th>Every member of that cohort, including those with no credit</th>
+<th>Ages <em>t</em> = 30, 90, 180 and 365 days. K at age <em>t</em> is reported once every member of the cohort is older than <em>t</em> + 30 days plus the report lag.</th>
+<th>A <strong>lower bound</strong>, with no first-year value before G5. Cohort: UTC month of INV-6 × how the member joined: Teams seat, event seat, or neither. A member whose join was credited cannot be told from an unattributed one, because the report carries no account. Second cut: the channel the token was made for (6.3).</th>
+</tr>
+</thead>
+</table>
+</div>
+<p><strong>F-35 · Not counted (l.1259) · Overclaim; Contradiction.</strong></p>
+<blockquote>
+<p><em>Not counted</em> in any rate:</p>
+<ul>
+<li>requests that produce no qualifying open (HEAD requests, link previews, prefetches, prerenders that are never shown, crawlers that run no script, and clients that declare automation);</li>
+<li>the owner's app and the owner's linked sessions;</li>
+<li>opens in any member's app or linked session, except as member-open reports toward the owner's first-week sharing;</li>
+<li>tokens owned by test, SORAMITSU staff or design-partner programme staff accounts, which the evidence owner lists (F1), and such accounts as new members;</li>
+<li>browsers holding the do-not-count flag;</li>
+<li>repeated opens in one browser;</li>
+<li>events that arrive after their token was withdrawn or expired, except a join report whose first-open date is on or before the withdrawal;</li>
+<li>guest cards' own tokens, except that a card a draft published counts toward that member's first-week sharing.</li>
+</ul>
+<p>Two leaks remain, and every figure is reported with them: the owner's own browser without a linked session, and script-running link scanners that declare nothing, both count as first opens. A join through a Teams or event seat is seeding. It counts in first-week sharing and in K's denominator under its seat, never as a join credit or a join after engaging. Offline transports produce no token event and are outside the first three rates (6.4).</p>
+</blockquote>
+<p><strong>F-36 · Evidence paragraph (l.1271) · Untestable.</strong> The paragraph names two methods, &quot;Wilson&quot; and &quot;computed with the sharer as the cluster&quot;, without saying which one decides. The sharer cannot be the cluster for first-week sharing, whose unit is the member. &quot;Sample met&quot; does not say whether windows must have matured. And the percentages in the last column are rounded: the confirmed boundary for engagement is 13.25%, shown as 13.2%. Replace the paragraph from &quot;The samples give…&quot; to its end with:</p>
+<blockquote>
+<p>The sample sizes come from n = 1.96² p(1 − p) / e² at the hypothesised p, with e = 10 points at baseline and 5 at G3 (5 and 3 for engagement). Intervals are 95% Wilson intervals computed at the effective size n ÷ d. For the three web-card rates, d is the cluster-robust variance of the rate, with the sharing member as the cluster, divided by its binomial variance, and is at least 1. The miss bound for the join rate uses the same d. Per-share counters are used for this only inside the reporting job; no per-sharer figure leaves it. A web-card rate with fewer than 30 sharing members in its sample is undecided. First-week sharing is computed with new members as independent units; with one employer and one event community its interval describes those partners, and the record says so. A sample is <strong>met</strong> when its effective size reaches the figure in the table and every window in it has ended, plus the report lag. The last column holds only at d = 1 and exactly the n shown. As counts: confirmed from 167 of 369, 51 of 385, 87 of 289 and 240 of 369; a miss at up to 129, 26, 57 and 202. At d = 2 the boundaries widen to 47.1 / 32.9%, 14.2 / 5.8%, 32.1 / 17.9% and 67.1 / 52.9%. At these sizes a rate whose true value equals its threshold is undecided about 95% of the time. A rate 5 points above its threshold (3 for engagement) is confirmed about half the time. The join rate sets the size of the whole sample, because its denominator is about a tenth of first opens.</p>
+</blockquote>
+<p><strong>F-37 · Decision rule (l.1273) · Untestable; Contradiction.</strong> The current rule has five gaps:</p>
+<ul>
+<li>&quot;With the K it implies&quot; cannot be computed, because there is no hypothesis for first opens per member (2.6).</li>
+<li>&quot;The window&quot; for the join miss bound is undefined.</li>
+<li>If the owner changes a threshold, the boundaries in the table no longer apply.</li>
+<li>&quot;Owner decides&quot; does not say what the owner decides.</li>
+<li>&quot;The change that addresses it&quot; could be a lowered threshold, which would empty the rule.</li>
+</ul>
+<blockquote>
+<p><em>Decision rule.</em> Collection starts at G2 (14.3). Before G5, guests install through pre-release distribution, and partner members hold accounts on a network the owner names (16.2, F3, F4). When a rate's baseline sample is met, the owner confirms or changes its threshold once, in writing (F6). For engagement and join after engaging, the decision also states the first opens per member a year at which the two thresholds give K = 1 (40 at the hypotheses). If a threshold changes, its G3 sample size and boundaries are recomputed by the formula above at the new threshold, and recorded with the decision. The G3 sample is made of first opens, or for first-week sharing new members, that come after the baseline sample's last one. [Optional: it may be collected while the baseline matures, provided no G3 figure is computed before the decision.] A rate is <strong>confirmed</strong> when its whole 95% interval is at or above the threshold. It is a <strong>miss</strong> when the whole interval is below. For join after engaging, a miss also needs the interval of (credited engaged joins + U) ÷ engaged first opens, capped at 100%, to be wholly below, where U is every unattributed new member whose INV-6 falls between the G3 sample's first first open and 30 days after its last. Anything else is <strong>undecided</strong>, and the owner decides in writing, on the recorded figures, whether it stands as confirmed or as a miss (F7). A rate whose sample is not met, or whose counting failed a privacy journey, is not confirmed. A miss blocks G5 until a new sample of the G3 size, collected after a change to the product or the launch programme that addresses it, is not a miss. The threshold itself changes only at the baseline. Each join needs a full 30-day window, so a baseline and a fresh G3 sample take at least two such windows plus collection time, which is longer than the eight weeks of commercial acceptance. The partners' first opens per week, recorded at G0, set the dates.</p>
+</blockquote>
+<p>The last two sentences are kept from the current text. &quot;The threshold itself changes only at the baseline&quot; is the owner's choice. Without it, a miss can be cleared by lowering the bar.</p>
+<h3 id="145-journeys-3238">14.5 Journeys 32–38<a class="h-anchor" href="#145-journeys-3238" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>F-38 · J32.</strong> It omits refusals that 6.3 lists.</p>
+<blockquote>
+<p>…Share-back is refused when the share-back key is substituted or expired, the signed revision altered, an old projection used after Replace keys or a change of signing-key generation, the card or token withdrawn, or the ledger binding removed or unreachable. A share-back retried after a lost response is stored once and counted once (fixtures 20–21), and sharing back publishes nothing.</p>
+</blockquote>
+<p><strong>F-39 · J33.</strong> Append:</p>
+<blockquote>
+<p>…at most one share is credited, chosen as 6.3 says. A retried join report counts once, a report without a valid credential is refused, and a declined credit, a seat signup and a staff account send none (fixtures 28–44).</p>
+</blockquote>
+<p><strong>F-40 · J34 · Contradiction; Untestable.</strong> The journey says &quot;a card delivered by signed QR … counts once in first-week sharing&quot;, but 14.4 says a static offline QR &quot;leave[s] no record&quot;, and the presenting app cannot know that a static QR was scanned. &quot;Delivery outcomes&quot; of an announcement sent through the member's own channel cannot be observed.</p>
+<blockquote>
+<p>After a job change, <strong>Announce my new card</strong> sends nothing until the member picks recipients and sends it through their own channel. A cancelled, a completed and a retried announcement are recorded as separate outcomes: cancelled, handed to the chosen app, retried. YUNA records no delivery it cannot observe, and shows the member no count of opens. In airplane mode, a card delivered by an NFC session and by an acknowledged rich transfer counts once in first-week sharing. One delivered only by signed offline QR, by an unacknowledged optical transfer, or to another device of the same account counts nothing. Each case is tested just before and exactly at day 7 (fixtures 45–55). Reconnecting creates no open and no recipient edge.</p>
+</blockquote>
+<p><strong>F-41 · J35.</strong> Append:</p>
+<blockquote>
+<p>A report covers only closed periods and accepts no other date range. Cells with fewer than 20 units, zero included, or with fewer than 5 sharing members are withheld (fixtures 58–59).</p>
+</blockquote>
+<p><strong>F-42 · J36.</strong> Append: &quot;Opens, saves and guest cards made from the published copy change no funnel count (fixture 16).&quot;</p>
+<p><strong>F-43 · J37, J38 · Two senses; Contradiction.</strong> &quot;A cohort report is <strong>seeded</strong>&quot; and &quot;<strong>Seeded</strong> fixtures&quot; use &quot;seeded&quot; for synthetic data, while 14.4 uses it for seat joins. J38's &quot;zero denominator reported as undefined&quot; contradicts J35's &quot;no cell under 20&quot;: a zero is a cell under 20.</p>
+<blockquote>
+<ol start="37">
+<li>
+<p>The counting fixtures 1–27 in the table below run against the web card and the counting endpoint. Each produces exactly the changes in its row and nothing else.</p>
+</li>
+<li>
+<p>The join, first-week and cohort fixtures 28–61 run against a cohort report loaded with synthetic cases. Every rate and K are checked by hand against the rows: one credit per new member, members with no credit counted, young cohorts not reported, and a zero denominator undefined in the evidence record and withheld in reports. Synthetic fixtures never enter the partner sample.</p>
+</li>
+</ol>
+</blockquote>
+<h3 id="15-metrics">15 Metrics<a class="h-anchor" href="#15-metrics" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>F-44 · l.1361–1363.</strong></p>
+<blockquote>
+<p>| Do guests get value? | The save rate as defined in 14.4 |
+| Does it spread? | By UTC month of first open: engagement and join after engaging, as defined in 14.4. Beside them, by UTC month of INV-6: seeded and unattributed new members. First-week sharing by month of INV-6. K by monthly entry cohort at 30, 90, 180 and 365 days: overall, by how the member joined (Teams seat, event seat, neither) and by the channel the token was made for. All from pooled counters under the rules in 2.6. |
+| Is it dense enough? | Share of counted opens of members' tokens that are member-open reports from another member's app (6.3), by the owner's employer and event, pooled as in 2.6 |</p>
+</blockquote>
+<p>The current density measure, &quot;share of members' exchanges that are with another member&quot;, is defined nowhere and has no data source for exchanges with non-members. Inference.</p>
+<h3 id="162-inputs-f1f6">16.2 Inputs F1–F6<a class="h-anchor" href="#162-inputs-f1f6" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>F-45.</strong></p>
+<ul>
+<li><strong>F1</strong>, add: &quot;…and the list of excluded test and staff accounts and test devices (14.4)&quot;.</li>
+<li><strong>F2</strong>, replace the input: &quot;The collection plan: who recruits the design partners and by when; the first opens and sharing members expected per week; the design effect assumed; and the dates of both samples. Figures that depend on unnamed partners are recorded as assumptions.&quot;</li>
+<li><strong>F3</strong>, add to the status: &quot;A join rate measured through pre-release distribution may not hold for store installs (inference); the record says so.&quot;</li>
+<li><strong>F5</strong>, replace the input: &quot;Counsel's view on the guest page's counting flag and on the join and first-week reports: notice in Japan, consent in the EU and UK (6.3, 13, 14.4)&quot;.</li>
+<li><strong>F6</strong>, add: &quot;…with the break-even first opens per member a year&quot;.</li>
+<li>New row: &quot;<strong>F7</strong> | The owner's written decision on each undecided G3 result | Owner | G3 | Pending the G3 sample&quot;.</li>
+</ul>
+<h3 id="outside-the-listed-sections">Outside the listed sections<a class="h-anchor" href="#outside-the-listed-sections" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>F-46 · 11.3 Link attribution (l.1048) · Contradiction with 2.6.</strong> &quot;Someone used the link sent to Acme&quot; is a passive count on one link, which 2.6 rules out for exactly this reason.</p>
+<blockquote>
+<p><strong>Link attribution.</strong> A company may send a contact a link issued for that contact's organisation. Its activity is reported only pooled with other links, under the rules in 2.6, never per link: a forwarded link proves nothing about who opened it, and a link sent to one person reports on that person.</p>
+</blockquote>
+<hr>
+<h2 id="2-arithmetic-and-the-decision-rule">2. Arithmetic and the decision rule<a class="h-anchor" href="#2-arithmetic-and-the-decision-rule" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Sample sizes: all correct.</strong> n = 3.8416 p(1 − p) / e², rounded up:</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 6">
+<table>
+<thead>
+<tr>
+<th>Rate</th>
+<th>p</th>
+<th>Baseline e → n</th>
+<th>G3 e → n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Save</td>
+<td>0.40</td>
+<td>0.10 → 92.20 → <strong>93</strong></td>
+<td>0.05 → 368.79 → <strong>369</strong></td>
+</tr>
+<tr>
+<td>Engagement</td>
+<td>0.10</td>
+<td>0.05 → 138.30 → <strong>139</strong></td>
+<td>0.03 → 384.16 → <strong>385</strong></td>
+</tr>
+<tr>
+<td>Join after engaging</td>
+<td>0.25</td>
+<td>0.10 → 72.03 → <strong>73</strong> (≈ 730 first opens)</td>
+<td>0.05 → 288.12 → <strong>289</strong> (≈ 2,890)</td>
+</tr>
+<tr>
+<td>First-week sharing</td>
+<td>0.60</td>
+<td>0.10 → <strong>93</strong></td>
+<td>0.05 → <strong>369</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Wilson half-widths at p̂ = p are close to the &quot;about ±10 / ±5&quot; claimed. Save: −9.6/+10.0 at baseline, −4.8/+5.2 at G3. Join: −8.8/+10.6 and −4.7/+5.2. Engagement: −3.9/+6.2 at baseline, wider above than ±5, and −2.7/+3.3 at G3.</p>
+<p><strong>G3 boundaries: all correct at exactly the stated n, with independent opens.</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 7">
+<table>
+<thead>
+<tr>
+<th>Rate</th>
+<th>Confirmed from</th>
+<th>Miss up to</th>
+<th>Spec says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Save, n = 369</td>
+<td>167 (45.26%)</td>
+<td>129 (34.96%)</td>
+<td>45.3 / 35.0 ✓</td>
+</tr>
+<tr>
+<td>Engagement, n = 385</td>
+<td>51 (13.25%)</td>
+<td>26 (6.75%)</td>
+<td>13.2 / 6.8 ✓, but 13.2 is 13.25 rounded down</td>
+</tr>
+<tr>
+<td>Join, n = 289</td>
+<td>87 (30.10%)</td>
+<td>57 (19.72%)</td>
+<td>30.1 / 19.7 ✓</td>
+</tr>
+<tr>
+<td>First-week sharing, n = 369</td>
+<td>240 (65.04%)</td>
+<td>202 (54.74%)</td>
+<td>65.0 / 54.7 ✓</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The sizes are minimums, so the boundaries change with the actual n. State them as counts at the stated n, or as &quot;the rule at the actual n&quot; (F-36).</p>
+<p><strong>Is the rule coherent? Yes: the three outcomes exclude each other and cover every case. But at these sizes it usually defers to the owner.</strong> Exact binomial results at the G3 sizes:</p>
+<ul>
+<li>If the true rate equals the threshold: confirmed 2–3%, a miss 2–3%, undecided about 95%.</li>
+<li>If the true rate is e above the threshold: confirmed 47–52%.</li>
+<li>To confirm it four times in five at threshold + e: n ≈ 749 (save), 821 (engagement), 597 (join, ≈ 5,970 first opens), 730 (first-week sharing).</li>
+</ul>
+<p>This is the owner's choice, not an error. F-36 states it in the spec.</p>
+<p><strong>Clustering by sharer.</strong></p>
+<ul>
+<li>The boundaries assume d = 1, while the text says the intervals are clustered. F-36 makes the clustered Wilson interval at n ÷ d the deciding interval.</li>
+<li>d = 1 + (m̄ − 1)ρ. Illustration (inference): 2,890 first opens from 60 sharers with ρ = 0.02 give d ≈ 1.9, so the G3 join sample needs ≈ 550 engaged first opens, about 5,500 first opens.</li>
+<li>With few sharers the cluster-robust variance is unstable; hence the 30-sharer floor (Proposal).</li>
+<li>The sharer cannot be the cluster for first-week sharing, whose unit is the member. Its natural cluster, the employer or event, has only one or two members at launch, so its interval can describe the partners only.</li>
+<li>The variance needs per-sharer counts. That is processing inside the reporting job, not a report row; F-36 says so, so that 2.6's rule is not breached.</li>
+</ul>
+<p><strong>The join miss rule with unattributed members.</strong></p>
+<ul>
+<li>Unattributed members have only an INV-6 time, so they cannot be put into a first-open cohort. The rule therefore needs a calendar span: F-37 uses the G3 sample's first first open up to 30 days after its last.</li>
+<li>U is counted in people and the denominator in browsers. It is still a valid upper bound, because one unattributed join can add at most one credited first open.</li>
+<li>U includes everyone unseeded and unattributed in the span, whether or not they ever opened a card, so the bound is loose. At n = 289 and d = 1 a miss needs credited engaged joins + U ≤ 57. Once 58 unseeded, unattributed members join in the span, the join rate cannot be a miss whatever the credited joins. Inference: that is likely if SORAMITSU's network or public pre-release installs fall in the span.</li>
+<li>U also needs seat joins kept out of the join reports (F-14) and late reports counted as unattributed (F-12).</li>
+<li>Coherent, but in practice the join rate will be confirmed or undecided.</li>
+</ul>
+<p><strong>The two-stage design.</strong></p>
+<ol>
+<li>&quot;Baseline sample met&quot; must mean mature, or the owner decides on joins that have not yet had their 30 days (F-36).</li>
+<li>A changed threshold invalidates the G3 size and the boundaries; recompute them at the new p (F-37).</li>
+<li>&quot;With the K it implies&quot; cannot be computed; state the break-even first opens per member instead, 1 ÷ (engagement × join) = 40 at the hypotheses (F-37).</li>
+<li>The baseline is the natural place to estimate d, and so to set the effective G3 size (F-36).</li>
+<li>&quot;Once&quot;, together with &quot;the change that addresses it&quot;, should exclude lowering a threshold after a miss (F-37).</li>
+<li>A fresh sample after a miss costs the full G3 size again plus 30 days.</li>
+</ol>
+<p><strong>Calendar for the join rate</strong>, taking r first opens a week, d = 1, and no overlap: (730 + 2,890) ÷ r weeks plus 2 × 30 days plus the time to decide. That is ≥ 45 weeks at r = 100, ≥ 27 at r = 200 and ≥ 18 at r = 400; the collection part doubles at d = 2. The optional overlap in F-37 saves at least 30 days. The funnel, not the eight weeks of commercial acceptance, is likely to set G3's date. F2 should carry r.</p>
+<hr>
+<h2 id="3-first-week-sharing-is-the-report-sound-and-is-122-right">3. First-week sharing: is the report sound, and is 12.2 right?<a class="h-anchor" href="#3-first-week-sharing-is-the-report-sound-and-is-122-right" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Not sound as written.</strong></p>
+<ol>
+<li><strong>Leaving out the account hides nothing.</strong> Inference from 6.1–6.3: each signed token maps on the server to a projection carrying the owner's canonical account bytes. So a report that lists tokens names its sender, and permanently, not &quot;for as long as it takes to check them&quot;. A report that lists no tokens, from a member who shared only offline, cannot be assigned to a membership week unless it names one, and cannot be de-duplicated.</li>
+<li><strong>The report makes the link route lossy.</strong> The server already holds every member's tokens and their counts. A member whose app is not opened after day 7 sends no report (8.4: no background execution), so their opened links go uncounted.</li>
+<li><strong>Devices.</strong> A member with a phone and a desktop sends two reports, and &quot;the tokens it created&quot; misses tokens made on the other device.</li>
+<li><strong>&quot;Another member's app&quot; has no event.</strong> 6.3 defines no report for such an open (F-17).</li>
+<li><strong>&quot;Opened by anyone but them&quot; cannot be checked.</strong> The owner's own browser without a linked session, and script-running scanners, count as opens. So the rate is not the lower bound 14.4 claims.</li>
+<li><strong>Optical transfers.</strong> Inference from 6.4: a card-only rich transfer by Petal or the QR stream goes one way, from screen to camera, so the presenting app cannot know it completed unless the receiver acknowledges it.</li>
+<li><strong>Drafts.</strong> &quot;A share made as a draft counts&quot;, but a draft's only shareable token is an unsigned copy, which 6.3 and 14.4 keep out of every rate (F-19).</li>
+<li><strong>The window's end.</strong> The report arrives &quot;at the end of the window&quot; or later, and nothing says the server counts only opens received before INV-6 + 7 days.</li>
+</ol>
+<p><strong>12.2: partly right.</strong> It is right that the server can attribute the report to its sender. It is wrong that this lasts only while the tokens are checked. It omits what the server learns: a per-member fact (an app-to-app transfer in the first week), and a link between the cards a draft published and the account. Its &quot;can see&quot; row (&quot;how many new members' apps reported delivering a card&quot;) also misdescribes the count, which mostly comes from link opens the app never reports.</p>
+<p><strong>Recommended design</strong> (wording in F-33 and F-22):</p>
+<ul>
+<li>The server decides the link route itself, at INV-6 + 7 days, from its own counters, for every new member. It includes the tokens the app names as published while a draft.</li>
+<li>The app sends one report as the member: whether it completed an NFC session, a handshake, or an acknowledged rich transfer with another account's device in the window.</li>
+<li>The server combines the two, counts each member once, and deletes the per-member result when the week closes, one report lag later.</li>
+</ul>
+<p>This exposes nothing that the current design does not already expose, says so, and survives missing reports. If the owner wants no per-member transfer fact on the server, there is an alternative. Send an anonymous transfer report carrying a blind credential and the membership week, and report the larger of the link-route and transfer-route rates. That is a weaker bound, because the union cannot be formed without linking the two.</p>
+<hr>
+<h2 id="4-synthetic-counting-fixtures-journeys-37-and-38">4. Synthetic counting fixtures (journeys 37 and 38)<a class="h-anchor" href="#4-synthetic-counting-fixtures-journeys-37-and-38" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Written for SPEC.md 14.5 or a test plan. Rows marked <strong>P</strong> depend on a proposal in section 1.</p>
+<p><strong>Setup.</strong></p>
+<ul>
+<li>Member A reached INV-6 at t0 − 10 days, so A's first week has ended and every first open below falls inside A's K windows.</li>
+<li>A's card C1 has tokens T1 (link) and T2 (email signature); A's card C2 has T3. Member Bm owns T4. Guest G publishes a guest card under TG.</li>
+<li>Browsers B1 and B2 start with empty storage for the card host.</li>
+<li>t0 is the server's receipt time of the first qualifying open in the row. m0 is a new member N's INV-6 (last read-back, server time). N's signup starts at s0 &lt; m0.</li>
+<li>N signs up without a seat, and is not a test or staff account, unless the row says otherwise. Every row starts from empty counters.</li>
+</ul>
+<p><strong>Columns.</strong> Each column is the change to one count; blank means no change.</p>
+<ul>
+<li><strong>FO</strong>: first opens, the denominator of save and of engagement.</li>
+<li><strong>S</strong>: the save numerator.</li>
+<li><strong>E</strong>: the engagement numerator, which is also the denominator of join after engaging.</li>
+<li><strong>J</strong>: the numerator of join after engaging.</li>
+<li><strong>U</strong>: unattributed new members in the join miss span.</li>
+<li><strong>W, Wd</strong>: first-week sharing numerator and denominator.</li>
+<li><strong>Kn</strong>: K's numerator, credited to the token owner's cohort.</li>
+<li><strong>Kd</strong>: K's denominator, the new member's own cohort.</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 8">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Inputs</th>
+<th>FO</th>
+<th>S</th>
+<th>E</th>
+<th>J</th>
+<th>U</th>
+<th>W</th>
+<th>Wd</th>
+<th>Kn</th>
+<th>Kd</th>
+<th>Also expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><strong>Opening and exclusions</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Requests without script</td>
+<td>HEAD, a link-preview GET, <code>rel=prefetch</code>, and a crawler GET of <code>/s/T1</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>No report; T1 in no log (9.5)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Prerender <strong>P</strong></td>
+<td>A speculation-rules prerender of <code>/s/T1</code> that is never shown; then one that is shown</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Only the shown one reports</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Declared automation <strong>P</strong></td>
+<td>The page runs with <code>navigator.webdriver</code> true</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>No report</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Undeclared scanner</td>
+<td>A link scanner renders the page visibly; then the recipient opens T1 in B1</td>
+<td>+2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Known leak, stated in reports</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Owner preview</td>
+<td>A's app previews T1; A opens T1 in a browser holding A's linked session</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>No report</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Owner's unlinked browser</td>
+<td>A opens T1 in a browser with no linked session</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Known leak</td>
+</tr>
+<tr>
+<td>7</td>
+<td>One open and its retries</td>
+<td>B1 opens T1; the report is retried 3 times with one request id after lost responses; then 2 reloads</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Request id kept 24 h only</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Forwarded token</td>
+<td>T1 opened in B1 and in B2</td>
+<td>+2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Two tokens, one card</td>
+<td>B1 opens T1, then T2 (both C1)</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Credited to T1; T2 gets nothing</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Two cards, one browser</td>
+<td>B1 opens T1 (C1), then T3 (C2)</td>
+<td>+2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Offline QR, then link <strong>P</strong></td>
+<td>B1 opens a signed offline QR of C1, then T1</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>The offline page reports nothing, sets no flag, offers no share-back</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Cleared storage</td>
+<td>B1 opens T1, clears storage, opens T1 again</td>
+<td>+2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Known leak: the unit is browser storage</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Excluded owner or browser</td>
+<td>T5, owned by a staff account, opened in B1; T1 opened in a browser holding the do-not-count flag</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Member-app open <strong>P</strong></td>
+<td>Bm's app opens T1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>member-open +1; no rate changes (A's first week has ended)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Withdrawn token</td>
+<td>B1 first-opens T1 at t0; T1 withdrawn at t0 + 2 d; B1 saves at t0 + 3 d; B2 opens T1 at t0 + 3 d</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>B2 sees a withdrawn card; B1's save is not counted</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Guest card's own token</td>
+<td>B2 opens TG, saves it, makes a guest card from it</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Guest-card opens, counted apart, +1</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Saves</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>vCard, then Wallet</td>
+<td>B1 first-opens T1; vCard at t0 + 1 h; Apple Wallet pass and Google Wallet save at t0 + 2 h</td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>One <code>save</code> report</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Save on a second token</td>
+<td>B1 first-opens T1, later saves from T2's page</td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Credited to T1</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Save at the window's edge</td>
+<td>B1 saves at t0 + 7 d − 1 s; B2, with its own first open at t0′, saves at exactly t0′ + 7 d</td>
+<td>+2</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>B2 sends no <code>save</code></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Engagement</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Share-back never picked up</td>
+<td>B1 first-opens T1; the relay accepts a share-back at t0 + 10 min; A's app never fetches it</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>share-back +1; the relay deletes it at 7 days</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Share-back retried</td>
+<td>As 20; the browser retries after a lost response</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>The relay holds one copy; share-back +1</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Guest card kept</td>
+<td>B1: <strong>Make one like this</strong>, fills in a name, keeps it</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>guest-card +1; nothing published</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Empty or abandoned guest card</td>
+<td>B1 opens Card Studio and leaves, or keeps a card with no field filled in</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>24</td>
+<td>Share-back and guest card</td>
+<td>B1 shares back, then keeps a guest card</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>share-back +1, guest-card +1, one <code>engaged</code></td>
+</tr>
+<tr>
+<td>25</td>
+<td>Level 1 card</td>
+<td>B1 cannot confirm the binding, so share-back is refused; B1 keeps a guest card</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>share-back 0</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Engagement too late</td>
+<td>The relay accepts B1's share-back at exactly t0 + 7 d</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>share-back 0</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Engagement after carry-over</td>
+<td>B1 carries C1 into the app at t0 + 1 d, then shares back at t0 + 2 d</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Joins</strong> (N carries from B1)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>28</td>
+<td>Engaged join, just inside day 30</td>
+<td>Fixture 24; N carries C1 with credit; m0 = t0 + 30 d − 1 s</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1 A</td>
+<td>+1 N</td>
+<td>Report: T1, first-open date, engaged, within 30 days</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Engaged join, exactly at day 30</td>
+<td>As 28, but a delayed last read-back sets m0 = t0 + 30 d</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>Report says &quot;not within 30 days&quot;: late carry-over +1</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Join after only saving</td>
+<td>Fixture 17; N carries with credit; m0 = t0 + 10 d</td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1 A</td>
+<td>+1 N</td>
+<td></td>
+</tr>
+<tr>
+<td>31</td>
+<td>Join after only opening <strong>P</strong></td>
+<td>B1 only opened T1; N carries it; m0 = t0 + 10 d</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1 A</td>
+<td>+1 N</td>
+<td>Needs option A (F-10)</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Join after late engagement</td>
+<td>Fixture 26; N carries; m0 = t0 + 10 d</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1 A</td>
+<td>+1 N</td>
+<td>Not a join after engaging</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Engaged, store signup, no carry-over</td>
+<td>Fixture 24; N signs up from the store without <strong>Open in the app</strong></td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>No report</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Store signup, no web card</td>
+<td>N signs up from the store; no browser holds a card</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td></td>
+</tr>
+<tr>
+<td>35</td>
+<td>Credit declined</td>
+<td>Fixture 24; N carries C1 and declines credit</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>Import works; no report</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Seat join</td>
+<td>Fixture 24; N signs up through a Teams seat (and, separately, an event seat) and carries with credit</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>No report; N's cohort is Teams seat (event seat)</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Two possible sources <strong>P</strong></td>
+<td>B1 first-opens T1 (A) at t0 without engaging; first-opens T4 (Bm) at t0 + 2 d and shares back; N carries both with credit; m0 = t0 + 12 d</td>
+<td>+2</td>
+<td></td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1 Bm</td>
+<td>+1 N</td>
+<td>Credit to T4 under 6.3's rule; none to A</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Join report retried <strong>P</strong></td>
+<td>As 28; the report is sent twice with one credential</td>
+<td>as 28</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>The second is refused</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Forged join report <strong>P</strong></td>
+<td>A report naming T1 with no valid credential</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Refused</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Interrupted carry-over, reinstall</td>
+<td>As 28, with the hand-off interrupted and resumed; N later reinstalls</td>
+<td>as 28</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>One report; the reinstall sends none and adds no member</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Join after withdrawal <strong>P</strong></td>
+<td>Fixture 24; T1 withdrawn at t0 + 3 d; N carries with credit; m0 = t0 + 10 d</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1 A</td>
+<td>+1 N</td>
+<td>Credited, because the first-open date precedes the withdrawal</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Guest card carried</td>
+<td>B2 holds only TG; N carries it and joins</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>No report</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Staff joiner</td>
+<td>Fixture 24; N is a staff account and carries with credit</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>No credential and no report; N in no denominator</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Late join report <strong>P</strong></td>
+<td>As 28, but the app first launches after the report lag</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>Recorded as late; not credited</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>First-week sharing</strong> (window from s0 to m0 + 7 d)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>45</td>
+<td>Link route, no report</td>
+<td>N's token TN first-opened in B1 at m0 + 2 d; N's app is not opened again</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>The server checks TN at m0 + 7 d</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Member-app open <strong>P</strong></td>
+<td>Bm's app opens TN at m0 + 1 d</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>member-open +1</td>
+</tr>
+<tr>
+<td>47</td>
+<td>NFC session</td>
+<td>N completes an NFC session with another account's device at m0 + 3 d</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td></td>
+</tr>
+<tr>
+<td>48</td>
+<td>Window edges</td>
+<td>N1 transfers at m0 + 7 d − 1 s; N2 at exactly m0 + 7 d</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+2</td>
+<td></td>
+<td>+2</td>
+<td>Only N1 counts</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Share made as a draft <strong>P</strong></td>
+<td>At s0 + 1 min N, still a draft, publishes an unsigned card TD; B1 opens TD at s0 + 2 min</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>TD changes no web-card rate</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Rich transfer</td>
+<td>N1's transfer is acknowledged by the receiving app; N2's is one-way Petal with no return leg</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+2</td>
+<td></td>
+<td>+2</td>
+<td>Only N1 counts</td>
+</tr>
+<tr>
+<td>51</td>
+<td>Own device</td>
+<td>N's NFC session and rich transfer go only to N's second device</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td></td>
+</tr>
+<tr>
+<td>52</td>
+<td>Two routes, two devices</td>
+<td>TN opened at m0 + 1 d; NFC session at m0 + 2 d; both of N's devices report</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>Counted once</td>
+</tr>
+<tr>
+<td>53</td>
+<td>Offline QR only</td>
+<td>N shows only a signed offline QR and a vCard QR</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td></td>
+</tr>
+<tr>
+<td>54</td>
+<td>Seat member</td>
+<td>N joined through a Teams seat; TN opened at m0 + 1 d</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>N's cohort is Teams seat</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Report after close <strong>P</strong></td>
+<td>N's only share is an NFC session at m0 + 2 d; the report arrives after the week's count closed</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>Recorded as late</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Cohorts and reports</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>56</td>
+<td>Member with no credit</td>
+<td>Member Z, in A's cohort, gets no credit</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>K = credits ÷ every member, Z included</td>
+</tr>
+<tr>
+<td>57</td>
+<td>Cohort too young</td>
+<td>K at age 30 asked for while a cohort member is younger than 30 d + 30 d + the report lag; a save cohort less than 7 d + the lag old; a join cohort less than 30 d + the lag old</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Not reported; adds nothing to a sample</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Zero denominator</td>
+<td>A first-open month with FO = 25 and E = 0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Join after engaging is undefined for the month in the evidence record, not 0%; the report withholds the cell</td>
+</tr>
+<tr>
+<td>59</td>
+<td>Small cells <strong>P</strong></td>
+<td>A cell of 19 units; a cell of 25 first opens from 3 sharers; a total that would reveal a withheld cell</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>All withheld, with their complementary cells</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Account deleted</td>
+<td>A deletes their account after a period is published</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Published figures unchanged; A's per-share counters gone; later events on A's tokens not counted</td>
+</tr>
+<tr>
+<td>61</td>
+<td>Synthetic data stays out</td>
+<td>Every row above</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>None enters the partner sample</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="5-not-verified-here">5. Not verified here<a class="h-anchor" href="#5-not-verified-here" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Browser behaviour is inference, not tested: Safari's limits on how long script-written storage lasts, how LINE's and mail apps' in-app browsers store data and handle universal links, and prerender script execution. The G0 spike should settle them (F-26).</li>
+<li>Privacy Pass (RFC 9576–9578) is offered as a known primitive for one unlinkable report per member; it is not checked against YUNA's stack.</li>
+<li>Whether a card-only Petal or QR-stream transfer has any return leg comes from my reading of 6.4, not from source.</li>
+<li>Whether the server already links a draft's published unsigned card to the draft's account is not stated anywhere; F-33 lets the app name such tokens either way.</li>
+<li>The thresholds of 5 sharing members and 30 clusters, the 14-day report lag, the 7-day join-report delay and the credit-selection rule are proposals for the owner.</li>
+</ul>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#verdict">Verdict</a></li><li><a href="#1-findings-and-replacement-wording">1. Findings and replacement wording</a><ol><li><a href="#26-growth">2.6 Growth</a></li><li><a href="#41-the-guestdraftmember-matrix">4.1 The guest/draft/member matrix</a></li><li><a href="#62-the-share-back-key">6.2 The share-back key</a></li><li><a href="#63-links-and-the-web-card">6.3 Links and the web card</a></li><li><a href="#71-75-76-83">7.1, 7.5, 7.6, 8.3</a></li><li><a href="#122-123-13">12.2, 12.3, 13</a></li><li><a href="#143-gates">14.3 Gates</a></li><li><a href="#144-numeric-targets">14.4 Numeric targets</a></li><li><a href="#145-journeys-3238">14.5 Journeys 32–38</a></li><li><a href="#15-metrics">15 Metrics</a></li><li><a href="#162-inputs-f1f6">16.2 Inputs F1–F6</a></li><li><a href="#outside-the-listed-sections">Outside the listed sections</a></li></ol></li><li><a href="#2-arithmetic-and-the-decision-rule">2. Arithmetic and the decision rule</a></li><li><a href="#3-first-week-sharing-is-the-report-sound-and-is-122-right">3. First-week sharing: is the report sound, and is 12.2 right?</a></li><li><a href="#4-synthetic-counting-fixtures-journeys-37-and-38">4. Synthetic counting fixtures (journeys 37 and 38)</a></li><li><a href="#5-not-verified-here">5. Not verified here</a></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

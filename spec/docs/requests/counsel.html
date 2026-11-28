@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Request to counsel — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/requests/counsel.html">
+<meta property="og:title" content="Request to counsel — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/requests/counsel.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html" aria-current="page">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html" aria-current="page">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    
+    <p class="doc-source">Source: <code>docs/requests/counsel.md</code></p>
+    <article class="markdown">
+<h1 id="request-to-counsel">Request to counsel<a class="h-anchor" href="#request-to-counsel" aria-hidden="true" tabindex="-1">#</a></h1>
+<p><strong>Status:</strong> ready for the owner to send once counsel is engaged. <strong>Filing R4.</strong> Not sent.
+<strong>Covers:</strong> SPEC.md 16.2 inputs L5 (Japan, the first market), F5 (the growth measurement's counting flag, join report and first-week report) and C4 (trademark and domain). It also covers every &quot;For counsel&quot; cell in SPEC.md section 13.
+<strong>Needed by:</strong> counsel's conclusion for Japan (L5) is a release blocker for Japan, and C4 is a release blocker (SPEC.md 14.2). F5 for Japan is needed before collection starts at G2, and for each other market before YUNA is used there (16.2). An answer on F5 before G0 lets the growth protocol be frozen with it. G0 needs only that this request is filed (14.3).
+<strong>Prepared from:</strong> <code>yuna</code> at <code>7b4b2c1</code> (SPEC.md Draft 7), updated for SPEC.md Draft 8 on 2026-11-28: the join credential now shows the week its sender joined, and the share-back relay's retention, published guest-card counts, late reports and the request id's retry limit are stated. On 2026-11-26 the descriptions of the counting flag, the join report, the first-week result, share-back, guest cards and the hand-off bundle were checked against SPEC.md 6.3 and 12.2, which state what is kept and for how long.
+<strong>Settled by:</strong> counsel's dated written conclusion on each numbered item, recorded against its row in section 13.</p>
+<hr>
+<blockquote>
+<p><strong>Subject: YUNA: your conclusion for Japan, a first view on other markets, and trademark clearance</strong></p>
+</blockquote>
+<p>We ask for your conclusion on YUNA for <strong>Japan</strong>, the first market (decision D11), and for a first view on the <strong>EU and UK</strong>, the <strong>United States</strong> and <strong>Singapore</strong>. YUNA is not offered in a market without your conclusion. The design is described in SPEC.md Draft 8 (attached). Section 13 states the position we assume in each area. Please confirm, correct or reject each one.</p>
+<h2 id="japan">Japan<a class="h-anchor" href="#japan" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>
+<p><strong>Personal information.</strong> Data is split into five classes, each with a fixed purpose (SPEC.md 11.1). Scanned cards stay in a vault YUNA cannot read. Company data is processed for the company in Taga. We ask about: the roles for company data; cross-border transfer to the AI provider (9.4: the passages a member sends with a question); and the email forwarding address, where the server briefly handles plaintext (7.2).</p>
+</li>
+<li>
+<p><strong>Guests who are not members</strong> (since Draft 6). A person who receives a card in a browser can do the following, without an account (6.3):</p>
+<ul>
+<li>Keep it. Every card they open, and any guest card they keep, stays in that browser's storage for the card host, its collection, whether or not they press <strong>Save contact</strong>. The guest can remove any card. SPEC.md sets no expiry.</li>
+<li>Save it: <strong>Save contact</strong> delivers a vCard or a Wallet pass.</li>
+<li>Share their own details back, sealed in the browser so that only the member can read them. YUNA's relay sees the share token, the size, and the times and network endpoints of submission and pickup, never the contents. It holds the submission until pickup or for seven days. It uses the endpoints only while delivering and keeps none of them; it deletes the token, size and times with the submission, at pickup, after seven days, or when the member's share-back key epoch closes; to answer a retry after pickup, it keeps a digest of the submission id with its acceptance time, holding nothing else, for seven days; and it keeps admission counters per token and per day, which expire with their period.</li>
+<li>Publish an unsigned &quot;guest card&quot;. YUNA hosts the chosen fields in plaintext, readable by YUNA and anyone with the link, for 30 days, unless the card is deleted earlier with a secret the guest is shown (their browser keeps a copy, and YUNA keeps only a verifier of it), removed by moderation, or taken down after a report. Backup copies expire within 30 days of removal. Publishing is rate-limited per browser and, in memory only, per network address. Opens of a published guest card are counted once per browser for that copy, apart from the figures in item 3, and the count is deleted when the copy expires or is withdrawn.</li>
+<li>After installing the app, carry their cards across. The cards travel to the app in a link fragment that no server receives. Above a size limit, the browser instead uploads an encrypted bundle whose key travels only in the fragment. YUNA holds the bundle for at most 24 hours, sees its size and the times of upload and fetch, and cannot read it.</li>
+</ul>
+<p>Code delivered to a guest page could read what the guest types, keeps or saves there before anything is sealed. The page says so (8.3, 12.2). Please say what notice, purpose statement and retention rule each of these needs, and whether hosting a non-member's published card raises any obligation beyond moderation and takedown (12.3).</p>
+</li>
+<li>
+<p><strong>Telecommunications.</strong></p>
+<ul>
+<li>
+<p>Do threads, which are encrypted messages scoped to one introduction (7.3), need a notification?</p>
+</li>
+<li>
+<p>What notice must customers publish for the Signals component (11.3)?</p>
+</li>
+<li>
+<p><strong>F5: the growth measurement</strong> (6.3, 12.2, 14.4). Please treat each part separately.</p>
+<ul>
+<li><em>When.</em> Collection starts before public release, at YUNA's gate G2, on the design partners' real contacts, with the apps installed through pre-release distribution.</li>
+<li><em>The counting flag.</em> For each card, the guest page keeps three things in the browser's storage for the card host, beside the collection: a first-party flag, the token first opened, and the server's time of that first open. SPEC.md sets no expiry for them. The page reports a first open, and the server replies with the time it recorded and the band of the card owner's membership age it fell in (under 30, 90, 180 or 365 days, or older). After that the page sends at most one each of save, share-back, guest card and engaged, only within 7 days of the first open, and no share-back, guest card or engaged once the browser has dispatched that card's hand-off to the app. The server answers a retried report with its original reply; a first-open report that gets no reply within 12 hours is abandoned, and that card is never counted again in that browser. Each later report carries the token, the event and the UTC date of the first open. Every report carries a random request id that is used only to drop retries and is kept for 24 hours; the page stops retrying after 12 hours. No cookie, account or persistent identifier of the browser or the person is sent. The counting endpoint resolves the token to its share on receipt and logs neither.</li>
+<li><em>Per-share counts.</em> The server keeps counts per share and per first-open date: first opens, saves, share-backs, guest cards, engagements and credited joins, the joins by the owner-age band. It keeps member-app opens per share and per date of receipt. Per membership week (Monday to Monday, UTC) it keeps pooled counts with no token or account: new members, seeded and unseeded; join reports received in time; those among them that say membership came 30 days or more after the first open; join reports received late; and first-week reports received late. Pooled figures hold no token or account, and they remain. The per-share counts are erased with the sharing member's account. Every share has its own token, and a share often goes to one person, so a per-share count can describe one person's actions to someone who knows whom the share went to. YUNA does not know that, but the sharing member does. So members are shown no counts for their own shares, and reports withhold any cell with fewer than 20 units or fewer than 5 sharing members.</li>
+<li><em>Member-app opens.</em> When another member's app opens a share token, it reports the token and &quot;member-open&quot; once per card, without its account.</li>
+<li><em>The join report.</em> A guest who joins and carries a card into the app, keeping the credit, causes the app to send one report without its account: the credited token, the UTC date of its first open, the card owner's membership-age band at that first open, whether that first open was engaged before the guest joined, and whether membership came less than 30 days after it. All of these are reported by the app, not verified. The report carries a single-use credential issued blindly (Privacy Pass, RFC 9578), so the server accepts one report per new member without learning whose it is. Credentials are issued under one key per membership week, so the key a report's credential verifies under shows the week in which its sender joined; that is how a report is assigned to its week, and how a report received after the week's deadline (the end of the week plus 14 days) is recognised as late. The issuer knows which accounts were issued a credential, and for which week, and keeps that apart from redemption. The collector keeps each spent credential's serial number, and nothing else about it, for 13 weeks after the week, and holds a timely report's credit (token, first-open date, age band and engaged flag, with no serial or receipt time) only until the weekly application. The path keeps no network address or cross-request identifier, but exposures remain. The credential shows the sender's week, and the server knows which members joined that week without a seat. The ingress sees the source address while it delivers the report, and the time of receipt can narrow the week further. While few people join, as during the design-partner sample, that can show which new member came from which member's share, and in a week with one such new member it does.</li>
+<li><em>The first-week result.</em> For each new member, the server learns three things: whether their card reached someone in their first week, whether their app completed an app-to-app transfer, and which cards they published while their signup was still in progress. It keeps this per member until that membership week's count closes, 14 days after the last first-week window of that week ends: at most 28 days after the member joined. After that, only the weekly count remains. A transfer report that arrives after the close adds one to a pooled count of late reports and leaves nothing about the member.</li>
+</ul>
+<p>Do any of these need a notice under the external-transmission rules, or any other notice or consent, from YUNA, or from a partner employer toward its employees? Who gives it, where, and before which event? What wording would you accept?</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Payment services and crypto-assets.</strong> The member's identity-and-wallet screen receives and sends XOR. It has no exchange, no custody, and no stored value issued by YUNA (4.10, 10). An employee can register their YUNA account as a Taga payout destination, by a proof the YUNA app signs. Taga qualifies real XOR wages in no country today, and in Japan its rules refuse an XOR wage run even with the employee's consent (5.5). Please give your view on the wallet surface as specified, and on anything under decision D3 (token rewards or on-chain payments, currently excluded).</p>
+</li>
+<li>
+<p><strong>Employment security.</strong> Talent introductions are information and matching, not placement (5.4, 7.3). Is a notification required?</p>
+</li>
+<li>
+<p><strong>Consumer and platform rules.</strong> The template marketplace, physical cards and expert bookings disclose seller identity and terms (7.8, 7.9). Please list the obligations.</p>
+</li>
+<li>
+<p><strong>App stores.</strong> Store billing for digital goods where required, with alternative payment under the Mobile Software Competition Act where permitted (10). Please give your view at submission time, against the guideline text then current and any review precedent for wallets.</p>
+</li>
+<li>
+<p><strong>Platform agreements</strong> (13). Please review the terms and fees of Apple's NFC &amp; SE Platform agreement, and the conditions of Google's restricted-scope verification and Microsoft's consent qualification for a read-only mailbox connection. We file each of these ourselves.</p>
+</li>
+</ol>
+<h2 id="eu-and-uk">EU and UK<a class="h-anchor" href="#eu-and-uk" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Please give your view on:</p>
+<ul>
+<li>pseudonymous ledger identifiers and erasure (4.4 and 4.7: handles, keys, guardians and transfers are public);</li>
+<li>transfers;</li>
+<li>platform obligations;</li>
+<li>the wallet's status;</li>
+<li><strong>F5:</strong> on the facts in Japan item 3: whether keeping the counting flag, the first token and the first-open time on a guest's device needs consent; whether keeping the collection itself, which holds every card a guest opens whether or not they save it, needs consent; if consent is needed, whether a browser may be counted before it consents; and the same questions for the join report, the first-week result and member-app opens.</li>
+</ul>
+<h2 id="united-states-and-singapore">United States and Singapore<a class="h-anchor" href="#united-states-and-singapore" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Please give a first view on state privacy laws, the wallet's status and the marketplace (United States), and on personal data and payment services (Singapore).</p>
+<h2 id="brand-c4">Brand (C4)<a class="h-anchor" href="#brand-c4" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Trademark clearance for <strong>YUNA</strong> and <strong>己結</strong>, in Japan first, then in the other markets.</li>
+<li>Your advice on the production domain for the card host (<code>https://&lt;card host&gt;/s/&lt;token&gt;</code>, 6.3) and the apps. SORAMITSU registers the domain itself (filing R8).</li>
+</ul>
+<h2 id="how-we-will-use-your-answer">How we will use your answer<a class="h-anchor" href="#how-we-will-use-your-answer" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Each conclusion is recorded with its date against its row in section 13. Where you reject a position, the specification changes through a new draft before YUNA relies on that position. A market without a conclusion is a market where YUNA is not offered on release day (14.2). It is not deferred to a later release.</p>
+
+    </article>
+  </main>
+  
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

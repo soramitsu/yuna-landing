@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>codex-astra-consult-1 — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/reviews/codex-astra-consult-1.html">
+<meta property="og:title" content="codex-astra-consult-1 — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/reviews/codex-astra-consult-1.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html" aria-current="page">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html" aria-current="page">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#1-critique-of-v0">1. Critique of v0</a></li><li><a href="#2-every-yuna-user-is-a-sora-nexus-user">2. “Every YUNA user is a SORA Nexus user”</a><ol><li><a href="#a-signup-keys-recovery-and-rotation">a. Signup, keys, recovery, and rotation</a></li><li><a href="#b-naming-and-data-space">b. Naming and data space</a></li><li><a href="#c-free-actions-and-sponsorship">c. Free actions and sponsorship</a></li><li><a href="#d-placement-of-every-product-object">d. Placement of every product object</a></li><li><a href="#e-which-capabilities-to-use">e. Which capabilities to use</a></li><li><a href="#f-the-wallet-surface">f. The wallet surface</a></li></ol></li><li><a href="#3-vue-3--rust-architecture-without-wasm">3. Vue 3 + Rust architecture without Wasm</a></li><li><a href="#4-exchange-protocol">4. Exchange protocol</a></li><li><a href="#5-rust-backend-and-private-ai-memory">5. Rust backend and private AI memory</a></li><li><a href="#6-monetization-and-visitor-identification">6. Monetization and visitor identification</a></li><li><a href="#7-single-release-execution">7. Single-release execution</a></li><li><a href="#8-decisions-genuinely-requiring-the-owner">8. Decisions genuinely requiring the owner</a></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/reviews/codex-astra-consult-1.md</code></p>
+    <article class="markdown">
+<h2 id="1-critique-of-v0">1. Critique of v0<a class="h-anchor" href="#1-critique-of-v0" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>v0 is a persuasive product concept, not an executable specification.</strong> Its strongest insight is that an attractive exchange creates acquisition, private memory creates retention, and organizations pay for useful outcomes.</p>
+<p>Keep these requirements exactly:</p>
+<ul>
+<li>Contact details remain structured, editable text.</li>
+<li>A scanned card creates a private contact, not a public member.</li>
+<li>Saving a card, exchanging details, and accepting a connection are different states.</li>
+<li>AI answers cite sources and distinguish evidence from inference.</li>
+<li>Introductions require scoped approval.</li>
+<li>Personal memory and employer-owned records remain separate.</li>
+<li>Recipients receive value before installing anything.</li>
+<li>QR stays still; reduced-motion support is mandatory.</li>
+</ul>
+<p>Its central omissions are account ownership, recovery, authorization, synchronization, revocation, offline trust, tenant isolation, deletion propagation, and operating economics. “Permission-controlled AI” needs an explicit encryption and processing model. “NFC support” needs a supported device-pair matrix. “Verified” needs an issuer, claim, expiry, and revocation mechanism.</p>
+<p>Cut the three-release roadmap, speculative revenue arithmetic, partner-based visitor matching, and aggregate-data sales. The latter has little initial value and substantial re-identification risk. Keep the six template families, but specify constrained layouts, accessibility, localization, rendering budgets, and editable design schemas.</p>
+<p>Define one complete release containing personal cards and memory, teams, events, introductions, first-party website sharing, paid designs, and expert bookings. Success means <strong>useful follow-through after an exchange</strong>, not accumulated profiles or scans.</p>
+<p>For the findings below, <strong>IMPLEMENTED means executable code exists, not production qualification</strong>. The checkout explicitly leaves combined release qualification open; it also reports an ABI/runtime-selection mismatch with deployed Taira. Pinning and qualifying a compatible candidate is a launch prerequisite. <span class="xref">Evidence: status.md</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/status.md:3</code>, <span class="xref">runtime mismatch</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/status.md:14</code>.</p>
+<h2 id="2-every-yuna-user-is-a-sora-nexus-user">2. “Every YUNA user is a SORA Nexus user”<a class="h-anchor" href="#2-every-yuna-user-is-a-sora-nexus-user" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="a-signup-keys-recovery-and-rotation">a. Signup, keys, recovery, and rotation<a class="h-anchor" href="#a-signup-keys-recovery-and-rotation" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Make finalized SORA Nexus registration part of completing signup.</strong> A browser visitor receiving a card is a guest; a registered YUNA member must hold an account. During network failure, retain a recoverable signup draft rather than falsely declaring registration complete.</p>
+<p>Use two client-generated Ed25519 keys:</p>
+<ol>
+<li>A <strong>transaction controller</strong>, used only for chain transactions.</li>
+<li>A distinct <strong>registered off-chain signing key</strong>, used for cards, exchanges, and website authorization.</li>
+</ol>
+<p>This separation is consequential: signing arbitrary application bytes with the controller can become transaction authorization. <strong>IMPLEMENTED:</strong> <code>SetAccountSigningKeyV1</code> installs, rotates, or revokes the separate key; its envelope binds network, account, generation, purpose, and domain tag. <strong>PARTIAL for deployment:</strong> the runtime addition requires governed activation, which I did not verify on either network. Require it for launch. <span class="xref">Instruction implementation</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/account_signing_key.rs:90</code>, <span class="xref">activation definition</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/runtime/catalog/additions.rs:275</code>, <span class="xref">signature envelope</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_data_model/src/account/signing_key.rs:199</code>.</p>
+<p>The exact signup flow should be:</p>
+<ol>
+<li>Generate keys locally; submit public keys and a YUNA-specific proof of possession.</li>
+<li>YUNA’s backend invokes <code>POST /v1/accounts/onboard/plan</code>, then <code>/prepare</code>.</li>
+<li>Validate and retain the prepared envelope; submit those exact bytes to <code>POST /v1/accounts/onboard</code>.</li>
+<li>Resolve uncertain outcomes through <code>/v1/accounts/onboarding/current-state</code>.</li>
+<li>After registration, the user controller signs <code>SetAccountSigningKeyV1::install</code>, submitted through <code>/v1/pipeline/transactions</code> with sponsorship.</li>
+<li>Confirm account, alias, sponsorship, signing-key binding, and recovery backup before marking setup complete.</li>
+</ol>
+<p><strong>IMPLEMENTED:</strong> onboarding uses the server’s authorized onboarding signer; <code>EnsureAlias</code> provisions <code>Register::account(Account::new(target))</code> and can include sponsor enrollment. It does <strong>not</strong> supply the client proof-of-possession step; that is new YUNA work. Neither user private key goes to Torii or YUNA’s backend. <span class="xref">Routes</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_torii_shared/src/route_catalog.rs:4313</code>, <span class="xref">prepare handler</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_torii/src/routing.rs:51319</code>, <span class="xref">native account provisioning</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/sns.rs:149</code>.</p>
+<p>Store encrypted seeds in IndexedDB on web and OS-vault-protected storage on mobile. Use passkey PRF for wrapping where supported, with an explicit recovery/password fallback. Define a versioned BIP39-based recovery format covering controller derivation, signing-key generations, and the separately encrypted private-memory vault. This is <strong>new YUNA work</strong>, not a verified existing universal recovery implementation.</p>
+<p>Restoring the same controller preserves the address. <strong>Controller rotation changes <code>AccountId</code>.</strong> Native replacement migrates aliases and existing UAID bindings; the replacement needs a fresh off-chain signing key. Keep a permanent YUNA person ID plus authenticated account lineage. Never identify a human solely by their current address or username. <span class="xref">IMPLEMENTED: replacement</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/multisig.rs:1025</code>, <span class="xref">binding migration</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/multisig.rs:806</code>.</p>
+<p>Offer user-controlled guardian recovery with quorum, delay, and cancellation; SORAMITSU must not possess unilateral recovery authority. Recovery requires an active alias, so renewal monitoring is security-critical. Losing every recovery factor must honestly mean losing control. <span class="xref">IMPLEMENTED: recovery and alias requirement</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/account.rs:130</code>, <span class="xref">finalization</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/account.rs:771</code>.</p>
+<h3 id="b-naming-and-data-space">b. Naming and data space<a class="h-anchor" href="#b-naming-and-data-space" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Acquire a <code>yuna</code> domain in an existing approved public data space.</strong> Use:</p>
+<p><code>alice@yuna.&lt;actual-public-data-space-alias&gt;</code></p>
+<p>Do not invent <code>alice@yuna.sora</code> before verifying that parent namespace. <code>alice@yuna</code> instead denotes a data-space-root alias and implies a different namespace choice. Both forms are <strong>IMPLEMENTED</strong>. <span class="xref">Alias model and formatting</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_data_model/src/alias_setup.rs:200</code>.</p>
+<p>YUNA does not need its own data space: private memory belongs off-chain, and branding does not require independent execution or validator boundaries.</p>
+<p>Provision through <code>/v1/aliases/setup/plan</code> and signed <code>EnsureAlias</code> transactions. Budget for acquisition and renewal separately from transaction fees. Parent ownership, permission, paid quotes, and possibly domain endorsement must be satisfied. Actual Minamoto namespace availability, prices, and governance requirements remain <strong>unverified</strong>. <span class="xref">IMPLEMENTED: namespace classification</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/alias_setup.rs:1215</code>, <span class="xref">lease execution</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/sns.rs:246</code>.</p>
+<h3 id="c-free-actions-and-sponsorship">c. Free actions and sponsorship<a class="h-anchor" href="#c-free-actions-and-sponsorship" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Use an <strong>enrolled-only</strong> sponsor program named <code>&lt;sponsor-account&gt;/yuna-users</code>, plus a separately budgeted onboarding program.</p>
+<p>Allow only exact required native instructions; authorize any contract calls by exact address, code hash, and entrypoint. Exclude arbitrary transfers and arbitrary VM execution. Native selectors do not provide arbitrary business-field validation, so YUNA must additionally validate intent and permissions.</p>
+<p>Set transaction, block, beneficiary-epoch, and program-epoch monetary limits, reserve floors, and alert thresholds. Add wall-clock limits off-chain: initially ten ordinary account/status mutations per user per day, separately reserved recovery capacity, signup throttling, and device/account abuse controls. Card exchanges themselves remain off-chain and unlimited.</p>
+<p><strong>IMPLEMENTED:</strong> sponsor lifecycle, enrollment, funding, deny-precedence rules, and bounded budgets exist. Fee quotation uses <code>POST /v1/fees/quote</code>; the user signs the exact payer/program/revision and maxima. Quotes are observations, not reservations. Sponsor failure must queue or reject the action—never silently debit the user. <span class="xref">Management instructions</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/world.rs:15897</code>, <span class="xref">rule enforcement</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/executor.rs:2807</code>, <span class="xref">budget enforcement</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/executor.rs:3000</code>.</p>
+<h3 id="d-placement-of-every-product-object">d. Placement of every product object<a class="h-anchor" href="#d-placement-of-every-product-object" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Public-chain membership and aliases are observable. The relationship graph must not be.</strong> Hashing an email or an account pair does not make it private.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Recommended representation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Card</td>
+<td>Off-chain structured fields, artwork, revision, and account-key signature. No contact details on-chain.</td>
+</tr>
+<tr>
+<td>Card revocation</td>
+<td>Off-chain signed status list; periodically anchor a salted Merkle root in publisher account metadata. No recipient information.</td>
+</tr>
+<tr>
+<td>Exchange/handshake</td>
+<td>Encrypted off-chain transcript containing both signatures, nonces, card digests, and scope.</td>
+</tr>
+<tr>
+<td>Mutual connection</td>
+<td>Off-chain state derived from the completed transcript; never a public edge or NFT.</td>
+</tr>
+<tr>
+<td>Work-email verification</td>
+<td>Private YUNA-signed credential containing verification method, time, expiry, and status handle.</td>
+</tr>
+<tr>
+<td>Employer-confirmed role</td>
+<td>Private employer-account-signed credential; employer anchors an opaque revocation root. Employment details stay off-chain.</td>
+</tr>
+<tr>
+<td>Introduction request</td>
+<td>Encrypted off-chain workflow, scoped approvals, expiry, and audit record.</td>
+</tr>
+<tr>
+<td>Subscription</td>
+<td>Off-chain billing and entitlement records; PSP/app-store receipts.</td>
+</tr>
+<tr>
+<td>Marketplace purchase</td>
+<td>Off-chain order, design licence, receipt, and creator payout accounting.</td>
+</tr>
+<tr>
+<td>Expert-service payment</td>
+<td>Licensed PSP marketplace payment and dispute record off-chain.</td>
+</tr>
+<tr>
+<td>Website identity-sharing consent</td>
+<td>Off-chain signed receipt binding recipient, origin, fields, purpose, expiry, and nonce. Never publish the visitor–website association.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Native account metadata writes are <strong>IMPLEMENTED</strong>; the proposed status-tree schemas and verification are <strong>new YUNA work</strong>. No Kotodama contract is necessary for this placement. <span class="xref">Metadata implementation</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/account.rs:258</code>.</p>
+<p>Never publish private notes, correspondence, embeddings, employer-sensitive information, browser identifiers, contact lists, or unsalted identifier hashes. Commitments remain potentially linkable data; use random salts and batching, and do not promise that deletion erases chain history.</p>
+<h3 id="e-which-capabilities-to-use">e. Which capabilities to use<a class="h-anchor" href="#e-which-capabilities-to-use" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Verified status and recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SNS aliases</td>
+<td><strong>IMPLEMENTED. Use</strong> for portable naming and recovery continuity, with funded renewal. Evidence above.</td>
+</tr>
+<tr>
+<td>UAID / Space Directory</td>
+<td><strong>PARTIAL for this integration. Do not depend on them.</strong> Ordinary <code>Account::new</code> initializes <code>uaid: None</code>; signup does not automatically provision one. Existing mappings survive rekey. <span class="xref">Account constructor</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_data_model/src/account.rs:811</code>, <span class="xref">migration</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/multisig.rs:833</code>.</td>
+</tr>
+<tr>
+<td>Hidden email/phone resolution</td>
+<td><strong>PARTIAL. Exclude.</strong> Identifier handlers exist, but encrypted BFV support is fail-closed; supported HKDF resolution is not encrypted-input evaluation. Use consented off-chain discovery. <span class="xref">Handlers</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/identifier.rs:22</code>, <span class="xref">insecure-profile refusal</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_crypto/src/ram_lfe.rs:530</code>.</td>
+</tr>
+<tr>
+<td>Domain endorsements</td>
+<td><strong>IMPLEMENTED. Use only when domain governance requires them.</strong> They endorse domain creation/reuse, not employment claims. <span class="xref">Validation</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/world.rs:14819</code>.</td>
+</tr>
+<tr>
+<td>Iroha Connect / SORA Nexus App Facade</td>
+<td><strong>IMPLEMENTED primitives; PARTIAL identity product. Use Connect for explicit authorization.</strong> The facade implements pairing and numeric transfers, not a finished identity-sharing service. Build registered-client, origin-bound, nonce-bound sign-in and separate field-sharing scopes. <span class="xref">Connect</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_torii/src/connect.rs:871</code>, <span class="xref">facade</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha/src/nexus_app.rs:414</code>.</td>
+</tr>
+<tr>
+<td>Fee sponsors</td>
+<td><strong>IMPLEMENTED. Required</strong>, subject to deployment and budget qualification. Evidence above.</td>
+</tr>
+<tr>
+<td>NFTs</td>
+<td><strong>IMPLEMENTED basic ownership; PARTIAL marketplace. Exclude from launch dependencies.</strong> The marketplace qualification function literally returns <code>false</code>; enforced creator royalties were not verified. <span class="xref">NFT operations</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/nft.rs:121</code>, <span class="xref">closed qualification gate</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/nft_market.rs:20</code>.</td>
+</tr>
+<tr>
+<td>Subscriptions API</td>
+<td><strong>IMPLEMENTED</strong>, including unsigned drafts and billing execution. <strong>Do not use for YUNA billing:</strong> it does not resolve fiat mandates, store rules, refunds, or subscription privacy. <span class="xref">Routes</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_torii/src/routing.rs:58762</code>, <span class="xref">billing</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/ivm/host.rs:7753</code>.</td>
+</tr>
+<tr>
+<td>Native escrow</td>
+<td><strong>IMPLEMENTED; qualification PARTIAL. Exclude payment dependency.</strong> Existing marketplace escrow is not automatically the required expert-service prepayment/dispute contract. <span class="xref">Escrow execution</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/escrow.rs:1299</code>.</td>
+</tr>
+<tr>
+<td>Kotodama through Musubi</td>
+<td><strong>IMPLEMENTED; qualification PARTIAL.</strong> Keep available for genuinely shared public state, but require no custom contract for the proposed launch. <span class="xref">Deployment journal/runtime</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/musubi/src/deployment_runtime.rs:416</code>, <span class="xref">remaining qualification</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/roadmap.md:284</code>.</td>
+</tr>
+<tr>
+<td>SoraFS / content hosting</td>
+<td><strong>PARTIAL as production hosting. Exclude critical dependency.</strong> Provider ingestion exists; gateway/publication qualification remains open. <code>PublishContentBundle</code> actually puts content on-chain—unsuitable for cards containing personal data. <span class="xref">Ingest</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/sorafs_node/src/lib.rs:15376</code>, <span class="xref">status</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/status.md:29</code>, <span class="xref">content instruction</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/content.rs:11</code>.</td>
+</tr>
+<tr>
+<td>SoraCloud</td>
+<td><strong>PARTIAL service readiness. Exclude hosting dependency.</strong> Deployment code exists; the Vue runbook requires explicitly enabled runtime capacity and preflight. <span class="xref">Deployment</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_torii/src/soracloud.rs:6060</code>, <span class="xref">runbook prerequisite</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/specs/soracloud/vue3_spa_api_runbook.md:23</code>.</td>
+</tr>
+<tr>
+<td>Petal / QR streams</td>
+<td><strong>Petal PARTIAL:</strong> physical-camera qualification remains open. <strong>QR framing IMPLEMENTED:</strong> use conventional QR, qualifying animated transfer on devices. <span class="xref">Petal status</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/status.md:32</code>, <span class="xref">QR encoder</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_data_model/src/qr_stream.rs:334</code>.</td>
+</tr>
+<tr>
+<td>ZK X.509</td>
+<td><strong>PARTIAL. Exclude.</strong> Prover/verifier code exists, but joint-security and resource/delivery gates remain open. <span class="xref">Engine</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core_privacy/src/privacy_engines/zk_x509/engine.rs:314</code>, <span class="xref">qualification</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/status.md:369</code>.</td>
+</tr>
+<tr>
+<td>Confidential assets</td>
+<td><strong>PARTIAL for product use. Exclude.</strong> Proof code is not a complete anonymous-payment product; the specification explicitly disclaims transaction unlinkability. <span class="xref">Verifier</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core_zk/src/confidential.rs:260</code>, <span class="xref">privacy limits</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/specs/confidential_assets.md:37</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="f-the-wallet-surface">f. The wallet surface<a class="h-anchor" href="#f-the-wallet-surface" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Provide <strong>“Identity &amp; wallet”</strong>, not a trading dashboard: network, address/alias, control and recovery status, connected websites, signature approvals, sponsored transaction history, and read-only balances for recognized assets. Explain unsolicited assets without presenting them as endorsed.</p>
+<p>Launch without custody, exchange, yield, token issuance, or crypto-funded expert payments. Japan counsel must review cryptoasset exchange/custody, payment services, stablecoin intermediary, AML, and reward structures before crossing those boundaries. Equivalent reviews concern EU MiCA/payment services, UK cryptoasset registration/promotions, US federal/state money transmission and securities, and Singapore payment/DPT services. Noncustodial design is not a blanket exemption.</p>
+<h2 id="3-vue-3--rust-architecture-without-wasm">3. Vue 3 + Rust architecture without Wasm<a class="h-anchor" href="#3-vue-3--rust-architecture-without-wasm" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Choose Tauri 2 for iOS/Android, sharing Vue 3 and a native Rust core; deploy the same Vue application on web.</strong> Use narrow Swift/Kotlin plugins for NFC, camera, biometrics, secure storage, and lifecycle. Do not maintain two complete mobile chain implementations.</p>
+<p>Native Rust handles canonical encoding, inspection, signing, and submission. <strong>IMPLEMENTED:</strong> the Rust client checks authority/network before signing; native detached-transaction inspection exists. Tauri cross-compilation and physical-device operation remain <strong>unverified</strong>. <span class="xref">Rust signing</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha/src/client.rs:15435</code>, <span class="xref">native inspection</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/connect_norito_bridge/src/lib.rs:2849</code>.</p>
+<p><strong>Web needs additional engineering.</strong> Browser Ed25519 generation/signing exists, but canonical account admission and transaction codecs require native Rust and fail in browsers. <span class="xref">IMPLEMENTED crypto</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/javascript/iroha_js/src/crypto.browser.js:126</code>, <span class="xref">browser restriction</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/javascript/iroha_js/src/native.browser.js:4</code>.</p>
+<p>Use Rust to prepare transactions, then implement an audited pure-TypeScript inspector for YUNA’s bounded transaction subset. It must independently decode and hash the exact bytes, verify account/controller, network, instructions, arguments, expiry, nonce, sponsor and fee limits, and reject unknown layouts or trailing data. Never blind-sign a server-provided hash. This inspector is <strong>PLANNED/YUNA WORK</strong>, requiring differential native fixtures and malicious-payload tests.</p>
+<p>Ed25519 is supported; P-256 is absent from the algorithm registry. Therefore a normal passkey or Secure Enclave P-256 key is not directly the account controller. Mobile seeds can be hardware-wrapped, but may enter application memory for signing; do not advertise universally nonexportable Ed25519 keys. <span class="xref">Algorithm registry</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_crypto/src/algorithm.rs:62</code>, <span class="xref">Swift software Ed25519</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/IrohaSwift/Sources/IrohaSwift/Crypto.swift:732</code>, <span class="xref">Android hardware-support refusal</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/kotlin/client-android/src/main/java/org/hyperledger/iroha/sdk/crypto/keystore/SystemAndroidKeystoreBackend.kt:142</code>.</p>
+<p>Use foreground NFC and signing, durable pending-operation journals, and resumable synchronization. Do not promise continuous background execution.</p>
+<p>NFC reader/writer, tag emulation, and phone-to-phone exchange are separate capabilities. Qualify Android HCE/reader pairs; treat iOS phone emulation as entitlement-, market-, and device-dependent. A PWA cannot provide the complete required hardware surface. Current platform entitlement and store rules were not independently checked under the no-network constraint.</p>
+<h2 id="4-exchange-protocol">4. Exchange protocol<a class="h-anchor" href="#4-exchange-protocol" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Define a deterministic <code>YunaCardV1</code> envelope containing:</p>
+<ul>
+<li>Version, network genesis identifier, canonical account, signing-key generation.</li>
+<li>Random card ID, revision, issued/expiry times.</li>
+<li>Selected UTF-8 fields, design digest, revocation handle.</li>
+<li>Signature using the registered account signing key and <code>yuna:card:v1</code> domain tag.</li>
+</ul>
+<p>The supplied public key alone is insufficient: verify its committed account binding. <strong>IMPLEMENTED:</strong> <code>GET /v1/accounts/{account_id}/signing-key</code> supplies the current key/generation. Historical binding retrieval was not verified; preserve authenticated binding evidence with historical cards. <span class="xref">Read implementation</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_torii/src/account_signing_keys.rs:1</code>.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 3">
+<table>
+<thead>
+<tr>
+<th>Transport</th>
+<th>Payload and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical NFC tag</td>
+<td>Approximately 70–140-byte HTTPS capability link in NDEF; endpoint returns signed card and artwork.</td>
+</tr>
+<tr>
+<td>Qualified phone-to-phone NFC</td>
+<td>Exchange the same bounded envelopes through native reader/emulation transport, then handshake.</td>
+</tr>
+<tr>
+<td>Online QR</td>
+<td>Same link; app links open YUNA, otherwise the browser renders a useful card and vCard download.</td>
+</tr>
+<tr>
+<td>Fully offline static QR</td>
+<td>Target about 800 bytes; approximately 600–1,200 bytes depending on fields and Japanese text. No artwork or full chain proof.</td>
+</tr>
+<tr>
+<td>Larger offline transfer</td>
+<td>Animated QR carrying envelope, optional compact artwork, and binding evidence.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Common tag capacities such as 144/504/888 bytes make a link the reliable physical product. QR’s theoretical 2,953-byte byte-mode maximum is not a practical scanning target; encoding overhead and error correction reduce useful capacity. These are sizing assumptions to validate against selected hardware.</p>
+<p>A compact YUNA-signed account-binding certificate introduces YUNA trust; do not call it a trustless chain proof. Offline verification must distinguish signature validity from current revocation.</p>
+<p>For mutual connection:</p>
+<ol>
+<li>A signs an offer containing card digest, nonce, expiry, and proposed scope.</li>
+<li>B signs a transcript containing both account/card identifiers, both nonces, and accepted scope.</li>
+<li>A countersigns that transcript and returns both signatures to B.</li>
+</ol>
+<p>Both retain encrypted receipts and deduplicate by transcript hash. Offline QR therefore requires three directional scans. Interrupted delivery remains pending; a tag tap never establishes mutual acceptance or proves physical co-presence.</p>
+<p>Show “signature valid; revocation last checked…” offline. Reconcile later without rewriting historical evidence. Keep all transcripts and edges off-chain.</p>
+<p>An unprepared, offline, no-app browser cannot verify a custom protocol. Offer a separate plain-vCard QR for useful offline receiving, with no verification claim. Rich browser receiving requires connectivity or previously cached application code.</p>
+<h2 id="5-rust-backend-and-private-ai-memory">5. Rust backend and private AI memory<a class="h-anchor" href="#5-rust-backend-and-private-ai-memory" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Use a <strong>modular monolith plus workers</strong>, with crates for domain models, API/authentication, chain integration, encrypted synchronization, AI jobs, and billing/integrations. Use actix-web/tokio, OpenAPI, PostgreSQL, object storage, and a transactional outbox. Avoid premature microservices.</p>
+<p>Separate public profiles, private vaults, organization workspaces, and operational metadata.</p>
+<p>Personal sources, notes, embeddings, summaries, and handshake receipts should be encrypted client-side under a random vault key. Store encrypted objects and encrypted search-index snapshots server-side; run retrieval locally. The server can see synchronization and routing metadata, so do not claim it cannot infer any relationship activity.</p>
+<p>Provide local lexical search everywhere. For semantic search, obtain explicit permission to send selected source text to cloud inference/embedding workers; return embeddings to the encrypted client index. Query-vector comparison can run locally in JavaScript without Wasm. Cloud AI temporarily sees submitted queries and sources: say so clearly. Never describe that processing as end-to-end confidential inference.</p>
+<p>AI Card Studio sends public design inputs; memory tasks send only selected retrieval results. Require source citations, structured outputs, abstention, deletion propagation, bounded cost, and no automatic sending. Contractually prohibit provider training on private inputs and define retention.</p>
+<p>Teams get separate shared vaults and explicit membership/key distribution. Employer administrators cannot inherit personal memory. Events are scoped tenants with opt-in discovery and expiring access.</p>
+<p><strong>IMPLEMENTED:</strong> chain streams exist, but SSE has no replay log and rejects <code>Last-Event-ID</code>. Treat streams as wake-up signals: persist committed height/hash, reconcile query pages, deduplicate events, and confirm successful execution rather than transaction inclusion. <span class="xref">Stream behavior</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_torii/src/routing.rs:39721</code>.</p>
+<h2 id="6-monetization-and-visitor-identification">6. Monetization and visitor identification<a class="h-anchor" href="#6-monetization-and-visitor-identification" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Sell permissioned relationship workflows and qualified intent. Do not build covert person-level visitor de-anonymization.</strong></p>
+<p>The following legal constraints reflect general knowledge, not a current legal-source review; no network research was authorized.</p>
+<p><strong>Japan:</strong> work contact information is not outside APPI merely because it is professional. Specify purposes, minimize collection, secure data, support rights, and evaluate third-party and overseas disclosures. For personally referable information—such as browsing identifiers—the third-party provision rules matter when the recipient is expected to acquire it as personal data: the provider must address the required confirmation of recipient consent. Hashing or calling records “anonymous” does not remove this issue. A card uploader cannot consent for everyone in their address book.</p>
+<p><strong>EU/UK:</strong> identify a lawful basis for each processing purpose, handle indirectly obtained-data transparency, objections, deletion, international transfers, and profiling risks. Device storage/access and tracking can independently trigger ePrivacy/PECR consent requirements. Legitimate interests for some marketing processing does not bypass those rules. UK corporate-marketing distinctions do not authorize covert identity resolution.</p>
+<p><strong>US:</strong> evaluate applicable state privacy laws, sale/sharing opt-outs, recognized browser preference signals, sensitive-data rules, data-broker obligations, and FTC deception/unfairness exposure. CAN-SPAM compliance is not permission to assemble a hidden identity graph.</p>
+<p>Build <strong>“Share my YUNA card”</strong>: a registered website requests explicit fields for a stated purpose; the user previews them; an account signature authorizes a short-lived, one-use code redeemed only by that recipient. Sign-in and profile sharing are separate permissions. A forwarded personalized URL is not proof of who visited.</p>
+<p>SORA Nexus adds portable authorization and account continuity. Assess proposed extensions honestly:</p>
+<ul>
+<li><strong>Paid consented reveals:</strong> technically attractive, but payment does not make consent freely given or erase privacy duties. Use fiat rewards only after legal validation; do not assume XOR/stable-asset payouts are launch-ready.</li>
+<li><strong>Stake-to-contact:</strong> creates spam-pricing, dispute, custody, and public-graph problems. Use capped paid introduction requests with refundable fiat reservations instead.</li>
+<li><strong>Premium handles:</strong> useful as managed naming and renewal services, not speculative investments.</li>
+<li><strong>Employer credentials:</strong> valuable when employers pay for issuance, expiry, revocation, and integration—not for buying credibility.</li>
+<li><strong>NFT designs:</strong> ownership and copyright differ; royalty enforcement was not verified. Sell explicit design licences.</li>
+</ul>
+<p>Rank revenue for the single release:</p>
+<ol>
+<li><strong>Teams:</strong> corporate cards, affiliation management, approved relationship routing, CRM export.</li>
+<li><strong>Pro:</strong> private memory, meeting preparation, multiple cards, bounded AI allowances.</li>
+<li><strong>Events:</strong> opt-in discovery, exhibitor capture, attendee-approved outcome reporting.</li>
+<li><strong>Website conversion:</strong> consented card sharing and relationship-aware lead routing.</li>
+<li><strong>Designs, NFC products, expert booking commissions:</strong> ordinary licences and licensed payment infrastructure.</li>
+</ol>
+<p>Refuse hidden email revelation, private-graph resale, inferred sensitive traits, employer access to personal correspondence, and paid “verification” without evidence.</p>
+<h2 id="7-single-release-execution">7. Single-release execution<a class="h-anchor" href="#7-single-release-execution" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Run parallel workstreams against one acceptance contract:</p>
+<ol>
+<li><strong>Identity:</strong> onboarding, sponsorship, aliases, recovery, account-key activation, browser inspector.</li>
+<li><strong>Clients/exchange:</strong> Card Studio, motion, native plugins, offline envelopes, accessibility.</li>
+<li><strong>Memory:</strong> encrypted sync/search, ingestion, AI evaluation, deletion.</li>
+<li><strong>Commercial:</strong> teams/events, introductions, website sharing, billing, designs, bookings.</li>
+<li><strong>Qualification:</strong> physical devices, security review, operational recovery, chain compatibility, store submission.</li>
+</ol>
+<p>AI can accelerate implementation and test generation. It cannot grant entitlements, activate governed runtime additions, supply independent audits, manufacture devices, or approve payment processing.</p>
+<p>Start day one: network-owner agreement on compatible runtime/SDKs and signing-key activation; namespace/sponsor permissions and funding; Apple/Google accounts and NFC entitlement assessment; physical-device/tag procurement; Japan-first privacy/payment review; PSP onboarding; model-provider contracts; employer/event design partners. Use approved application infrastructure and keep validator-provider policy separate.</p>
+<p>Required gates, first on Taira, then repeated against authorized Minamoto commissioning:</p>
+<ul>
+<li>Every completed member signup has the correct committed account, alias, sponsor enrollment, and signing key; timeout/retry creates no duplicate effects.</li>
+<li>Fresh-device recovery, controller rotation, alias continuity, signing-key replacement, and vault restoration work.</li>
+<li>Native/browser signing agrees byte-for-byte; malicious instructions, wrong networks, excessive fees, and incompatible schemas are refused.</li>
+<li>NFC/QR device matrices pass, including airplane-mode three-leg exchange, Unicode, interruption, replay, stale revocation, and no-app receiving.</li>
+<li>No private fields or relationship pairs appear in chain transactions, application logs, analytics, or crash reports.</li>
+<li>Sponsor exhaustion never charges users; backend restart and missed events reconcile correctly.</li>
+<li>Tenant isolation, source deletion, AI citation accuracy, billing/refunds, and website consent withdrawal pass end to end.</li>
+<li>Physical performance, accessibility, app-store review, and operational incident exercises pass.</li>
+</ul>
+<p>Taira success does not prove Minamoto permissions, activation, namespace availability, or funding. The mainnet runbook expressly separates its funding assumptions from Taira. <span class="xref">Runbook</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/skills/sora-minamoto-mainnet/SKILL.md:11</code>.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 4">
+<table>
+<thead>
+<tr>
+<th>Top risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runtime/SDK mismatch</td>
+<td>Freeze compatible source, schema, ABI, and activation evidence.</td>
+</tr>
+<tr>
+<td>Signing-key governance unavailable</td>
+<td>Treat activation as a launch gate with a named network owner.</td>
+</tr>
+<tr>
+<td>Browser signing vulnerability</td>
+<td>Narrow inspector, adversarial fixtures, independent review.</td>
+</tr>
+<tr>
+<td>Key loss or recovery takeover</td>
+<td>Tested backups, user-controlled quorum, delay, notifications.</td>
+</tr>
+<tr>
+<td>NFC entitlement/device gaps</td>
+<td>Advertise qualified pairs; make QR universally available.</td>
+</tr>
+<tr>
+<td>Sponsor abuse/cost growth</td>
+<td>Separate budgets, native caps, monitoring and recovery reserve.</td>
+</tr>
+<tr>
+<td>Private-memory exposure</td>
+<td>Client encryption, scoped AI disclosure, redacted telemetry.</td>
+</tr>
+<tr>
+<td>AI fabrication or prompt injection</td>
+<td>Source-bound answers, untrusted-source isolation, human approval.</td>
+</tr>
+<tr>
+<td>Billing/privacy/store rejection</td>
+<td>Early legal and processor review of concrete flows.</td>
+</tr>
+<tr>
+<td>Weak repeat use</td>
+<td>Validate retrieval, follow-through, and team renewal with real recurring communities.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Also capacity-test sponsorship: the repository reports permanent sponsor-counter growth per charged block. This is an operational scaling concern, not merely a fee estimate. <span class="xref">Recorded state concern</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/status.md:281</code>.</p>
+<h2 id="8-decisions-genuinely-requiring-the-owner">8. Decisions genuinely requiring the owner<a class="h-anchor" href="#8-decisions-genuinely-requiring-the-owner" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li><strong>Commercial anchor:</strong> which employer/event community and accountable buyer will validate the complete release?</li>
+<li><strong>Financial boundary:</strong> accept the recommended noncustodial identity wallet plus fiat commerce, or require token rewards/payments and their additional legal gates?</li>
+<li><strong>Commitment authority:</strong> who secures network activation, namespace rights, and the recurring sponsor/AI operating budget?</li>
+<li><strong>Privacy promise:</strong> approve private encrypted memory with explicitly disclosed cloud-AI processing, and rule out covert visitor identification and graph resale?</li>
+</ol>
+<p>Everything else above is a sensible architectural default, not a reason to delay specification.</p>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#1-critique-of-v0">1. Critique of v0</a></li><li><a href="#2-every-yuna-user-is-a-sora-nexus-user">2. “Every YUNA user is a SORA Nexus user”</a><ol><li><a href="#a-signup-keys-recovery-and-rotation">a. Signup, keys, recovery, and rotation</a></li><li><a href="#b-naming-and-data-space">b. Naming and data space</a></li><li><a href="#c-free-actions-and-sponsorship">c. Free actions and sponsorship</a></li><li><a href="#d-placement-of-every-product-object">d. Placement of every product object</a></li><li><a href="#e-which-capabilities-to-use">e. Which capabilities to use</a></li><li><a href="#f-the-wallet-surface">f. The wallet surface</a></li></ol></li><li><a href="#3-vue-3--rust-architecture-without-wasm">3. Vue 3 + Rust architecture without Wasm</a></li><li><a href="#4-exchange-protocol">4. Exchange protocol</a></li><li><a href="#5-rust-backend-and-private-ai-memory">5. Rust backend and private AI memory</a></li><li><a href="#6-monetization-and-visitor-identification">6. Monetization and visitor identification</a></li><li><a href="#7-single-release-execution">7. Single-release execution</a></li><li><a href="#8-decisions-genuinely-requiring-the-owner">8. Decisions genuinely requiring the owner</a></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;) — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/reference/yuna-spec-v0-chatgpt.html">
+<meta property="og:title" content="YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;) — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/reference/yuna-spec-v0-chatgpt.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html" aria-current="page">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html" aria-current="page">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#owners-prompt">Owner&#39;s prompt</a></li><li><a href="#response-a-short">Response A (short)</a><ol><li><a href="#the-core-experience">The core experience</a></li><li><a href="#the-network-layer">The network layer</a></li><li><a href="#first-version">First version</a></li></ol></li><li><a href="#response-b-long-after-7m22s-of-thinking">Response B (long, after 7m22s of thinking)</a><ol><li><a href="#1-the-identity-of-yuna">1. The identity of YUNA</a></li><li><a href="#2-make-the-business-card-the-signature-interaction">2. Make the business card the signature interaction</a></li><li><a href="#3-ai-card-studio">3. AI Card Studio</a></li><li><a href="#4-the-app-structure">4. The app structure</a></li><li><a href="#5-nfc-and-qr-one-exchange-flow-several-entry-methods">5. NFC and QR: one exchange flow, several entry methods</a></li><li><a href="#6-the-ai-relationship-memory">6. The AI relationship memory</a></li><li><a href="#7-the-network-needs-offers-and-useful-introductions">7. The network: needs, offers and useful introductions</a></li><li><a href="#8-how-yuna-makes-money">8. How YUNA makes money</a></li><li><a href="#9-website-visitor-identification-build-yuna-signals">9. Website visitor identification: build YUNA Signals</a></li><li><a href="#10-the-underlying-data-model-matters">10. The underlying data model matters</a></li><li><a href="#11-what-i-would-build-first">11. What I would build first</a></li></ol></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/reference/yuna-spec-v0-chatgpt.md</code></p>
+    <article class="markdown">
+<h1 id="yuna-spec-v0-chatgpt-shared-conversation-design-yuna-app">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)<a class="h-anchor" href="#yuna-spec-v0-chatgpt-shared-conversation-design-yuna-app" aria-hidden="true" tabindex="-1">#</a></h1>
+<p>Source: <a href="https://chatgpt.com/share/6af9d6b9-9274-83ec-bb9f-0ae09c2409fb" class="external" rel="noopener noreferrer">https://chatgpt.com/share/6af9d6b9-9274-83ec-bb9f-0ae09c2409fb</a> (captured 2026-11-15)</p>
+<h2 id="owners-prompt">Owner's prompt<a class="h-anchor" href="#owners-prompt" aria-hidden="true" tabindex="-1">#</a></h2>
+<blockquote>
+<p>design an app for me called YUNA (己結) that will be published by soramitsu that is going to be like LinkedIn but for the AI era. it should have a cool animation for moving skeuomorphic business cards that users can design and make look cool and professional using ai + templates and it should support nfc data transfer as well as QR for people without nfc phones. we should keep track of connections to try to monetize the data and perhaps do a visitor de-anonymizing service saas to get emails for website visitors (but come up with more ideas too):</p>
+</blockquote>
+<h2 id="response-a-short">Response A (short)<a class="h-anchor" href="#response-a-short" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>I'd design this as a network of real professional relationships, with AI doing the remembering and people deciding when and how to connect. The starting point is not a public profile or a feed. It's a person you actually met.</p>
+<h3 id="the-core-experience">The core experience<a class="h-anchor" href="#the-core-experience" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Imagine you meet ten people at a conference. You photograph their cards and put your phone away. The app:</p>
+<ul>
+<li>Reads each card and saves it privately.</li>
+<li>Suggests the conference from your calendar, if you've connected it.</li>
+<li>Finds relevant correspondence you've chosen to share, and attaches it as context.</li>
+<li>Lets you add a voice note if you want, but never requires one.</li>
+</ul>
+<p>Later, you ask: &quot;Who was the central banker I met in Bangkok who was interested in offline payments?&quot; The app gives you candidates, explains why, and links to the relevant card, event or email. If it doesn't know what you discussed, it says so rather than making up a memory.</p>
+<p>Before your next meeting with that person, it can show a short brief: how you met, what you last discussed in email and any follow-up you confirmed. The value is there even if nobody else has joined.</p>
+<h3 id="the-network-layer">The network layer<a class="h-anchor" href="#the-network-layer" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The social feature shouldn't be another endless feed. Instead, people can post a specific need or offer, visible to an audience they choose:</p>
+<ul>
+<li>&quot;Looking for someone who has deployed offline payments in a Pacific island country.&quot;</li>
+<li>&quot;Happy to help founders understand Japanese procurement.&quot;</li>
+<li>&quot;In Singapore next week and interested in meeting payments operators.&quot;</li>
+</ul>
+<p>The app suggests a few relevant people and explains why. If an introduction goes through a mutual contact, both the connector and the recipient approve it before details are shared. Requests expire, and people can limit how many they receive.</p>
+<p>That creates a loop: meet → remember → ask → help → strengthen the relationship. The aim is fewer, more useful connections rather than collecting thousands of them.</p>
+<p>The app could have five simple screens:</p>
+<ul>
+<li>Today: relevant reminders and meeting briefs.</li>
+<li>People: your private, searchable relationship memory.</li>
+<li>Person: card, history, sources and follow-ups.</li>
+<li>Needs &amp; offers: opportunities shared with you.</li>
+<li>Introductions: requests awaiting your decision and their status.</li>
+</ul>
+<p>Private notes and emails stay private. A scanned card doesn't automatically create a public profile, prove a relationship, or give the app permission to sell someone's information.</p>
+<h3 id="first-version">First version<a class="h-anchor" href="#first-version" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>I'd build card capture, optional voice, event context, selected-email import, source-backed search and a double-opt-in introduction flow. No feed, mandatory note-taking or automatic messages. Test it with a small professional community that meets repeatedly, perhaps payments or cross-border business, while designing it to work for any industry.</p>
+<p>Website visitor identification could be a separate future product. A card database alone cannot identify an anonymous visitor; it needs a valid link between the person and browser. I would not mix hidden visitor tracking into a product asking people to trust it with their relationships.</p>
+<h2 id="response-b-long-after-7m22s-of-thinking">Response B (long, after 7m22s of thinking)<a class="h-anchor" href="#response-b-long-after-7m22s-of-thinking" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>I'd build YUNA（己結）around three connected experiences: a business card people want to exchange, an AI memory that makes those connections useful, and a network that helps people find opportunities through people they trust.</p>
+<p>The cards create the first impression. The memory gives someone a reason to keep using YUNA. Companies and event organizers pay for the resulting intelligence and opportunities.</p>
+<p>I've created three visual concepts above. Below is the product design I would use to turn this into a SORAMITSU business.</p>
+<h3 id="1-the-identity-of-yuna">1. The identity of YUNA<a class="h-anchor" href="#1-the-identity-of-yuna" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Brand: YUNA 己結. Publisher: by SORAMITSU. Positioning: The professional network that starts when you meet.</p>
+<p>The brand idea is a person and the connections they choose to form. I would use YUNA as the primary name internationally, with 己結 consistently beside it in the brand lockup.</p>
+<p>The logo should be a simple, distinctive knot: two interlocking strokes that remain recognizable as a small app icon, an embossed mark on a business card, or a subtle animation during an exchange.</p>
+<p>The interface should feel calm and precise, while the cards feel physical:</p>
+<ul>
+<li>Paper has visible fibers, thickness and soft shadows.</li>
+<li>Lacquer has restrained reflections and engraved details.</li>
+<li>Metal has brushed surfaces and directional highlights.</li>
+<li>Pearl has subtle iridescence that changes with movement.</li>
+<li>Foil and embossing respond to light without interfering with the text.</li>
+</ul>
+<p>The interface stays visually quiet so each person's card can have its own character. A lawyer, designer, founder and central banker should all be able to make something appropriate to their work.</p>
+<p>I would support both light and dark appearances, independent of the card material. A black lacquer card should look excellent in either.</p>
+<h3 id="2-make-the-business-card-the-signature-interaction">2. Make the business card the signature interaction<a class="h-anchor" href="#2-make-the-business-card-the-signature-interaction" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The defining moment should be opening YUNA and seeing a small collection of cards that feels almost tangible.</p>
+<p>Your own cards sit in a neatly arranged stack. You drag a finger across them, and they separate with weight and depth. Selecting one lifts it forward. Turning it reveals the contact information and sharing controls.</p>
+<p>A received card settles into your collection with its original appearance intact. That makes remembering someone partly visual: &quot;the person with the cream card and red seal.&quot;</p>
+<h4 id="the-motion-design">The motion design<a class="h-anchor" href="#the-motion-design" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>These are proposed animation targets for the interactive implementation:</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>Interaction</th>
+<th>Animation</th>
+<th>Intended feel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open your card collection</td>
+<td>Cards separate slightly, then settle into a shallow fan over roughly 400 ms.</td>
+<td>Opening a well-made card case.</td>
+</tr>
+<tr>
+<td>Browse cards</td>
+<td>The selected card rises; neighboring cards shift aside with a restrained spring.</td>
+<td>Physical weight and direct control.</td>
+</tr>
+<tr>
+<td>Inspect a card</td>
+<td>Small tilt follows a drag, with highlights moving across the material.</td>
+<td>Holding the card under a light.</td>
+</tr>
+<tr>
+<td>Turn the card</td>
+<td>A controlled 350–450 ms rotation reveals the reverse.</td>
+<td>Clear, deliberate, easy to follow.</td>
+</tr>
+<tr>
+<td>Change a material</td>
+<td>The surface, lighting and edge finish transition while the name and layout remain stable.</td>
+<td>Seeing a designer change the physical finish.</td>
+</tr>
+<tr>
+<td>Complete an exchange</td>
+<td>The incoming card moves forward and settles into the recipient's collection; a fine thread briefly resolves into the YUNA knot.</td>
+<td>A memorable acknowledgment of the new connection.</td>
+</tr>
+<tr>
+<td>Scan a paper card</td>
+<td>The photograph straightens, extracted fields appear for review, and the saved card joins the collection.</td>
+<td>Transforming a physical object into something useful.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The exchange animation should correspond to the actual state. Opening a card, saving it and accepting a mutual connection are three different events.</p>
+<p>Show &quot;Connected&quot; only when the required acceptance has happened. A physical NFC tag cannot, by itself, tell the sender that another person accepted a connection.</p>
+<p>The QR code gets its own stable presentation: flat, high contrast and motionless while someone scans it. Reduced-motion settings replace rotations with short fades. Motion should also stop when the user is reading, searching or preparing for a meeting.</p>
+<h4 id="a-card-should-remain-useful-outside-yuna">A card should remain useful outside YUNA<a class="h-anchor" href="#a-card-should-remain-useful-outside-yuna" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>The card's public web page should preserve its design and offer immediate actions:</p>
+<p>Save contact · Share my details · Visit website · Request an introduction</p>
+<p>Someone receiving a card should get value before being asked to create an account. The installation invitation belongs after that useful action.</p>
+<h3 id="3-ai-card-studio">3. AI Card Studio<a class="h-anchor" href="#3-ai-card-studio" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The card designer should be one of YUNA's strongest acquisition features.</p>
+<p>A user starts from a template, uploads an existing card, or gives a short instruction:</p>
+<p>&quot;Create a restrained Japanese executive card in black lacquer with silver foil. Use my company logo. Give me English and Japanese versions.&quot;</p>
+<p>YUNA produces a small set of editable variations. The user can adjust the material, typography, layout, logo placement and visible information.</p>
+<p>I would launch with six tightly designed template families:</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Character</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Washi</td>
+<td>Warm paper, strong typography, understated embossing.</td>
+</tr>
+<tr>
+<td>Lacquer</td>
+<td>Deep surfaces, fine engraving, restrained foil.</td>
+</tr>
+<tr>
+<td>Titanium</td>
+<td>Brushed metal, precise alignment, technical confidence.</td>
+</tr>
+<tr>
+<td>Pearl</td>
+<td>Soft iridescence and a clean, contemporary finish.</td>
+</tr>
+<tr>
+<td>Editorial</td>
+<td>Typography-led layouts for consultants, researchers and writers.</td>
+</tr>
+<tr>
+<td>Studio</td>
+<td>More expressive color and imagery for creative professionals.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The implementation choice that matters most is this: AI should generate an editable design, with the contact details kept as structured text.</p>
+<p>Names, titles, email addresses and URLs should not be baked into an AI-generated picture. That allows reliable copying, accessibility, translation, search, contact export and updates. AI can propose artwork and material treatments, while a constrained layout system protects legibility.</p>
+<p>Users should be able to maintain several cards tied to one identity: a company role, an advisory role, a founder profile or an event-specific edition. Each card can share different fields.</p>
+<p>Corporate customers should be able to lock the company logo and mandatory information while allowing employees to personalize approved parts of the design.</p>
+<h3 id="4-the-app-structure">4. The app structure<a class="h-anchor" href="#4-the-app-structure" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>I would adapt the five-screen structure in your outline to give Exchange a permanent, easy-to-reach position.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 3">
+<table>
+<thead>
+<tr>
+<th>Main destination</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Today</td>
+<td>A short daily briefing: upcoming meetings, confirmed follow-ups and a few useful opportunities.</td>
+</tr>
+<tr>
+<td>People</td>
+<td>Your private collection, with search, filters and optional card browsing.</td>
+</tr>
+<tr>
+<td>Exchange</td>
+<td>Present your card, show QR, scan a card, scan someone's QR or manage your physical NFC card.</td>
+</tr>
+<tr>
+<td>Opportunities</td>
+<td>Needs, offers, introduction requests and their status.</td>
+</tr>
+<tr>
+<td>You</td>
+<td>Your public profile, professional identities, Card Studio and sharing preferences.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Person becomes the detail screen opened from People, search results or Today. Introductions lives within Opportunities, with pending decisions also appearing on Today.</p>
+<h4 id="today">Today<a class="h-anchor" href="#today" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>Today should answer: &quot;What would be useful for me to know or do?&quot;</p>
+<p>It might show a meeting brief, a follow-up the user previously agreed to, and one relevant opportunity. The screen should remain short enough to finish.</p>
+<p>The main AI entry point is a natural-language question:</p>
+<p>&quot;Who should I reconnect with before my next trip to Singapore?&quot;</p>
+<p>Suggestions should explain their basis and let the user dismiss or correct them.</p>
+<h4 id="people-and-person">People and Person<a class="h-anchor" href="#people-and-person" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>People needs both a fast list and a visually satisfying card collection. The list handles a thousand contacts; the collection helps recognition and makes recent encounters enjoyable to revisit.</p>
+<p>A person's detail page should contain:</p>
+<ul>
+<li>Their card and current public information.</li>
+<li>How the record entered your collection.</li>
+<li>Your private notes and selected correspondence.</li>
+<li>Confirmed encounters and follow-ups.</li>
+<li>Sources supporting the AI's summary.</li>
+</ul>
+<p>The public profile is a separate, deliberately published surface. It can include work, projects, expertise, current needs, offers and contact preferences.</p>
+<p>A scanned card creates a private contact record. It does not automatically create a public YUNA member.</p>
+<h3 id="5-nfc-and-qr-one-exchange-flow-several-entry-methods">5. NFC and QR: one exchange flow, several entry methods<a class="h-anchor" href="#5-nfc-and-qr-one-exchange-flow-several-entry-methods" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>I would launch with QR on the phone and an optional physical YUNA NFC card, both opening the same card experience.</p>
+<p>Apple supports background reading of suitable NFC tags on supported iPhones, with a Universal Link opening the associated app or Safari. Android also supports NDEF tag handling. These provide a practical foundation for a physical NFC business card that opens YUNA or its web card.</p>
+<p>The experience should work like this:</p>
+<ol>
+<li>Choose the card and fields to share.</li>
+<li>Show QR or present the physical NFC card.</li>
+<li>The recipient sees the card immediately in YUNA or their browser.</li>
+<li>They can save the contact, or choose to exchange their own details.</li>
+<li>YUNA records the appropriate acceptance state.</li>
+<li>The user can optionally attach an event or a short note afterward.</li>
+</ol>
+<p>A reusable physical card should contain a stable, revocable link. The owner can update the design or destination without replacing the hardware.</p>
+<h4 id="phone-to-phone-nfc">Phone-to-phone NFC<a class="h-anchor" href="#phone-to-phone-nfc" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>I would investigate it as an enhancement after a hardware feasibility test. It should not be the global launch promise.</p>
+<p>Apple currently documents device-to-device NFC transactions within its EEA HCE program, but access is subject to entitlement and eligibility requirements. That makes it a capability to evaluate by device and market. QR remains the dependable shared experience across the product.</p>
+<h4 id="offline-exchange">Offline exchange<a class="h-anchor" href="#offline-exchange" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>There should be a separate Share offline mode that puts a compact contact record directly into the QR code.</p>
+<p>A QR containing only a website address still needs connectivity to fetch the card. An offline contact QR can carry selected fields using vCard, the standardized contact format; Japanese names and scanner compatibility would need testing on the target devices. Rich artwork can load later.</p>
+<h3 id="6-the-ai-relationship-memory">6. The AI relationship memory<a class="h-anchor" href="#6-the-ai-relationship-memory" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>This is the feature that makes YUNA useful even when the other person never joins.</p>
+<p>The initial sources should be deliberately narrow:</p>
+<p>Scanned cards, exchanged cards, optional notes, selected emails and confirmed event context.</p>
+<p>Calendar integration can suggest an event. The user confirms it. Voice notes are optional, and a person should never have to dictate a summary to finish capturing a card.</p>
+<p>For your example — &quot;Who was the central banker I met in Bangkok who was interested in offline payments?&quot; — the answer should identify candidates and show exactly why they match.</p>
+<p>If YUNA has a card saved at the event and a later email discussing offline payments, it should distinguish those facts:</p>
+<p>&quot;This is a possible match. You saved the card at the Bangkok event, and a later email mentions offline payments. I don't have a record of what you discussed at the event.&quot;</p>
+<p>That distinction is central to the product's credibility.</p>
+<p>I would give the AI four primary jobs:</p>
+<ul>
+<li>Remember: Find the person, conversation or document the user has in mind.</li>
+<li>Prepare: Assemble a short brief before a meeting, with sources and unresolved questions.</li>
+<li>Suggest: Surface a relevant person, opportunity or introduction route, and explain the match.</li>
+<li>Draft: Prepare a follow-up or introduction for the user to review.</li>
+</ul>
+<p>The first release should support selected-email import or forwarding. Full mailbox ingestion can follow once source ownership, duplicate resolution and permissions are dependable.</p>
+<p>Private sources must remain permission-controlled throughout search and generation. Removing a source should also remove or update its derived search index and summaries.</p>
+<h3 id="7-the-network-needs-offers-and-useful-introductions">7. The network: needs, offers and useful introductions<a class="h-anchor" href="#7-the-network-needs-offers-and-useful-introductions" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The network's main activity should be expressed intent.</p>
+<p>A person can publish:</p>
+<ul>
+<li>A need: &quot;Looking for a distribution partner in Japan.&quot;</li>
+<li>An offer: &quot;Available to advise on offline payment deployments.&quot;</li>
+<li>Availability: &quot;In Singapore next week; interested in meeting payments operators.&quot;</li>
+</ul>
+<p>Each item has an audience, category, relevant geography and expiry date. A budget or time commitment can be optional.</p>
+<p>YUNA suggests a small number of matches and explains them:</p>
+<p>&quot;Relevant because this person has published experience in the area, is available during your trip, and has enabled introduction requests.&quot;</p>
+<p>The introduction flow should make the permission boundaries clear:</p>
+<ol>
+<li>The requester states why they want the introduction.</li>
+<li>The connector reviews the request and the proposed context.</li>
+<li>The recipient decides whether to accept.</li>
+<li>Approved contact details and context become available.</li>
+<li>Either party can later mark whether the introduction was useful.</li>
+</ol>
+<p>People should be able to offer introductions without exposing their entire address book. A mutual connection can appear as an available route only within the scope that the connector permits.</p>
+<p>I would also separate verification claims. &quot;Work email verified,&quot; &quot;role confirmed by employer,&quot; and &quot;mutually accepted connection&quot; mean different things. A paid subscription should not blur them into a general badge of credibility.</p>
+<h3 id="8-how-yuna-makes-money">8. How YUNA makes money<a class="h-anchor" href="#8-how-yuna-makes-money" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The strongest commercial asset is current relationship context: who knows whom, what those people need, what they have agreed to share, and which interactions lead to useful outcomes.</p>
+<p>There is already significant competition in the individual features. Blinq offers AI notes, contact enrichment, corporate cards and CRM integration. Affinity offers relationship intelligence and introduction paths derived from email and calendar activity. YUNA's differentiation needs to come from the complete experience and the quality of its network.</p>
+<p>I would test the following product structure. These are proposed prices in USD, not validated willingness to pay.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 4">
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>What the customer buys</th>
+<th>Initial pricing hypothesis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YUNA Free</td>
+<td>A good card, unlimited sharing and receiving, basic private collection, export and a small AI allowance.</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>YUNA Pro</td>
+<td>Multiple cards, premium materials, AI design allowance, relationship search, meeting preparation and follow-up assistance.</td>
+<td>$12/month</td>
+</tr>
+<tr>
+<td>YUNA Teams</td>
+<td>Pro features plus corporate templates, approved shared contacts, introduction paths, CRM integration and team reporting.</td>
+<td>$24/paid seat/month, with a small minimum</td>
+</tr>
+<tr>
+<td>YUNA Events</td>
+<td>Event editions of cards, opt-in attendee discovery, meeting requests, exhibitor capture and outcome reports.</td>
+<td>$1,000–$5,000/event, depending on scope</td>
+</tr>
+<tr>
+<td>YUNA Signals</td>
+<td>Website conversion, company intent, supported person identification and routing into existing relationships.</td>
+<td>$199–$499/month, plus bounded usage</td>
+</tr>
+<tr>
+<td>Opportunity tools</td>
+<td>Company tools for publishing qualified needs, managing responses and finding opted-in expertise.</td>
+<td>$99–$299/company/month</td>
+</tr>
+<tr>
+<td>Expert services</td>
+<td>Booking, payment and administration for voluntary advisory sessions or professional services.</td>
+<td>10–15% transaction fee</td>
+</tr>
+<tr>
+<td>Design marketplace and NFC products</td>
+<td>Designer templates, commissioned corporate kits and physical cards.</td>
+<td>One-time purchases and commissions</td>
+</tr>
+<tr>
+<td>Enterprise integrations</td>
+<td>Permissioned access for internal assistants, CRM systems and specialized deployments.</td>
+<td>Contract pricing</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For launch, I would focus on Free, Pro, Teams and one Events pilot. The later revenue lines should influence the data model without becoming a sprawling first release.</p>
+<h4 id="the-most-promising-ways-to-monetize-the-relationship-data">The most promising ways to monetize the relationship data<a class="h-anchor" href="#the-most-promising-ways-to-monetize-the-relationship-data" aria-hidden="true" tabindex="-1">#</a></h4>
+<p><strong>Team relationship intelligence.</strong> A company asks: &quot;Who in our organization has an approved relationship with this prospective customer?&quot; YUNA returns the relevant colleague, permitted context and a route to request help. This can become valuable institutional memory, especially when several teams work with the same organizations.</p>
+<p><strong>Event outcomes.</strong> An organizer or exhibitor pays to understand what followed an event: accepted exchanges, requested meetings, completed follow-ups and opportunities participants have agreed to report. The reporting needs honest event definitions. A card page view is a view. A contact download is a download. Neither automatically becomes a meeting or a qualified lead.</p>
+<p><strong>Qualified demand.</strong> A company pays to reach people who have explicitly indicated a relevant need or offer. Someone saying &quot;we are evaluating regional distribution partners this quarter&quot; is useful commercial information. YUNA can help the right companies respond, subject to the recipient's controls.</p>
+<p><strong>Aggregate market intelligence.</strong> At sufficient scale, eligible data could support reports about demand by sector, geography or expertise. This needs meaningful aggregation, small-group suppression and testing against re-identification. It becomes useful when it reveals patterns without exposing private relationships or correspondence.</p>
+<p><strong>A professional identity service.</strong> Members keep their own roles, expertise and preferred contact details current. Companies can pay for provisioning, affiliation management and controlled integration with their systems. Freshness and provenance are part of the value.</p>
+<h4 id="an-illustrative-revenue-case">An illustrative revenue case<a class="h-anchor" href="#an-illustrative-revenue-case" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>For scale, suppose YUNA eventually has:</p>
+<ul>
+<li>5,000 standalone Pro subscribers at $12/month: $60,000 MRR.</li>
+<li>100 Teams customers with 20 paid seats each at $24/month: $48,000 MRR.</li>
+</ul>
+<p>Those separate customer groups total $108,000 MRR, or $1.296 million in annualized subscription revenue, before discounts, churn, fees and costs. Events, hardware and Signals are excluded.</p>
+<p>That is a scenario, not a forecast. Profitability depends on acquisition costs and retention, plus controlling AI generation, enrichment and support costs. Basic sharing should remain unlimited; expensive generation and enrichment can have clear usage allowances.</p>
+<h3 id="9-website-visitor-identification-build-yuna-signals">9. Website visitor identification: build YUNA Signals<a class="h-anchor" href="#9-website-visitor-identification-build-yuna-signals" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Yes, I would keep this as a potential SaaS business. It needs its own identity evidence and commercial proposition.</p>
+<p>A useful positioning is: Understand which accounts are interested, recognize visitors where identity is established, and find a relevant route into the conversation.</p>
+<p>That combines website activity with YUNA's relationship context.</p>
+<p>A card database alone cannot establish that a particular browser belongs to a particular person. Existing providers use additional infrastructure: RB2B describes a publisher identity network involving cookies, device identifiers and IP addresses, with separate company identification. It also states that its person-level identification is limited to US traffic. These are vendor-described capabilities, not a coverage forecast for YUNA.</p>
+<h4 id="make-the-identity-states-explicit">Make the identity states explicit<a class="h-anchor" href="#make-the-identity-states-explicit" aria-hidden="true" tabindex="-1">#</a></h4>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 5">
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Supporting evidence</th>
+<th>What YUNA should show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Known person</td>
+<td>The visitor signs in, submits details, shares a YUNA card or has an established first-party identity link.</td>
+<td>The person and permitted contact details, with the identity source.</td>
+</tr>
+<tr>
+<td>Partner-matched person</td>
+<td>A supported identity provider supplies a match.</td>
+<td>The match, provenance and limitations; confidence where meaningful.</td>
+</tr>
+<tr>
+<td>Likely company</td>
+<td>Company-level identification and supporting signals.</td>
+<td>The company and account activity, without naming an employee as the visitor.</td>
+</tr>
+<tr>
+<td>Unknown visitor</td>
+<td>There is insufficient identity evidence.</td>
+<td>Anonymous or aggregate activity.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A unique link also needs careful interpretation. It can establish that a particular link was used; forwarding, shared browsers and automated scanners mean it does not necessarily prove who opened it.</p>
+<h4 id="the-best-first-feature-share-my-yuna-card">The best first feature: &quot;Share my YUNA card&quot;<a class="h-anchor" href="#the-best-first-feature-share-my-yuna-card" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>Put this next to a meaningful action on a company website: Request a meeting · Get the report · Discuss this project</p>
+<p>The visitor previews what will be shared and approves. The company receives a fresh professional identity together with an explicit expression of interest.</p>
+<p>That can become a more useful conversion mechanism than another long lead form.</p>
+<h4 id="the-stronger-intelligence-feature">The stronger intelligence feature<a class="h-anchor" href="#the-stronger-intelligence-feature" aria-hidden="true" tabindex="-1">#</a></h4>
+<p>Consider this hypothetical output: &quot;A company your team met at an event is now researching this product. Two colleagues have approved relationships there.&quot;</p>
+<p>YUNA can provide an account signal and a route to a conversation even when it cannot identify the particular browsing employee.</p>
+<p>I would keep Signals as a distinct B2B product with its own data sources and participation choices. Card exchange, private memory, network discoverability and website identity sharing should each have their own scope.</p>
+<p>Before launching partner-based person matching, validate the provider's rights, supported markets and withdrawal process. Tracking requirements also vary by purpose and jurisdiction; for example, the ICO's current guidance distinguishes specific exceptions from uses that require consent.</p>
+<h3 id="10-the-underlying-data-model-matters">10. The underlying data model matters<a class="h-anchor" href="#10-the-underlying-data-model-matters" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Several distinctions should be built in from the beginning.</p>
+<ul>
+<li>A person is separate from their employer, role and card. Someone can change jobs without becoming a new human in the system. The old exchange can retain its historical context while the current card changes.</li>
+<li>A private contact is separate from a mutual connection. You can remember a person who never joins YUNA.</li>
+<li>A source is separate from an AI summary. The source has an owner, a timestamp and access rules. The summary inherits those constraints.</li>
+<li>Personal and company records have distinct ownership. A company manages its issued cards and records deliberately shared into its workspace. An employee's private relationship memory stays in their personal vault.</li>
+<li>Sharing is explicit and scoped. Each grant specifies which fields or sources are available, to whom and for what purpose.</li>
+</ul>
+<p>These decisions support both the individual experience and the business model. They also make offboarding, corrections, deletion and future integrations much easier to handle.</p>
+<h3 id="11-what-i-would-build-first">11. What I would build first<a class="h-anchor" href="#11-what-i-would-build-first" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The first release should complete one whole journey:</p>
+<p>Create a card → exchange or capture a card → remember the person → take a useful next step.</p>
+<p>I would build it in three releases.</p>
+<p><strong>Release 1: the complete personal experience.</strong> Deliver the small template collection, AI-assisted customization, excellent card motion, browser receiving, QR and physical NFC support, card scanning with correction, private People, optional notes, source-backed search and a basic approved introduction flow. Selected-email import is enough to begin making the memory useful. The critical success test is that a recipient can get a useful contact without joining, while the owner can later find the right person and understand why YUNA selected them.</p>
+<p><strong>Release 2: teams and events.</strong> Add company administration, deliberately shared contacts, CRM integration, meeting preparation and event workspaces. For SORAMITSU, I would begin with the company's own team and an opt-in pilot in a professional community that meets repeatedly — payments, cross-border business, founders or trade organizations. That gives YUNA a focused environment in which relationships can become useful over time.</p>
+<p><strong>Release 3: broader opportunity matching and Signals.</strong> Expand needs-and-offers matching, expert services and enterprise integrations. Develop website Signals around actual customer demand and validated identity sources.</p>
+<p>The early metrics should measure usefulness: successful exchanges, accurate retrieval, repeat use of meeting preparation, introductions that lead to useful interactions, and willingness of teams to renew.</p>
+<p>My product recommendation is to make the card exchange excellent enough that people ask what app it is, then make the relationship memory useful enough that they return after the event. That gives YUNA a credible path from a memorable consumer experience to a substantial professional software business.</p>
+<p>The images above are concept renders. The Product Design workflow requires a visual selection before implementation, so the motion described here is specified but has not yet been built into an interactive prototype.</p>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#owners-prompt">Owner&#39;s prompt</a></li><li><a href="#response-a-short">Response A (short)</a><ol><li><a href="#the-core-experience">The core experience</a></li><li><a href="#the-network-layer">The network layer</a></li><li><a href="#first-version">First version</a></li></ol></li><li><a href="#response-b-long-after-7m22s-of-thinking">Response B (long, after 7m22s of thinking)</a><ol><li><a href="#1-the-identity-of-yuna">1. The identity of YUNA</a></li><li><a href="#2-make-the-business-card-the-signature-interaction">2. Make the business card the signature interaction</a></li><li><a href="#3-ai-card-studio">3. AI Card Studio</a></li><li><a href="#4-the-app-structure">4. The app structure</a></li><li><a href="#5-nfc-and-qr-one-exchange-flow-several-entry-methods">5. NFC and QR: one exchange flow, several entry methods</a></li><li><a href="#6-the-ai-relationship-memory">6. The AI relationship memory</a></li><li><a href="#7-the-network-needs-offers-and-useful-introductions">7. The network: needs, offers and useful introductions</a></li><li><a href="#8-how-yuna-makes-money">8. How YUNA makes money</a></li><li><a href="#9-website-visitor-identification-build-yuna-signals">9. Website visitor identification: build YUNA Signals</a></li><li><a href="#10-the-underlying-data-model-matters">10. The underlying data model matters</a></li><li><a href="#11-what-i-would-build-first">11. What I would build first</a></li></ol></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

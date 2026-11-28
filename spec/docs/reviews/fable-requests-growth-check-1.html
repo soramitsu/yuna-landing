@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1) — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/reviews/fable-requests-growth-check-1.html">
+<meta property="og:title" content="Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1) — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/reviews/fable-requests-growth-check-1.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html" aria-current="page">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html" aria-current="page">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#files-reviewed">Files reviewed</a></li><li><a href="#answers-in-brief">Answers in brief</a></li><li><a href="#part-a-findings-in-the-request-drafts-fixable-now">Part A. Findings in the request drafts (fixable now)</a><ol><li><a href="#a1-counsel-is-told-less-than-122-and-63-say-about-the-measurement-counsel22-counsel36-spec-63-122-13-144">A1. Counsel is told less than 12.2 and 6.3 say about the measurement (counsel:22, counsel:36; SPEC 6.3, 12.2, 13, 14.4)</a></li><li><a href="#a2-counsels-description-of-guests-omits-exposures-and-the-request-cites-the-wrong-draft-counsel9-counsel1418-spec-63-122-123">A2. Counsel&#39;s description of guests omits exposures, and the request cites the wrong draft (counsel:9, counsel:14–18; SPEC 6.3, 12.2, 12.3)</a></li><li><a href="#a3-the-owner-checklist-does-not-ask-for-the-g0-freeze-owner1112-owner2329-spec-143-at-spec1219-144-162">A3. The owner checklist does not ask for the G0 freeze (owner:11–12, owner:23–29; SPEC 14.3 at SPEC:1219, 14.4, 16.2)</a></li><li><a href="#a4-the-design-partner-request-makes-privacy-claims-122-does-not-support-partners25-partners37-partners45-spec-26-122-161-d4">A4. The design-partner request makes privacy claims 12.2 does not support (partners:25, partners:37, partners:45; SPEC 2.6, 12.2, 16.1 D4)</a></li><li><a href="#a5-the-design-partner-request-asks-for-part-of-l1-l2-and-f2-and-for-two-things-nobody-needs-partners56-1924-27-3335-spec-142-143-144-162">A5. The design-partner request asks for part of L1, L2 and F2, and for two things nobody needs (partners:5–6, 19–24, 27, 33–35; SPEC 14.2, 14.3, 14.4, 16.2)</a></li></ol></li><li><a href="#what-we-need-back-in-writing">What we need back in writing</a><ol><li><a href="#a6-the-index-and-log-cannot-record-what-g0-needs-for-the-cohort-index3-index1213-index1921-spec-143-162-appendix-d">A6. The index and log cannot record what G0 needs for the cohort (index:3, index:12–13, index:19–21; SPEC 14.3, 16.2, Appendix D)</a></li></ol></li><li><a href="#decision-log">Decision log</a><ol><li><a href="#a7-f7-and-f6-in-the-checklist-owner4-owner2728-index13-spec-143-144-162">A7. F7 and F6 in the checklist (owner:4, owner:27–28; index:13; SPEC 14.3, 14.4, 16.2)</a></li><li><a href="#a8-d4s-row-is-narrower-than-161-owner50-spec1404-122">A8. D4&#39;s row is narrower than 16.1 (owner:50; SPEC:1404, 12.2)</a></li><li><a href="#a9-counsels-gates-counsel5-counsel49-spec1425-index17">A9. Counsel&#39;s gates (counsel:5, counsel:49; SPEC:1425, index:17)</a></li><li><a href="#a10-smaller-points">A10. Smaller points</a></li></ol></li><li><a href="#part-b-findings-in-specmd-and-the-fixtures-a-new-draft-only">Part B. Findings in SPEC.md and the fixtures (a new draft only)</a><ol><li><a href="#b1-fixtures-against-the-text">B1. Fixtures against the text</a></li><li><a href="#b2-when-the-g3-sample-starts-and-how-long-collection-takes-spec1291-spec1426">B2. When the G3 sample starts, and how long collection takes (SPEC:1291, SPEC:1426)</a></li><li><a href="#b3-f7-across-143-144-and-162-spec1222-1224-1291-1427">B3. F7 across 14.3, 14.4 and 16.2 (SPEC:1222, 1224, 1291, 1427)</a></li><li><a href="#b4-g0-and-the-unnamed-partners-spec1219-14451446-1678">B4. G0 and the unnamed partners (SPEC:1219, 1445–1446, 1678)</a></li><li><a href="#b5-122-and-13">B5. 12.2 and 13</a></li></ol></li><li><a href="#checked-and-found-sound">Checked and found sound</a></li><li><a href="#inferences-collected">Inferences, collected</a></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/reviews/fable-requests-growth-check-1.md</code></p>
+    <article class="markdown">
+<blockquote>
+<p>Review of the growth, privacy and launch-cohort requests in <code>docs/requests/</code> at <code>7b4b2c1</code> (SPEC.md Draft 7), and of the growth counting fixtures, by Claude Fable 5.2 at xhigh effort, read-only, 2026-11-26. It read a snapshot of the commit in a temporary directory; the paths in its file table refer to that snapshot and correspond to the same files in this repository. Recorded verbatim; <a href="/spec/docs/requests/g0-status.html">g0-status.md</a> section 4 records what was applied.</p>
+</blockquote>
+<h1 id="review-record-growth-privacy-and-launch-cohort-requests-against-specmd-draft-7-7b4b2c1">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (<code>7b4b2c1</code>)<a class="h-anchor" href="#review-record-growth-privacy-and-launch-cohort-requests-against-specmd-draft-7-7b4b2c1" aria-hidden="true" tabindex="-1">#</a></h1>
+<p>Independent read-only review by Claude Fable 5.2, 2026-11-26. Scope: growth, privacy and the launch cohort. Network, Taga and overall coverage are another reviewer's. Nothing was created, edited or deleted.</p>
+<p><strong>Verdict.</strong> None of the three drafts in my scope is ready to send or freeze as it stands. Nothing in them records a filing or decision that has not happened, and none presents a funnel rate, sample or partner volume as observed. The counsel request is the most serious: it says the first-week result is kept &quot;for one week&quot; (14.4 gives 21 to 28 days after joining, by my computation), calls the join report &quot;anonymous&quot;, omits all three exposures 12.2 states, the hand-off bundle and the share-back relay's seven days and metadata, and points counsel at Draft 6. The owner checklist has no row asking the owner to freeze the growth protocol at G0; its one protocol row sits under &quot;Later&quot;; F1 omits the exclusion list, F2 omits the rule that figures from unnamed partners are assumptions, and L1/L2's dated recruitment plan has no row. F7 is in the checklist body with G3 timing but is missing from the README index and the checklist's &quot;Covers&quot; line, and its second clause reads as a choice 14.3 and 14.4 do not give. The design-partner request tells partners &quot;no individual is tracked&quot;, asks for only part of what L1, L2 and F2 need, and cannot be filed until D8 names the partners, which leaves 14.3's &quot;every outside request filed&quot; open at G0 until the owner rules on it. The fixtures should not be frozen at this commit: 34 of 61 rows are correct as written, 8 are correct in substance but need tidying, and 19 either do not follow from the text or rely on something the text does not define.</p>
+<h2 id="files-reviewed">Files reviewed<a class="h-anchor" href="#files-reviewed" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Snapshot root: <code>[scratchpad]/yuna-7b4b2c1/</code>. Short names below are relative to it.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>Short name</th>
+<th>Absolute path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SPEC</td>
+<td><code>[scratchpad]/yuna-7b4b2c1/SPEC.md</code></td>
+</tr>
+<tr>
+<td>fixtures</td>
+<td><code>[scratchpad]/yuna-7b4b2c1/docs/acceptance/growth-counting-fixtures.md</code></td>
+</tr>
+<tr>
+<td>owner</td>
+<td><code>[scratchpad]/yuna-7b4b2c1/docs/requests/owner-decisions.md</code></td>
+</tr>
+<tr>
+<td>partners</td>
+<td><code>[scratchpad]/yuna-7b4b2c1/docs/requests/design-partners.md</code></td>
+</tr>
+<tr>
+<td>counsel</td>
+<td><code>[scratchpad]/yuna-7b4b2c1/docs/requests/counsel.md</code></td>
+</tr>
+<tr>
+<td>index</td>
+<td><code>[scratchpad]/yuna-7b4b2c1/docs/requests/README.md</code></td>
+</tr>
+<tr>
+<td>operators</td>
+<td><code>[scratchpad]/yuna-7b4b2c1/docs/requests/sora-nexus-operators.md</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="answers-in-brief">Answers in brief<a class="h-anchor" href="#answers-in-brief" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li><strong>G0 freeze.</strong> Gaps. Only F1 and F2 are asked for at G0, each incompletely. No request asks for the freeze of definitions, exclusions, fixtures, sample sizes, cluster unit, interval method, readout dates or decision rule (A3, A5).</li>
+<li><strong>Fixtures.</strong> 34 correct, 8 to tidy, 19 defective (table in B1).</li>
+<li><strong>Privacy.</strong> Yes, in counsel (A1, A2), partners (A4) and the owner checklist's D4 row (A8).</li>
+<li><strong>Hypotheses.</strong> No request presents a funnel rate or sample as observed. Three labelling problems (A5, A10).</li>
+<li><strong>Cohort.</strong> L3 and L4 match 16.2. L1 and L2 are partly asked. No request says what written evidence closes an input. D8 blocks the partner request (A5, A6).</li>
+<li><strong>F7.</strong> Timing is right in the checklist body. Scope wording and the index are not consistent (A7, B3).</li>
+</ol>
+<hr>
+<h2 id="part-a-findings-in-the-request-drafts-fixable-now">Part A. Findings in the request drafts (fixable now)<a class="h-anchor" href="#part-a-findings-in-the-request-drafts-fixable-now" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="a1-counsel-is-told-less-than-122-and-63-say-about-the-measurement-counsel22-counsel36-spec-63-122-13-144">A1. Counsel is told less than 12.2 and 6.3 say about the measurement (counsel:22, counsel:36; SPEC 6.3, 12.2, 13, 14.4)<a class="h-anchor" href="#a1-counsel-is-told-less-than-122-and-63-say-about-the-measurement-counsel22-counsel36-spec-63-122-13-144" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Problems in counsel:22.</strong></p>
+<ul>
+<li>&quot;the server keeps for one week whether their card reached someone&quot;. 14.4 (SPEC:1263) deletes the per-member result &quot;when the week's count closes, one report lag after the last window of the week ends&quot;. The membership week's last window ends up to 7 days after the week ends, and the report lag is 14 days, so the result is held until 21 to 28 days after the member's INV-6 (my computation from 14.4).</li>
+<li>It names one of three things kept. 12.2 (SPEC:1118) says the server learns &quot;whether that member's card reached someone in their first week, whether their app completed an app-to-app transfer, and which cards they published as a draft&quot;, and 14.4 says the app reports &quot;as the member&quot;.</li>
+<li>&quot;one anonymous join report&quot;. 12.2 says the opposite of a flat anonymity claim: the ingress observes the source address, the server knows each INV-6 time, the sender can be narrowed to &quot;the unseeded new members of about two weeks&quot;, and &quot;while few people join, as during the partner sample, that can show which new member came from which member's share&quot;.</li>
+<li>It does not say what the page sends (five report types, each with the share token and first-open date, and a request id kept 24 hours), what the browser keeps (flag, first token, first-open time, with no expiry), or how long per-share counts are kept (until the sharing member deletes their account, 12.3).</li>
+<li>It does not say that collection starts before release, at G2, on the partners' real contacts.</li>
+</ul>
+<p><strong>Problem in counsel:36.</strong> &quot;or is covered as strictly necessary because the same storage keeps the guest's collection&quot; argues the answer. Section 13 asks the question neutrally. The flag, first token and first-open time exist for counting and credit, not for the collection.</p>
+<p><strong>Why it matters.</strong> F5 closes only on counsel's written view. A view given on these facts would not cover the design in Draft 7.</p>
+<p><strong>Replacement for the F5 bullet at counsel:22.</strong></p>
+<blockquote>
+<ul>
+<li>
+<p><strong>F5: measurement on the guest page and in the app (6.3, 12.2, 14.4).</strong> Please take these as the facts.</p>
+<ol>
+<li><em>Kept in the guest's browser.</em> For each card: a first-party flag, the share token first opened and the server's time of that first open, beside the collection. SPEC.md sets no expiry; how long each browser keeps them is being measured (14.3).</li>
+<li><em>Sent from the page.</em> One first-open report per card per browser, then at most one each of <code>save</code>, <code>share-back</code>, <code>guest-card</code> and <code>engaged</code>, only within 7 days of the first open. Each carries the share token, the UTC date of the first open, and a random request id used only to drop retries and kept for 24 hours. No cookie, account or persistent browser identifier is sent. The counting endpoint logs neither the token nor the network address.</li>
+<li><em>Kept on the server.</em> Counts per share and per first-open date: first opens, saves, share-backs, guest cards, engagements, member-app opens and credited joins. They are kept until the sharing member deletes their account. Pooled figures hold no token or account and are kept. Every share has its own token and a share often goes to one person, so a per-share count can describe one person's actions to someone who knows whom the share went to. YUNA does not know that; the sharing member does, so members are shown no counts and reports withhold cells under 20 units or 5 sharers.</li>
+<li><em>The join report.</em> Sent only if a guest, when carrying cards into the app, chooses to credit the share that brought them. After they become a member the app sends one report: the credited share token, the UTC date of its first open, whether that first open was engaged, and whether membership came less than 30 days after it. It carries no account or device identity, and a single-use blind credential (RFC 9578), so the server cannot link it to the account the credential was issued to. It is not anonymous in every respect. The ingress sees the source address while delivering it, and the server knows when each member joined. Reports are sent within 7 days of joining and applied weekly, so the server can narrow the sender to the unseeded new members of about two weeks. While few people join, as during the pre-release partner sample, that can show which new member came from which member's share. YUNA keeps no address or cross-request identifier on that path, and no record of which member sent a report.</li>
+<li><em>The first-week result.</em> For each new member the server learns, as that member: whether their card reached someone in their first week, whether their app completed an app-to-app transfer with another account's device, and which cards they published while still a draft. It keeps this per member until that membership week's count closes, 14 days after the last first-week window of that week ends: about three to four weeks after the member joins. After that only the weekly count remains.</li>
+<li><em>Member-app opens.</em> When another member's app opens a share token it reports <code>{token, member-open}</code> once per card, without its account.</li>
+<li><em>When.</em> Collection starts before public release, at gate G2, on the design partners' real contacts, through pre-release distribution.</li>
+</ol>
+<p>Do any of these need a notice under the external-transmission rules, or any other notice or consent, from YUNA or from a partner employer toward its employees? Who gives it, where, and before which event? What wording would you accept? Please answer in writing.</p>
+</li>
+</ul>
+</blockquote>
+<p><strong>Replacement for counsel:36.</strong></p>
+<blockquote>
+<ul>
+<li><strong>F5:</strong> on the facts in Japan item 3: whether keeping the counting flag, the first token and the first-open time on a guest's device needs consent; whether keeping the collection itself, which holds every card a guest opens whether or not they save it, needs consent; if consent is needed, whether a browser may be counted before it consents; and the same questions for the join report, the first-week result and member-app opens.</li>
+</ul>
+</blockquote>
+<h3 id="a2-counsels-description-of-guests-omits-exposures-and-the-request-cites-the-wrong-draft-counsel9-counsel1418-spec-63-122-123">A2. Counsel's description of guests omits exposures, and the request cites the wrong draft (counsel:9, counsel:14–18; SPEC 6.3, 12.2, 12.3)<a class="h-anchor" href="#a2-counsels-description-of-guests-omits-exposures-and-the-request-cites-the-wrong-draft-counsel9-counsel1418-spec-63-122-123" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>counsel:9 says &quot;<code>SPEC.md</code> (Draft 6)&quot; and counsel:14 &quot;(new in Draft 6)&quot;. The published text is Draft 7, which changed the join report, the hand-off and the first-week check (SPEC Appendix D). operators:9 has the same stale reference.</li>
+<li>counsel:16: &quot;with YUNA seeing only size and timing&quot;. 6.3 (SPEC:663) says the relay &quot;sees the token, the size, and the times and endpoints of submission and pickup&quot; and holds a submission &quot;until pickup or for seven days&quot;. The page-code exposure (12.2, third exposure) is also omitted.</li>
+<li>counsel:15: &quot;save it&quot; omits that every opened card stays in the browser's collection &quot;whether or not they use <strong>Save contact</strong>&quot; (SPEC:661).</li>
+<li>counsel:17: &quot;for 30 days&quot; omits that &quot;backup copies expire within 30 days of removal&quot; (SPEC:665), that YUNA keeps a verifier of the deletion secret, and the per-address rate limit held in memory.</li>
+<li>The hand-off bundle is not mentioned anywhere in the request. 12.2 lists it: encrypted, with size and upload and fetch times visible, for at most 24 hours.</li>
+</ul>
+<p><strong>Replacement for counsel:9:</strong> change &quot;(Draft 6)&quot; to &quot;(Draft 7, commit <code>7b4b2c1</code>)&quot;, and at counsel:14 delete &quot;(new in Draft 6)&quot;.</p>
+<p><strong>Replacement for counsel:14–18.</strong></p>
+<blockquote>
+<ol start="2">
+<li>
+<p><strong>Guests who are not members</strong> (6.3, 12.2, 12.3). A person who receives a card link opens it in a browser with no account.</p>
+<ul>
+<li><strong>The collection.</strong> Every card the guest opens, and any guest card they keep, stays in that browser's storage on the card host, whether or not they press Save contact. The guest can remove any card. SPEC.md sets no expiry.</li>
+<li><strong>Save contact</strong> delivers a vCard or a Wallet pass.</li>
+<li><strong>Share my details back.</strong> The browser seals the fields the guest picks to a key in the member's signed card, so only the member's app can read them. YUNA's relay sees the share token, the size, and the times and network endpoints of submission and of pickup, never the contents. It holds the sealed submission until pickup or for seven days. SPEC.md does not yet say how long the relay keeps that delivery metadata. As on any web page, code the page delivers could read what the guest types before it is sealed, and the page says so.</li>
+<li><strong>Publish unverified card.</strong> YUNA hosts the fields the guest chooses in plaintext, readable by YUNA and anyone with the link, for 30 days from publishing or until withdrawn. Backup copies expire within 30 days of removal. YUNA keeps a verifier of a deletion secret the guest is shown. Publishing is rate-limited per browser and, in memory only, per network address. Opens of a published guest card are counted, apart from the figures in item 3.</li>
+<li><strong>Open in the app.</strong> If the guest installs the app, the browser hands the cards they select to the app on the same device in a link fragment no server receives. Above a size limit it uploads them as an encrypted bundle whose key travels only in the fragment. YUNA holds the bundle, and sees its size and the times of upload and fetch, for at most 24 hours.</li>
+</ul>
+<p>Please say what notice, purpose statement and retention rule each needs, and whether hosting a non-member's published card raises any obligation beyond moderation and takedown (12.3).</p>
+</li>
+</ol>
+</blockquote>
+<h3 id="a3-the-owner-checklist-does-not-ask-for-the-g0-freeze-owner1112-owner2329-spec-143-at-spec1219-144-162">A3. The owner checklist does not ask for the G0 freeze (owner:11–12, owner:23–29; SPEC 14.3 at SPEC:1219, 14.4, 16.2)<a class="h-anchor" href="#a3-the-owner-checklist-does-not-ask-for-the-g0-freeze-owner1112-owner2329-spec-143-at-spec1219-144-162" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>Element G0 freezes or records (14.3)</th>
+<th>Asked for in the drafts</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Definitions and exclusions</td>
+<td>No</td>
+<td>Gap</td>
+</tr>
+<tr>
+<td>Counting fixtures, journeys 37 and 38</td>
+<td>No. The fixtures file is not mentioned in any request</td>
+<td>Gap. They also need a new draft first (B1)</td>
+</tr>
+<tr>
+<td>Sample sizes</td>
+<td>Totals quoted in owner:12 as context; no freeze</td>
+<td>Gap</td>
+</tr>
+<tr>
+<td>Cluster unit and interval method</td>
+<td>Only &quot;the 30-sharer floor&quot; (owner:29) and &quot;the design effect assumed&quot; (owner:12)</td>
+<td>Gap</td>
+</tr>
+<tr>
+<td>Readout dates</td>
+<td>owner:12 says &quot;the dates of ... each decision&quot;, not readouts</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>Decision rule</td>
+<td>No</td>
+<td>Gap</td>
+</tr>
+<tr>
+<td>Evidence owner, F1</td>
+<td>owner:11, before G0</td>
+<td>Partial: omits &quot;the list of excluded test and staff accounts and test devices&quot; (SPEC:1421)</td>
+</tr>
+<tr>
+<td>Collection plan, F2, owner side</td>
+<td>owner:12, before G0</td>
+<td>Partial: omits &quot;Figures that depend on unnamed partners are recorded as assumptions&quot; (SPEC:1422)</td>
+</tr>
+<tr>
+<td>Collection plan, F2, partner side</td>
+<td>partners:24, 34–35</td>
+<td>Partial (A5)</td>
+</tr>
+<tr>
+<td>L1, L2 &quot;G0: a dated recruitment plan&quot; (SPEC:1445–1446)</td>
+<td>No row. Only implied by &quot;who recruits the design partners and by when&quot;</td>
+<td>Gap</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Misplaced. owner:29, the &quot;Protocol&quot; row, is due at G0 by its own &quot;When&quot; cell but sits under &quot;## 2. Later&quot;. F3 and F4 (owner:13–14) sit under &quot;Before G0&quot; although 16.2 needs them at G2; filing by G0 is right, and the rows should say both.</p>
+<p>Missing option. Appendix D (SPEC:1698) leaves &quot;an independently operated relay for join reports&quot; as &quot;an option for the owner&quot;. No row offers it, so it is decided by silence, which owner:44 says the checklist exists to prevent.</p>
+<p><strong>Why it matters.</strong> O1 (owner:18) excludes the growth funnel, so as drafted the owner can complete every row and G0's growth condition is still unmet. The thresholds must stay hypotheses, and a freeze row is where that is said.</p>
+<p><strong>Replacement rows for section 1 (replace owner:11–12, add the others, and move owner:29 here).</strong></p>
+<blockquote>
+<p>| F1 | Name the Workstream 15 (Growth) lead, who owns the funnel definitions, instrumentation and evidence record, and who keeps the list of excluded test and staff accounts and test devices: SORAMITSU staff now, design-partner programme staff once partners are named | G0 names the evidence owner | 14.4, 16.2 |
+| F2 | The collection plan: who recruits the design partners and by when; the first opens, sharing members, new members and event editions expected for each sample; the design effect assumed; the dates of enrolment, maturity, the report lag, each readout and each decision. Record every figure that depends on an unnamed partner as an assumption. | G0 records it. At the hypotheses, and at a design effect of 1, the join rate needs about 3,620 first opens across both samples and first-week sharing 462 new members. Nothing has been observed. | 14.3, 14.4 |
+| L1, L2 | A dated recruitment plan for the employer and for the event community: who approaches whom, and the date by which each is signed, priced and sized | G0 needs the plan. The signed agreements are needed before collection starts at G2, and the partners are a release blocker. | 14.2, 16.2 |
+| Freeze | With the Growth lead, freeze the growth protocol in writing: the definitions and exclusions; the counting fixtures (<code>docs/acceptance/growth-counting-fixtures.md</code>, journeys 37 and 38); the baseline and G3 sample sizes; the cluster unit (the sharing member) and the interval method (95% Wilson at effective size n ÷ d, with the 30-sharer floor); the readout dates; and the decision rule. Record the SPEC.md draft and commit that are frozen. The four thresholds are not frozen: they stay hypotheses with a sample of 0 until each baseline is met (F6). | G0 freezes the protocol, not the numbers | 14.3, 14.4 |
+| Protocol | Confirm or change the values adopted from review as proposals: the 5-sharer cell minimum, the 30-sharer floor, the 14-day report lag, the 7-day join-report delay and the credit-selection rule. Decide whether join reports go through an independently operated relay, so that no single operator sees both the address and the token. | They are frozen with the protocol | 14.3, Appendix D |</p>
+</blockquote>
+<p>For F3 and F4, add to each &quot;Why&quot; cell: &quot;File by G0; the input is needed at G2 (16.2).&quot;</p>
+<h3 id="a4-the-design-partner-request-makes-privacy-claims-122-does-not-support-partners25-partners37-partners45-spec-26-122-161-d4">A4. The design-partner request makes privacy claims 12.2 does not support (partners:25, partners:37, partners:45; SPEC 2.6, 12.2, 16.1 D4)<a class="h-anchor" href="#a4-the-design-partner-request-makes-privacy-claims-122-does-not-support-partners25-partners37-partners45-spec-26-122-161-d4" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>partners:25: &quot;No individual is tracked, and you see only pooled figures&quot;. The employer's staff are new members, and 12.2's second exposure is per member: for three to four weeks the server holds each employee's first-week result. The first exposure bites hardest &quot;during the partner sample&quot;.</li>
+<li>partners:45: &quot;We will never ... identify a visitor who has not chosen to be identified&quot;. This is D4's wording, and D4 is Open in 16.1 (SPEC:1404). Sending &quot;never&quot; to an outside party decides D4 by sending.</li>
+<li>partners:37 defines a first open as &quot;a first open&quot;. 2.6 requires reports to say &quot;first opens&quot;, never &quot;people&quot;, and 14.4 reports every figure with two leaks. An organiser who resells outcome reports to exhibitors needs both stated.</li>
+</ul>
+<p><strong>Replacement for partners:25.</strong></p>
+<blockquote>
+<p>| Your agreement to the growth measurement as specified | YUNA stores no identifier of a browser or a person. It counts per share, and you and your staff see only pooled figures; cells with fewer than 20 first opens or fewer than 5 sharing staff are withheld. Two limits are stated in SPEC.md 12.2. For about three to four weeks after each employee joins, the server holds, for that employee, whether their card reached someone in their first week. And while few people join, the timing of a join report can show which new member came from which member's share. Counsel's view on the notice this needs is pending. |</p>
+</blockquote>
+<p><strong>Replacement for partners:37, second cell.</strong></p>
+<blockquote>
+<p>| 7.6. A first open counts a browser, not a person. The card owner's own browser and link scanners that run scripts can count as first opens, and every report says so. Figures are pooled across sharers, and small cells are withheld (2.6). |</p>
+</blockquote>
+<p><strong>Replacement for partners:45.</strong></p>
+<blockquote>
+<p>We will not import anyone's address book, send messages in anyone's name, or sell contact data or the relationship graph. We store no identifier of a visitor who has not chosen to share their details. The limits of what the server can see are stated in SPEC.md 12.2.</p>
+</blockquote>
+<p>Before sending, the owner confirms D4 in writing, or the request says this promise is the current default.</p>
+<h3 id="a5-the-design-partner-request-asks-for-part-of-l1-l2-and-f2-and-for-two-things-nobody-needs-partners56-1924-27-3335-spec-142-143-144-162">A5. The design-partner request asks for part of L1, L2 and F2, and for two things nobody needs (partners:5–6, 19–24, 27, 33–35; SPEC 14.2, 14.3, 14.4, 16.2)<a class="h-anchor" href="#a5-the-design-partner-request-asks-for-part-of-l1-l2-and-f2-and-for-two-things-nobody-needs-partners56-1924-27-3335-spec-142-143-144-162" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Not asked, but needed:</p>
+<ul>
+<li><strong>Duration.</strong> partners:20 asks for &quot;at least eight weeks of use before release&quot;. The growth sample runs from G2 to the G3 readout, which 14.4 calls &quot;far longer than the eight weeks of commercial acceptance&quot;. The partner is not told its real commitment.</li>
+<li><strong>Editions.</strong> partners:34 asks for &quot;an edition&quot;. L2 asks for &quot;edition dates inside G2 to G3&quot; and F2 for &quot;event editions expected for each sample&quot;. The G3 sample must come after the baseline's last unit, so one edition feeds one sample.</li>
+<li><strong>Renewal, for the event.</strong> 14.4 (SPEC:1249): &quot;Each commits in writing to renew&quot;. Only the employer is asked (partners:21).</li>
+<li><strong>Enrolment schedule.</strong> F2 needs &quot;dates of enrolment&quot;. First-week sharing needs 93 new members and then 369 later ones, so when seats start matters (inference from 14.4).</li>
+<li><strong>Sharing members.</strong> A web-card rate with fewer than 30 sharing members is undecided (SPEC:1289). The request does not ask how many staff will share.</li>
+<li><strong>Programme staff and test devices</strong>, for F1's exclusion list (SPEC:1271).</li>
+<li><strong>Legal names</strong> of the contracting employer and organiser (L1 &quot;legal name&quot;, L2 &quot;organiser&quot;).</li>
+<li><strong>What comes back in writing.</strong> No request says what closes L1 or L2.</li>
+</ul>
+<p>Asked, but not needed: &quot;the exhibitor list&quot; (partners:35) and &quot;which ... employees&quot; (partners:19). L2 needs attendance and L1 a seat count. Named third parties and employees are personal data collected before any contract.</p>
+<p>Presented as settled:</p>
+<ul>
+<li>partners:20 &quot;Acceptance requires at least 60% ...&quot; is an initial target the owner has not confirmed (O1, SPEC:1476).</li>
+<li>partners:34 &quot;The event is where the growth measurement collects its sample&quot;. No volume is known. Attendees who join through an event seat send no join report, and exchanges between members' apps are member-opens, not first opens, so an event may yield few first opens (inference from 6.3 and 14.4).</li>
+<li>partners:5 and :34 refer to G2 and G3, which have no calendar dates a partner could answer against.</li>
+<li>partners:27 &quot;Your employees still use YUNA's wallet screen&quot; depends on counsel's Japan conclusion (L5, not started), and collection in Japan cannot start before F5.</li>
+</ul>
+<p><strong>Replacement for partners:6.</strong></p>
+<blockquote>
+<p><strong>Open before sending:</strong> the partners themselves (D8). The price: Teams pricing beside Taga (T6) and JPY prices (O3); event pricing is a hypothesis of $1,000–5,000 per event (11.2). The owner's confirmation of the commercial-acceptance target (O1). Calendar dates for G2 and G3 from the collection plan (F2). Counsel's view on the measurement notices in Japan (F5), without which collection cannot start.</p>
+</blockquote>
+<p><strong>Replacement rows, employer (replace partners:19, 20, 24; add the last).</strong></p>
+<blockquote>
+<p>| The contracting legal entity, the number of seats, and the week in which each group of seats starts | Corporate cards and credentials are issued per employment (5.4). The measurement needs new members in two successive samples (14.4). |
+| A start date at the feature-complete gate, and use until release | Commercial acceptance, as currently targeted, needs eight consecutive weeks with at least 60% of paid seats active (14.4). The growth measurement runs far longer; its dates are set from your estimate below and written into the plan. |
+| An estimate of how many people outside your company your staff give cards to each week, and how many staff will share | It sets the readout dates (14.4). We record it as an assumption until it is measured. A rate needs at least 30 sharing members. |
+| The staff who run the programme with us, and any test devices | Their accounts and devices are left out of every figure (14.4) |</p>
+</blockquote>
+<p><strong>Replacement rows, event (replace partners:34–35; add the third).</strong></p>
+<blockquote>
+<p>| The dates of every edition between [G2 date] and [G3 date], and when the edition after that is planned | Each sample needs its own editions (14.4). The community must recur (14.2). |
+| Expected attendance and the number of exhibitors | It sizes the sample. We record it as an assumption until it is measured. |
+| A written commitment to renew if acceptance is met | 14.4: each partner commits in writing to renew |</p>
+</blockquote>
+<p><strong>Add before &quot;What you get&quot;.</strong></p>
+<blockquote>
+<h2 id="what-we-need-back-in-writing">What we need back in writing<a class="h-anchor" href="#what-we-need-back-in-writing" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A countersigned agreement stating the price, the seats or the edition, and the dates; the renewal commitment; the names of the people who control your issuer account; and your estimates above. A reply showing interest does not close anything: these documents do.</p>
+</blockquote>
+<p>At partners:27, end with: &quot;Your employees still use YUNA's wallet screen for their own account, subject to counsel's conclusion for Japan.&quot;</p>
+<h3 id="a6-the-index-and-log-cannot-record-what-g0-needs-for-the-cohort-index3-index1213-index1921-spec-143-162-appendix-d">A6. The index and log cannot record what G0 needs for the cohort (index:3, index:12–13, index:19–21; SPEC 14.3, 16.2, Appendix D)<a class="h-anchor" href="#a6-the-index-and-log-cannot-record-what-g0-needs-for-the-cohort-index3-index1213-index1921-spec-143-162-appendix-d" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li><strong>D8 blocks the partner request.</strong> index:12 says &quot;once chosen&quot;. 14.3 says &quot;Every outside request filed&quot;. 16.2 gives L1 and L2 at G0 only &quot;a dated recruitment plan&quot;, and Appendix D (SPEC:1678) records that requiring named partners at G0 was not adopted. Both cannot hold. Either the owner chooses the partners before G0 and files, or a new draft says the recruitment plan stands in for that filing at G0. Until then the log must show this request as not filed.</li>
+<li><strong>F3 has no outside draft.</strong> 16.2 says F3 is supplied by &quot;Owner; Apple, Google&quot; and is &quot;Not requested&quot;. owner:3 says nothing there goes outside SORAMITSU except the treasury request, and <code>commercial-counterparts.md</code> asks Apple and Google only about billing review. Whether the testing programmes permit distribution to card recipients for months is an unverified dependency (inference; I did not check programme terms).</li>
+<li><strong>One log row per file hides partial filing.</strong> The partner file is two messages to two recipients.</li>
+<li><strong>No column for closing evidence, and no place for owner decisions.</strong> index:3 says an input closes on its artifact, but the log records only &quot;Answer received&quot;.</li>
+</ul>
+<p><strong>Replacement for index:12–13.</strong></p>
+<blockquote>
+<p>| <span class="xref">design-partners.md</span> | The employer and the event community. Cannot be sent until the owner names them (D8); log one row per partner. | L1, L2, F2 (partner side) | L1, L2 |
+| <span class="xref">owner-decisions.md</span> | The owner; the SORAMITSU treasury | D2, D8, F1–F4, F6, F7, the G0 growth freeze, the L1 and L2 recruitment plans, T6, L3, L4, N7, O1–O3 | D2, N7 |</p>
+</blockquote>
+<p><strong>Replacement log header, plus a second table.</strong></p>
+<blockquote>
+<p>| Request | Recipient (role) | Sent on | Reference | Answer received | Closing evidence (16.2) received on, and where it is kept | Spec change |</p>
+<h2 id="decision-log">Decision log<a class="h-anchor" href="#decision-log" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Record only decisions the owner has given in writing.
+| # | Decision or input | Decided on | Written record | Spec change |</p>
+</blockquote>
+<h3 id="a7-f7-and-f6-in-the-checklist-owner4-owner2728-index13-spec-143-144-162">A7. F7 and F6 in the checklist (owner:4, owner:27–28; index:13; SPEC 14.3, 14.4, 16.2)<a class="h-anchor" href="#a7-f7-and-f6-in-the-checklist-owner4-owner2728-index13-spec-143-144-162" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>owner:4 &quot;Covers&quot; and index:13 both list F6 and omit F7, though owner:28 has the row.</li>
+<li>owner:28 copies 16.2's &quot;whether a rate standing as a miss is remedied and retested&quot;. 14.4 gives no such choice: &quot;A miss blocks G5 until a new sample of the G3 size ... is not a miss&quot;. It also drops 14.4's limits: the decision is &quot;on the recorded figures&quot; and has two outcomes.</li>
+<li>&quot;At the G3 readout&quot; is right for undecided results. A retest is read out later, between G3 and G5, and its undecided results need the same decision.</li>
+<li>owner:27 says F6 comes &quot;before the G3 sample starts&quot;. 14.4 lets G3 units accrue straight after the baseline's last one and forbids only computing a G3 figure before the decision (see B2).</li>
+</ul>
+<p><strong>Replacement for owner:4:</strong> add &quot;F7&quot; after &quot;F6&quot;.</p>
+<p><strong>Replacement for owner:27–28.</strong></p>
+<blockquote>
+<p>| F6 | Confirm or change each growth threshold once, in writing, with the break-even first opens per member a year (40 at the hypotheses) | When that rate's baseline sample is met, and before any G3 figure is computed (14.4) |
+| F7 | On the recorded figures, decide in writing whether each undecided rate stands as confirmed or as a miss. For each rate standing as a miss, record the change to the product or the launch programme that addresses it and the date, fixed in advance, of the retest readout. A standing miss blocks G5. The threshold cannot change here. | At the G3 readout, and at each retest readout before G5 (14.3, 14.4) |</p>
+</blockquote>
+<h3 id="a8-d4s-row-is-narrower-than-161-owner50-spec1404-122">A8. D4's row is narrower than 16.1 (owner:50; SPEC:1404, 12.2)<a class="h-anchor" href="#a8-d4s-row-is-narrower-than-161-owner50-spec1404-122" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>owner:50 describes D4 as &quot;including Draft 6's rule that members see no passive counts&quot;. 16.1's default is &quot;as stated, including the growth measurement rules in 2.6 and 6.3&quot;. Leaving D4 at its default accepts the three exposures in 12.2, which the row does not mention.</p>
+<p><strong>Replacement.</strong></p>
+<blockquote>
+<p>| D4 | Privacy promise, including the growth measurement rules in 2.6 and 6.3 and the three exposures stated in 12.2: a join report can be narrowed to about two weeks of unseeded new members, and during the partner sample that can show who came from whose share; the first-week result is held per member until the week's count closes; and guest-page code could read what a guest types | As stated |</p>
+</blockquote>
+<h3 id="a9-counsels-gates-counsel5-counsel49-spec1425-index17">A9. Counsel's gates (counsel:5, counsel:49; SPEC:1425, index:17)<a class="h-anchor" href="#a9-counsels-gates-counsel5-counsel49-spec1425-index17" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>counsel:5: &quot;F5 is needed at G0&quot;. 16.2 says &quot;Japan: before collection starts. Other markets: before use there.&quot;</li>
+<li>counsel:49: &quot;the specification changes before G0 closes&quot;. G0 needs the request filed, not answered, and index:17 says an answer changes the specification &quot;only through a new draft&quot;.</li>
+</ul>
+<p><strong>Replacements.</strong></p>
+<blockquote>
+<p><strong>Needed by:</strong> counsel's conclusion for the first market is a release blocker (SPEC.md 14.2). F5 is needed for Japan before collection starts at G2 (16.2). We ask for it by G0 if you can, because the counting design is frozen there and a later change needs a new draft.</p>
+</blockquote>
+<blockquote>
+<p>Each conclusion, given in writing, is recorded against its row in section 13 with its date. Where you reject a position, the specification changes through a new draft that cites your answer.</p>
+</blockquote>
+<h3 id="a10-smaller-points">A10. Smaller points<a class="h-anchor" href="#a10-smaller-points" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li><strong>owner:12.</strong> &quot;At 200 first opens a week that is at least 27 weeks&quot; quotes a rate no partner has estimated and a duration B2 questions. Drop the sentence, as in A3, or label it &quot;an illustration&quot;.</li>
+<li><strong>owner:14 and operators:63.</strong> Both say &quot;eight weeks&quot;. The growth samples need partner accounts from G2 to release. Suggested text for operators:63: &quot;from our feature-complete gate until release, which the growth measurement makes much longer than the eight weeks of commercial acceptance (SPEC.md 14.4)&quot;.</li>
+<li><strong>owner:13.</strong> F3 drops 16.2's caveat. Add: &quot;A join rate measured through pre-release distribution may not hold for store installs; the record will say so.&quot;</li>
+<li><strong>owner:21.</strong> 14.4 excludes &quot;tokens owned by test, SORAMITSU staff ... accounts&quot;. On a plain reading SORAMITSU's own programme (L4) seeds members but supplies no funnel sample (inference). Add: &quot;Staff in this programme go on F1's exclusion list; opens of their cards count toward no sample.&quot;</li>
+<li><strong>owner:15.</strong> D11 is &quot;Japan first&quot; and L5 covers Japan only. Add: &quot;A partner outside Japan needs counsel's conclusion for its market too (14.2).&quot;</li>
+</ul>
+<hr>
+<h2 id="part-b-findings-in-specmd-and-the-fixtures-a-new-draft-only">Part B. Findings in SPEC.md and the fixtures (a new draft only)<a class="h-anchor" href="#part-b-findings-in-specmd-and-the-fixtures-a-new-draft-only" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="b1-fixtures-against-the-text">B1. Fixtures against the text<a class="h-anchor" href="#b1-fixtures-against-the-text" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Correct as written (34):</strong> rows 1–15, 17, 19–22, 26, 28, 30, 33–36, 39, 41–43, 54, 58, 59.</p>
+<p><strong>Correct in substance, to tidy (8).</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 3">
+<table>
+<thead>
+<tr>
+<th>Row (fixtures line)</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16 (43)</td>
+<td>6.3 says guest-card opens are &quot;counted apart&quot; but not per what unit, and 12.2 does not list the count</td>
+</tr>
+<tr>
+<td>18 (46)</td>
+<td>&quot;later&quot; needs a time inside 7 days</td>
+</tr>
+<tr>
+<td>24 (53)</td>
+<td>&quot;keeps a guest card&quot; needs &quot;with a field filled in&quot;, as rows 22 and 23 distinguish</td>
+</tr>
+<tr>
+<td>32 (62)</td>
+<td>&quot;N carries&quot; needs &quot;with credit&quot;; without it row 35 applies</td>
+</tr>
+<tr>
+<td>38, 40 (68, 70)</td>
+<td>&quot;as 28&quot; is in the FO column only, and the header says a blank means no change. Fill every column. Row 40 should say the reinstall follows the report.</td>
+</tr>
+<tr>
+<td>57 (89)</td>
+<td>&quot;Not reported&quot; for a save cohort under 7 d plus the lag follows 14.4's &quot;met&quot; rule; 2.6's report rule waits only for windows</td>
+</tr>
+<tr>
+<td>61 (93)</td>
+<td>States the result without a mechanism. Rows 2–60 need counts that move for A's tokens, while 14.4 excludes test accounts' tokens from every rate.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Do not follow from the text, or rely on something undefined (19).</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 4">
+<table>
+<thead>
+<tr>
+<th>Row (line)</th>
+<th>What the text implies instead, and why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>45–53, 55 (76–84, 86)</td>
+<td><strong>U is missing.</strong> The setup makes N unseeded and no row gives N a join report. 14.4 defines unattributed as &quot;the unseeded new members of a period less the join reports received for it&quot;. That gives U +1 in rows 45, 46, 47, 49, 51, 52, 53 and 55, and +2 in rows 48 and 50, as rows 33 and 34 show. Row 54 is a seat and is correct.</td>
+</tr>
+<tr>
+<td>56 (88)</td>
+<td>Z is added as a member, so Wd +1 as well, and U +1 if Z is unseeded with no report. The row gives neither Z's week nor how Z joined.</td>
+</tr>
+<tr>
+<td>29 (59)</td>
+<td>&quot;late carry-over +1&quot; is not a count the text defines. 6.3 uses &quot;late&quot; only for a report past the report lag. The text implies a join report received, so not unattributed, and counted in neither J nor K. It needs a named count.</td>
+</tr>
+<tr>
+<td>44 (74)</td>
+<td>The deltas follow, but &quot;Recorded as late&quot; needs the server to know INV-6. The join report carries &quot;the credited token, the UTC date of its first open, whether that first open was engaged, and whether INV-6 came less than 30 days after it&quot; (SPEC:673), and no INV-6 date. The same gap stops U being reported &quot;by signup period&quot;. If the credential's issuing epoch supplies the date, 12.2's first exposure narrows to that epoch and must say so (inference). &quot;first launches&quot; should read &quot;is next launched&quot;.</td>
+</tr>
+<tr>
+<td>27 (56)</td>
+<td>Three problems. 6.3 has no carry-over cut-off: it sends <code>share-back</code> and <code>engaged</code> within 7 days, so by 6.3 share-back +1 and E +1; only 14.4's window cell excludes E. The row does not say whose app carries or whether they reach INV-6, which would move Wd, Kd and U. And the browser cannot observe a completed import.</td>
+</tr>
+<tr>
+<td>23 (52)</td>
+<td>6.3 states the condition for <code>engaged</code> but none for <code>guest-card</code>. Whether an empty kept card sends it is undefined; the row assumes it does not.</td>
+</tr>
+<tr>
+<td>25 (54)</td>
+<td>E +1 rests wholly on the guest card, so the input needs &quot;with a field filled in&quot;, and &quot;Also expected&quot; needs &quot;guest-card +1&quot; as in rows 22 and 24.</td>
+</tr>
+<tr>
+<td>31 (61)</td>
+<td>The deltas follow from 6.3's collection rule. &quot;Needs option A (F-10)&quot; is a label from the Draft 6 review that neither document defines, and fixtures:4 says such marks were removed. Needs &quot;with credit&quot;.</td>
+</tr>
+<tr>
+<td>37 (67)</td>
+<td>Kn +1 Bm needs T4's first open to fall inside Bm's K window. The setup gives A's INV-6 and not Bm's.</td>
+</tr>
+<tr>
+<td>49 (80)</td>
+<td>W +1 follows from 6.3 and the exclusions. But 14.4's numerator names only &quot;a first open, or a member-open report&quot;, and an open of TD is neither. Row 16 lists &quot;guest-card opens +1&quot; for the same kind of open; this row does not.</td>
+</tr>
+<tr>
+<td>55 (86)</td>
+<td>Besides U: &quot;Recorded as late&quot; has no basis for a first-week report. 12.2 keeps the per-member result only until the week closes, so a late record must not be per member.</td>
+</tr>
+<tr>
+<td>60 (92)</td>
+<td>&quot;later events on A's tokens not counted&quot; is stated nowhere. 12.3 deletes per-share counters. 14.4 credits &quot;a join report whose first-open date is on or before the withdrawal&quot;, which is row 41. A join report that arrives after A's deletion is therefore undefined.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Rules with no fixture</strong> (14.4 says the fixtures &quot;pin each of these rules&quot;):</p>
+<ul>
+<li>a token that expired. The exception at SPEC:1274 names withdrawal only, and event editions' share scopes expire (7.6), so joins after an edition's expiry may go uncredited (inference);</li>
+<li>carrying some or none of the cards with credit kept (journey 33), where 6.3's selection rule does not say whether the credited card must be a carried one;</li>
+<li>a browser that already holds a guest card when it first opens another card;</li>
+<li>another member's linked session;</li>
+<li>K's age boundary and the report-lag boundary;</li>
+<li>the decision rule itself: the 30-sharer floor, d clamped at 1, the confirmed and miss boundaries, and a sample not met.</li>
+</ul>
+<p>Also: 6.3 (SPEC:667) has no exception for the join report after withdrawal; 14.4 (SPEC:1274) has. Rows 19, 26 and 48 give edge times without saying whose clock, and 14.4 says the device's, corrected.</p>
+<h3 id="b2-when-the-g3-sample-starts-and-how-long-collection-takes-spec1291-spec1426">B2. When the G3 sample starts, and how long collection takes (SPEC:1291, SPEC:1426)<a class="h-anchor" href="#b2-when-the-g3-sample-starts-and-how-long-collection-takes-spec1291-spec1426" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>14.4: &quot;The G3 sample is made of first opens ... that come after the baseline sample's last one, and no G3 figure is computed before the decision.&quot; 16.2 says F6 is needed &quot;Before the G3 sample&quot;. These differ, and the readout dates G0 fixes depend on which holds.</p>
+<p>By my arithmetic at 200 first opens a week and d = 1: about 24 weeks if G3 units accrue while the baseline matures, and about 31 if G3 starts after the decision, both counting the 14-day report lag that the &quot;met&quot; rule adds. The text's &quot;at least 27 weeks&quot; counts two 30-day windows and no lag.</p>
+<p>The text also has no rule for a readout date that arrives with its sample unmet. Readouts happen &quot;only on the dates fixed at G0&quot;, and those dates rest on assumed volumes.</p>
+<h3 id="b3-f7-across-143-144-and-162-spec1222-1224-1291-1427">B3. F7 across 14.3, 14.4 and 16.2 (SPEC:1222, 1224, 1291, 1427)<a class="h-anchor" href="#b3-f7-across-143-144-and-162-spec1222-1224-1291-1427" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>14.3 G3 and 14.4 cite F7 for undecided results only. Appendix D says &quot;F7 for undecided results&quot;.</li>
+<li>16.2 adds &quot;and on whether a rate standing as a miss is remedied and retested&quot;. 14.4 makes remedy and retest the only way past a miss and names no decider for the retest date &quot;fixed in advance&quot;.</li>
+<li>16.2 says &quot;G3&quot;. Retest decisions fall between G3 and G5.</li>
+<li>G5 says &quot;confirmed or accepted by the owner's written decision&quot;. 14.4 says an undecided rate &quot;stands as confirmed or as a miss&quot;. &quot;Accepted&quot; could be read as accepting a miss.</li>
+</ul>
+<p>Suggested 16.2 text: &quot;The owner's written decision, on the recorded figures, whether each undecided result stands as confirmed or as a miss; and for a rate standing as a miss, the change that addresses it and the retest readout date | Owner | G3 readout, and each retest readout before G5&quot;.</p>
+<h3 id="b4-g0-and-the-unnamed-partners-spec1219-14451446-1678">B4. G0 and the unnamed partners (SPEC:1219, 1445–1446, 1678)<a class="h-anchor" href="#b4-g0-and-the-unnamed-partners-spec1219-14451446-1678" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>As in A6: &quot;Every outside request filed&quot; cannot be met for the partner request while D8 is open. 14.3 also does not say who records the freeze or in what form.</p>
+<h3 id="b5-122-and-13">B5. 12.2 and 13<a class="h-anchor" href="#b5-122-and-13" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>12.2 gives the first-week retention as &quot;until their membership week's count closes&quot;. Say it in days.</li>
+<li>No retention is stated for the share-back relay's metadata (token, size, times, endpoints).</li>
+<li>The guest-card open count is not in the table.</li>
+<li>Section 13 (SPEC:1137) says guest pages &quot;send no identifier&quot;. 6.3 sends a request id kept 24 hours. &quot;No persistent identifier&quot; is the accurate phrase.</li>
+</ul>
+<hr>
+<h2 id="checked-and-found-sound">Checked and found sound<a class="h-anchor" href="#checked-and-found-sound" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>No draft records a filing, an answer or a decision that has not happened. index:3 says none has been sent, and the log is empty.</li>
+<li>No request states any of the four thresholds, or presents a rate or sample as observed. The checklist's 3,620, 462 and 40 match 14.4 and are labelled &quot;at the hypotheses&quot;.</li>
+<li>I recomputed 14.4's figures. The eight sample sizes, the four G3 boundary pairs (167/129, 51/26, 87/57, 240/202) and the d = 2 boundaries all reproduce.</li>
+<li>The index maps the cohort and growth inputs to the right recipients: L1, L2 and F2 to partners; L5, F5 and C4 to counsel; F4 to operators; L3 to Taga and the owner.</li>
+<li>The partner request's gates match 16.2 for L1 and L2. Payment by invoice, the active-seat definition and the XOR-wage statement match 14.4, 5.5 and D11. Prices are marked open or hypothetical.</li>
+<li>L3: the Taga request's Q5 asks both halves and is needed by G0. L4: owner:21 matches 16.2 at G0. D8: owner:15 matches 16.1.</li>
+<li>The counsel request covers L5 including the wallet surface, all three F5 objects in section 13's Japan cell, and the EU question of counting before consent.</li>
+<li>F7 and F6 are under &quot;Later&quot; with G3 and baseline timing. The Protocol row's five values match Appendix D.</li>
+<li>Journey references to fixture ranges agree: 32 to 20–21, 33 to 28–44, 34 to 45–55, 35 to 58–60, 36 to 16, 37 to 1–27, 38 to 28–61.</li>
+<li>partners:37's pooling and small-cell statement matches 2.6 and 7.6.</li>
+</ul>
+<h2 id="inferences-collected">Inferences, collected<a class="h-anchor" href="#inferences-collected" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These rest on my reading or arithmetic, not on a sentence in the text:</p>
+<ul>
+<li>the 21 to 28 day retention of the first-week result;</li>
+<li>the 24 and 31 week durations;</li>
+<li>that a credential epoch would narrow the join report's anonymity set;</li>
+<li>that an event may yield few first opens;</li>
+<li>that SORAMITSU's own programme supplies no funnel sample;</li>
+<li>that expired event tokens may lose join credits;</li>
+<li>that pre-release distribution terms may limit F3;</li>
+<li>that staggered seat starts are needed for two first-week samples.</li>
+</ul>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#files-reviewed">Files reviewed</a></li><li><a href="#answers-in-brief">Answers in brief</a></li><li><a href="#part-a-findings-in-the-request-drafts-fixable-now">Part A. Findings in the request drafts (fixable now)</a><ol><li><a href="#a1-counsel-is-told-less-than-122-and-63-say-about-the-measurement-counsel22-counsel36-spec-63-122-13-144">A1. Counsel is told less than 12.2 and 6.3 say about the measurement (counsel:22, counsel:36; SPEC 6.3, 12.2, 13, 14.4)</a></li><li><a href="#a2-counsels-description-of-guests-omits-exposures-and-the-request-cites-the-wrong-draft-counsel9-counsel1418-spec-63-122-123">A2. Counsel&#39;s description of guests omits exposures, and the request cites the wrong draft (counsel:9, counsel:14–18; SPEC 6.3, 12.2, 12.3)</a></li><li><a href="#a3-the-owner-checklist-does-not-ask-for-the-g0-freeze-owner1112-owner2329-spec-143-at-spec1219-144-162">A3. The owner checklist does not ask for the G0 freeze (owner:11–12, owner:23–29; SPEC 14.3 at SPEC:1219, 14.4, 16.2)</a></li><li><a href="#a4-the-design-partner-request-makes-privacy-claims-122-does-not-support-partners25-partners37-partners45-spec-26-122-161-d4">A4. The design-partner request makes privacy claims 12.2 does not support (partners:25, partners:37, partners:45; SPEC 2.6, 12.2, 16.1 D4)</a></li><li><a href="#a5-the-design-partner-request-asks-for-part-of-l1-l2-and-f2-and-for-two-things-nobody-needs-partners56-1924-27-3335-spec-142-143-144-162">A5. The design-partner request asks for part of L1, L2 and F2, and for two things nobody needs (partners:5–6, 19–24, 27, 33–35; SPEC 14.2, 14.3, 14.4, 16.2)</a></li></ol></li><li><a href="#what-we-need-back-in-writing">What we need back in writing</a><ol><li><a href="#a6-the-index-and-log-cannot-record-what-g0-needs-for-the-cohort-index3-index1213-index1921-spec-143-162-appendix-d">A6. The index and log cannot record what G0 needs for the cohort (index:3, index:12–13, index:19–21; SPEC 14.3, 16.2, Appendix D)</a></li></ol></li><li><a href="#decision-log">Decision log</a><ol><li><a href="#a7-f7-and-f6-in-the-checklist-owner4-owner2728-index13-spec-143-144-162">A7. F7 and F6 in the checklist (owner:4, owner:27–28; index:13; SPEC 14.3, 14.4, 16.2)</a></li><li><a href="#a8-d4s-row-is-narrower-than-161-owner50-spec1404-122">A8. D4&#39;s row is narrower than 16.1 (owner:50; SPEC:1404, 12.2)</a></li><li><a href="#a9-counsels-gates-counsel5-counsel49-spec1425-index17">A9. Counsel&#39;s gates (counsel:5, counsel:49; SPEC:1425, index:17)</a></li><li><a href="#a10-smaller-points">A10. Smaller points</a></li></ol></li><li><a href="#part-b-findings-in-specmd-and-the-fixtures-a-new-draft-only">Part B. Findings in SPEC.md and the fixtures (a new draft only)</a><ol><li><a href="#b1-fixtures-against-the-text">B1. Fixtures against the text</a></li><li><a href="#b2-when-the-g3-sample-starts-and-how-long-collection-takes-spec1291-spec1426">B2. When the G3 sample starts, and how long collection takes (SPEC:1291, SPEC:1426)</a></li><li><a href="#b3-f7-across-143-144-and-162-spec1222-1224-1291-1427">B3. F7 across 14.3, 14.4 and 16.2 (SPEC:1222, 1224, 1291, 1427)</a></li><li><a href="#b4-g0-and-the-unnamed-partners-spec1219-14451446-1678">B4. G0 and the unnamed partners (SPEC:1219, 1445–1446, 1678)</a></li><li><a href="#b5-122-and-13">B5. 12.2 and 13</a></li></ol></li><li><a href="#checked-and-found-sound">Checked and found sound</a></li><li><a href="#inferences-collected">Inferences, collected</a></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

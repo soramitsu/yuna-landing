@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5) — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/requests/taga-release-contract.html">
+<meta property="og:title" content="Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5) — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/requests/taga-release-contract.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html" aria-current="page">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html" aria-current="page">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#cover-note">Cover note</a></li><li><a href="#1-proposed-amendment-to-tagadocsfirst-releaseplanmd">1. Proposed amendment to ../taga/docs/first-release/PLAN.md</a><ol><li><a href="#11-header-after-line-3">1.1 Header (after line 3)</a></li><li><a href="#12-platform-lines-21-25-and-35-38">1.2 Platform (lines 21-25 and 35-38)</a></li><li><a href="#13-proactive-insights-lines-95-96">1.3 Proactive insights (lines 95-96)</a></li><li><a href="#14-new-section-inserted-after-line-130-and-before--payroll">1.4 New section, inserted after line 130 and before &quot;## Payroll&quot;</a></li><li><a href="#15-verification-after-line-198">1.5 Verification (after line 198)</a></li><li><a href="#16-what-stays-unchanged">1.6 What stays unchanged</a></li></ol></li><li><a href="#2-proposed-goalsjson-workstream">2. Proposed goals.json workstream</a><ol><li><a href="#21-the-entry">2.1 The entry</a></li><li><a href="#22-changes-the-ledger-validator-then-needs">2.2 Changes the ledger validator then needs</a></li><li><a href="#23-mapping-to-yunas-acceptance-journeys">2.3 Mapping to YUNA&#39;s acceptance journeys</a></li></ol></li><li><a href="#3-questions-only-tagas-owners-can-answer">3. Questions only Taga&#39;s owners can answer</a></li><li><a href="#4-when-each-answer-is-needed-and-what-settles-it">4. When each answer is needed, and what settles it</a></li><li><a href="#5-line-references-on-tagas-integration-branches">5. Line references on Taga&#39;s integration branches</a></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/requests/taga-release-contract.md</code></p>
+    <article class="markdown">
+<h1 id="request-to-tagas-release-contract-owner-adopt-yunas-crm-change-d5">Request to Taga's release-contract owner: adopt YUNA's CRM change (D5)<a class="h-anchor" href="#request-to-tagas-release-contract-owner-adopt-yunas-crm-change-d5" aria-hidden="true" tabindex="-1">#</a></h1>
+<p><strong>Status:</strong> ready for the owner to send. <strong>Priority 2, filing R2.</strong> Not sent. Nothing in <code>../taga</code> has been changed.
+<strong>Covers:</strong> SPEC.md 16.2 inputs T1 (the plan amendment), T2 (the agreed contract text), T3 (an acceptance installation), T4 (production qualification), T5 (the Taira and mainnet profiles, and journey 9's payout), T7 (Taga's Iroha build in the manifests) and L3 (Taga's release timing).
+<strong>Needed by:</strong> see section 4. T1 and T2 make up G0's condition &quot;the Taga contract change agreed&quot;. T1, T4 and T5's mainnet profile are part of the Taga release blocker (SPEC.md 14.2).
+<strong>Prepared from:</strong> <code>yuna</code> at <code>ba3cdd4</code> and <code>../taga</code> at <code>02031dd</code>, by Claude Opus 5.5 on 2026-11-25; <a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">review record</a>. Adopted unchanged with Draft 7 (<code>7b4b2c1</code>). Re-checked on 2026-11-26: <code>../taga</code> is still at <code>02031dd</code>, with no commits since, so every line reference below holds. Re-checked on 2026-11-28, before filing R2, against Taga's shared branch and its current integration branches. The line references below are pinned to <code>02031dd</code>, which is still Taga's shared <code>origin/master</code>. Of the 23 files cited, <code>integration/first-release-20261127</code> (<code>d2fb85a</code>, 61 commits ahead) changes six and <code>integration/first-release-streams-20261126</code> (<code>dbca949</code>, 35 ahead) changes one. Every cited passage is still present with the same text; on those branches some of it sits at other lines, listed in section 5. Neither branch mentions YUNA or a CRM record family, both keep sixteen workstreams, all in progress, and only <code>d2fb85a</code> carries a candidate Kasumi pin. The older <code>integration/final-candidate</code> and <code>integration/release-queue</code> branches predate <code>02031dd</code> and are not current. The <a href="/spec/docs/requests/g0-status.html#taga-packet-check-2026-11-28">G0 status record</a> lists the check. (A first pass of this check, on the same day, wrongly found no changed file; Codex's review of Draft 8 caught it.) PLAN.md and <code>docs/first-release/goals.json</code> mention neither YUNA nor a CRM record family.
+<strong>Before sending:</strong> fill in the names. If <code>../taga</code> has moved past <code>02031dd</code>, update the line references in sections 1 and 2 first. Send the cover note and sections 1–5. The lines above the cover note are internal.</p>
+<h2 id="cover-note">Cover note<a class="h-anchor" href="#cover-note" aria-hidden="true" tabindex="-1">#</a></h2>
+<blockquote>
+<p><strong>Subject: Adding YUNA's CRM change to Taga's first-release plan</strong></p>
+<p>Hi [name],</p>
+<p>On 25 November I decided that Taga will be the CRM of record for companies that use YUNA Teams. That needs a change to Taga's release contract, and only you can approve it.</p>
+<p>The attached request proposes:</p>
+<ul>
+<li>a new section in PLAN.md, covering contacts, leads and activities as record families, a <code>crm</code> module, a capture path for employees, owner-approved partner connections, a limited work-profile publication recorded as a deliberate widening of the privacy contract, a sync read, and a Rust client;</li>
+<li>a new workstream, G17, in goals.json, with acceptance rows tied to YUNA's test journeys;</li>
+<li>questions only you can answer, including the team model, which roles get CRM access, where Taga's acceptance installation will run, when Taga expects to release, and whether any country will allow XOR wages.</li>
+</ul>
+<p>It adds no compatibility layer or migration and leaves Taga's pricing unchanged. YUNA's pricing beside Taga is still open. Nothing in the Taga repository has been changed.</p>
+<p>Could you tell me in writing whether you accept the amendment as written, or what you would change? YUNA's first integration gate needs the amendment agreed; the questions on the team model, CRM roles, the published fields and release timing (Q1–Q3, Q5, Q9–Q13) answered; and, from Q6, which of Taga's Iroha builds goes into the acceptance network's compatibility manifest. Q15 is needed before the amendment is committed. The rest can follow; section 4 gives the timing of each.</p>
+<p>Thanks,
+[owner]</p>
+</blockquote>
+<hr>
+<h2 id="1-proposed-amendment-to-tagadocsfirst-releaseplanmd">1. Proposed amendment to <code>../taga/docs/first-release/PLAN.md</code><a class="h-anchor" href="#1-proposed-amendment-to-tagadocsfirst-releaseplanmd" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The changes are written in PLAN.md's own register: American spelling, imperative, wrapped at about 80 columns. Sections are named by heading, with line numbers at <code>02031dd</code>. Nothing adds a legacy route, alias, adapter, migration, dual write or in-memory fallback (<code>PLAN.md:12-17</code>).</p>
+<h3 id="11-header-after-line-3">1.1 Header (after line 3)<a class="h-anchor" href="#11-header-after-line-3" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Insert one line after &quot;Approved 2026-09-20. This is the implementation contract for the active goal.&quot;:</p>
+<pre tabindex="0"><code class="language-text">Amended &lt;date of approval&gt;: CRM of record and partner connections (G17).
+</code></pre>
+<h3 id="12-platform-lines-21-25-and-35-38">1.2 Platform (lines 21-25 and 35-38)<a class="h-anchor" href="#12-platform-lines-21-25-and-35-38" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Replace line 23:</p>
+<pre tabindex="0"><code class="language-text">Rust-defined contracts generating TypeScript, Swift, and Kotlin clients. Use
+</code></pre>
+<p>with:</p>
+<pre tabindex="0"><code class="language-text">Rust-defined contracts generating TypeScript, Swift, Kotlin and Rust clients. Use
+</code></pre>
+<p>Replace lines 37-38:</p>
+<pre tabindex="0"><code class="language-text">Platform operators, company administrators and personal wallet owners are
+different authorities.
+</code></pre>
+<p>with:</p>
+<pre tabindex="0"><code class="language-text">Platform operators, company administrators, personal wallet owners and partner
+connections are different authorities. A partner acts only through an
+owner-approved connection and within a principal's current grants.
+</code></pre>
+<h3 id="13-proactive-insights-lines-95-96">1.3 Proactive insights (lines 95-96)<a class="h-anchor" href="#13-proactive-insights-lines-95-96" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Replace:</p>
+<pre tabindex="0"><code class="language-text">alerts, and let the owner disable company AI. An administrator may see accounting
+findings, but person details remain owner-only. An interactive assistant answers
+</code></pre>
+<p>with:</p>
+<pre tabindex="0"><code class="language-text">alerts, and let the owner disable company AI. An administrator may see accounting
+findings, but person details remain owner-only, apart from the partner
+publication under CRM of record and partner connections. An interactive assistant answers
+</code></pre>
+<h3 id="14-new-section-inserted-after-line-130-and-before--payroll">1.4 New section, inserted after line 130 and before &quot;## Payroll&quot;<a class="h-anchor" href="#14-new-section-inserted-after-line-130-and-before--payroll" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre tabindex="0"><code class="language-text">## CRM of record and partner connections
+
+Taga is the CRM of record for workspaces linked to YUNA Teams. YUNA captures
+encounters and routes relationships; Taga owns the company's contacts, leads
+and activities in the company tenant. YUNA keeps links and a relationship
+index, not a second copy of company contact data, so nothing is copied back,
+reconciled between copies or migrated.
+
+Add `crm.contact`, `crm.lead` and `crm.activity` as typed record families in
+`records`, each scoped to one legal entity and never re-scoped. A lead names
+its prospective organization until it is promoted to an existing or new
+`sales.customer`; the existing quote and order flow then applies. There is no
+second organization master and no opportunity engine. Each capture is its own
+`crm.activity` with its provenance and consent receipt, kept apart from the
+merged `crm.contact`. Withdrawing a capture withdraws only that activity; the
+contact remains only while another capture supports it. An unverified capture,
+such as a paper card or an imported contact, carries no consent receipt and
+cannot become a lead with consent attached.
+
+The record limits apply unchanged: at most 100,000 records per family and
+scope, and lookups reserved permanently. CRM uses ordinary commands of at
+most 32 writes, never staged bulk commands. Size
+`crm.activity` scopes from an agreed per-workspace volume so they stay well
+under the cap. A merge or withdrawal larger than one command continues in
+further idempotent commands. A scope near its cap refuses new captures with a
+stated error and an alert, never by dropping them. Partner external IDs
+(person, card and capture) are kept on each record and never reused.
+
+Commands are explicit, never a generic upsert: capture, correct, merge and
+withdraw a contact; qualify a lead; promote a lead; log an activity; and map a
+verified domain to a customer or supplier, which a CRM editor confirms. Each
+carries its operation ID, expected revision, expected workspace, principal and
+connection generation. Capture, lead and handoff commands also carry effect
+fences on the connection generation, the employment and the consent, and
+replay only through guarded replay: a prepared command whose fences no longer
+hold is refused, and a committed one is reversed only by a withdrawal command.
+
+Add a `crm` module with read, edit, approve and administer; only the owner
+holds administer. Add crm edit and approve to &lt;bundles, Q2&gt; and crm read to
+&lt;bundles, Q2&gt;. Employees hold no CRM grant and cannot receive explicit ones.
+An employee may only submit a capture about their own encounter, as they
+submit an expense claim. A member with crm edit, or a policy the owner sets,
+accepts it through the approval engine as a routed subject type.
+Customer exposure and credit limits stay behind sales read.
+
+Add an `integration.connection` record per workspace and partner: partner,
+scopes, status, generation, the partner's organization account and its service
+key. Only the owner creates, changes, suspends or revokes a connection, through
+a stepped-up command that binds the workspace, the owner, the generation and a
+challenge, which the partner's organization account also signs. No workspace
+blockchain key or treasury key is involved. Revoking a connection or advancing
+its generation ends every partner token issued under it.
+
+Taga issues partner credentials. Register each partner as a client with its own
+reviewed callbacks, separate from `NativeClient::redirect_uri`, and add a
+partner credential class to the route and authentication table. A partner token
+is bound to one principal, one connection generation and a scope, and expires.
+Taga never accepts a principal named by the caller. Authorize every partner call
+as the intersection of the principal's current grants, the connection's scopes,
+the token's scope and the exact target, read in the same snapshot as the write.
+Partner routes are new routes; no company, native or personal route is aliased
+or reused for a partner.
+
+Person details stay owner-only, with one owner-approved publication to a linked
+partner. This is a deliberate widening of Taga's privacy contract, limited to
+these fields: the person's display name; their teams, each with its legal
+entity &lt;team rule, Q1&gt;; and, for each employment, its ID, legal entity, job
+title, and legal start and end dates with the reviewed inclusive start and
+exclusive end as UTC instants, including scheduled ones. It never includes the legal name, employee
+reference, workload, compensation, approvals or any field of the sealed
+personal data record. The owner enables it per connection and can withdraw it,
+and the employee privacy notice discloses it &lt;Q9&gt;. The backend serves it under
+the connection's authority, like every Taga read; a partner never reads Kasumi.
+A dated start or end takes effect without a write, so the publication states
+dates, not an active flag.
+
+A person is linked to a partner account only by invitation: the owner invites
+the person, and the link exists once the person completes it on their own
+device with a signed challenge. An employment row never creates a partner
+identity.
+
+Add a revisioned snapshot-and-delta read per connection over the published
+work profiles and the connection's CRM records: a coherent first snapshot, a
+monotonic cursor, tombstones, an explicit cursor reset and full
+resynchronization, in bounded pages. It reads records and their versions; the
+operation outbox stays operation-oriented and is not a change feed.
+
+Generate the Rust client from the same wire schemas and route and
+authentication table as the TypeScript, Swift and Kotlin clients, and
+regenerate all four together. A partner sends the digest of the contract it was
+generated from, and Taga refuses a call under any other digest &lt;Q13&gt;. Partner
+routes live under `/api/v1` like every other route; there is no second route
+version, and partners upgrade with Taga's installed contract.
+
+Qualify these journeys on the composed real-Kasumi fixture, then on an
+installed acceptance deployment labeled as such that the partner can link to,
+then within the composed Taga and Kasumi production qualification of G16.
+Pricing of the partner's own product is outside this contract; Taga's prices
+above are unchanged. G17 tracks this scope.
+</code></pre>
+<h3 id="15-verification-after-line-198">1.5 Verification (after line 198)<a class="h-anchor" href="#15-verification-after-line-198" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Append to the paragraph ending &quot;…not fabricated passes.&quot;:</p>
+<pre tabindex="0"><code class="language-text">Exercise partner connection, suspension and revocation, mid-session grant
+reduction, capture through withdrawal, effect-fenced replay after an
+employment ends by event or by date, cursor loss and full resynchronization,
+and payout-destination proof and re-proof by a partner-created wallet.
+</code></pre>
+<h3 id="16-what-stays-unchanged">1.6 What stays unchanged<a class="h-anchor" href="#16-what-stays-unchanged" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These are left as they are: pricing (<code>PLAN.md:42-53</code>); payroll and the country rules (<code>:132-148</code>), with the XOR wage refusal in Taga's payroll code (<code>src/platform/payroll/payment_methods.rs</code>, <code>xor_wage_permission</code>); XOR and wallets (<code>:150-186</code>), so a partner-created wallet becomes a payout destination only through the existing ownership proofs, never by key export; the hosts (a separate decision, Q8); and every dated checkpoint, which stays historical.</p>
+<hr>
+<h2 id="2-proposed-goalsjson-workstream">2. Proposed <code>goals.json</code> workstream<a class="h-anchor" href="#2-proposed-goalsjson-workstream" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="21-the-entry">2.1 The entry<a class="h-anchor" href="#21-the-entry" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>This follows the file's schema: keys in alphabetical order, two-space indentation, <code>status</code> one of <code>pending</code>, <code>in_progress</code> or <code>complete</code>, and an empty <code>evidence</code> list until evidence exists. Append it after G16 in <code>workstreams</code>:</p>
+<pre tabindex="0"><code class="language-json">    {
+      &quot;acceptance&quot;: [
+        &quot;Owner-only stepped-up partner connection with signed challenge, generation, suspension, revocation and clean unlink&quot;,
+        &quot;Partner credential with its own callbacks, bound to one principal, connection generation and scope; intersection authorization in the write snapshot; a mid-session grant reduction refuses the next call&quot;,
+        &quot;crm.contact, crm.lead and crm.activity within one legal entity under the record caps, with multi-command merge and withdrawal, permanent lookups and no reused external IDs&quot;,
+        &quot;Employee capture submission accepted by a crm editor or a policy the owner sets; unverified captures carry no consent&quot;,
+        &quot;Capture provenance and consent receipt; withdrawing one capture removes only that activity, and the contact remains while another capture supports it&quot;,
+        &quot;Consented handoff to lead, promotion to sales.customer with the existing quote flow, and outcome recorded&quot;,
+        &quot;Effect-fenced capture, lead and handoff commands: a prepared command fails after a connection, employment or consent change, a committed capture is withdrawn, and no retry resurrects one&quot;,
+        &quot;Owner-approved work-profile publication of the agreed fields only, served by the backend, disclosed in the employee privacy notice, with several employments and dated or scheduled starts and ends&quot;,
+        &quot;Snapshot-and-delta read with monotonic cursor, tombstones, cursor reset and full resynchronization without duplicates&quot;,
+        &quot;Rust client generated with the TypeScript, Swift and Kotlin clients from one contract; calls under another digest refused&quot;,
+        &quot;Partner-created wallet proved as a payout destination and re-proved after a key change; a Taira simulation payout settles to it and a Japanese entity's XOR wage run to it is refused even with consent; held payouts invalidated and signed payouts reconciled&quot;,
+        &quot;Partner journeys pass on the composed real-Kasumi fixture and on a labeled acceptance deployment the partner can link to&quot;
+      ],
+      &quot;depends_on&quot;: [
+        &quot;G02&quot;,
+        &quot;G03&quot;,
+        &quot;G05&quot;,
+        &quot;G07&quot;,
+        &quot;G13&quot;,
+        &quot;G14&quot;
+      ],
+      &quot;evidence&quot;: [],
+      &quot;id&quot;: &quot;G17&quot;,
+      &quot;status&quot;: &quot;pending&quot;,
+      &quot;title&quot;: &quot;CRM of record and partner connections&quot;
+    }
+</code></pre>
+<p>Also add <code>&quot;G17&quot;</code> to G16's <code>depends_on</code>, so the composed release qualification covers it. This creates no cycle: G17 depends on nothing that depends on G16.</p>
+<h3 id="22-changes-the-ledger-validator-then-needs">2.2 Changes the ledger validator then needs<a class="h-anchor" href="#22-changes-the-ledger-validator-then-needs" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>scripts/release/status.py</code> accepts exactly G01 to G16, so the entry fails validation until Taga changes:</p>
+<ul>
+<li><code>status.py:20-21</code>: <code>range(1, 17)</code> to <code>range(1, 18)</code>, and the message to &quot;G01 through G17&quot;.</li>
+<li><code>test_status.py:44</code>: the fixture <code>range(1, 17)</code> to <code>range(1, 18)</code>.</li>
+<li><code>test_status.py:63</code>: <code>assertEqual(len(rows), 16)</code> to <code>17</code>.</li>
+<li><code>test_status.py:79</code> and <code>:83</code>: the expected message.</li>
+<li><code>test_status.py:90</code>: the unknown-dependency test uses <code>&quot;G17&quot;</code>, so change it to an unused id such as <code>&quot;G99&quot;</code>.</li>
+</ul>
+<p>Historical text saying &quot;all sixteen workstreams&quot; stays as written.</p>
+<p><strong>Alternative (Q11):</strong> keep sixteen workstreams and spread the rows instead:</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>Rows</th>
+<th>Workstream</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 and 2</td>
+<td>G03</td>
+</tr>
+<tr>
+<td>8</td>
+<td>G05</td>
+</tr>
+<tr>
+<td>3 to 7</td>
+<td>G07</td>
+</tr>
+<tr>
+<td>9</td>
+<td>G15 (durable integrations), or where you prefer</td>
+</tr>
+<tr>
+<td>10</td>
+<td>G01</td>
+</tr>
+<tr>
+<td>11</td>
+<td>G13 and G14</td>
+</tr>
+<tr>
+<td>12</td>
+<td>G16</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This needs no validator change, but it splits one coordinated contract across eight workstreams.</p>
+<h3 id="23-mapping-to-yunas-acceptance-journeys">2.3 Mapping to YUNA's acceptance journeys<a class="h-anchor" href="#23-mapping-to-yunas-acceptance-journeys" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>G17 row</th>
+<th>YUNA journey (SPEC 14.5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Connection, revocation, unlink</td>
+<td>9 (link a workspace); 20 (unlinked cleanly)</td>
+</tr>
+<tr>
+<td>2 Partner credential, intersection, grant reduction</td>
+<td>19</td>
+</tr>
+<tr>
+<td>3 Families, caps, merges, lookups</td>
+<td>26</td>
+</tr>
+<tr>
+<td>4 Employee capture submission</td>
+<td>9 (capture appears with provenance)</td>
+</tr>
+<tr>
+<td>5 Provenance, consent, single-capture withdrawal</td>
+<td>21 (withdrawn card withdraws its capture); 26</td>
+</tr>
+<tr>
+<td>6 Handoff, promotion, outcome</td>
+<td>9 (handoff becomes a lead; outcome reported)</td>
+</tr>
+<tr>
+<td>7 Effect fences</td>
+<td>18</td>
+</tr>
+<tr>
+<td>8 Work-profile publication</td>
+<td>9 (linked employee gets card and credential); 18 (event, scheduled end, one of two employments)</td>
+</tr>
+<tr>
+<td>9 Snapshot-and-delta read</td>
+<td>20</td>
+</tr>
+<tr>
+<td>10 Rust client and digest</td>
+<td>All of 9, 18 to 21, 23, 26</td>
+</tr>
+<tr>
+<td>11 Payout destination and re-proof</td>
+<td>9 (destination proof and simulation payout, SPEC.md 5.5); 23</td>
+</tr>
+<tr>
+<td>12 Fixture and acceptance deployment</td>
+<td>Prerequisite for every journey above at YUNA's G2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Journey 21's first clause (a card whose policy forbids organisation use is never submitted) is enforced in YUNA, not in Taga.</p>
+<hr>
+<h2 id="3-questions-only-tagas-owners-can-answer">3. Questions only Taga's owners can answer<a class="h-anchor" href="#3-questions-only-tagas-owners-can-answer" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 3">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>What the source shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td><strong>Team model.</strong> Which rule decides the team named in an employment's credential? (a) Publish each team the person belongs to, with its legal entity, and name a team only where its legal entity is the employment's. (b) Make team membership require an active employment in the team's legal entity (a new Taga validation). (c) Add a team to the employment assignment.</td>
+<td>Teams belong to a legal entity and hold people; &quot;Their employment in the team's legal entity is not checked&quot; (<code>authorization.md:63-65</code>, <code>:254-255</code>). <code>EmploymentAssignment</code> has no team field (<code>people_contracts.rs:69-85</code>).</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td><strong>Which bundles get <code>crm</code>?</strong> Who gets edit and approve, who gets read: <code>finance_admin</code>, <code>administrator</code>, <code>accountant</code>, <code>manager</code> (team-scoped)? Or does Taga add a <code>sales</code> role? Who accepts employee captures? YUNA's specification has a CRM editor, or a policy the owner sets, accept them; if Taga prefers <code>approve</code>, say so and YUNA will change its draft.</td>
+<td>No sales role exists. Sales edit is in <code>finance_admin</code>; sales read is in <code>administrator</code> and <code>accountant</code> (<code>authorization.md:27-37</code>).</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td><strong>Are display name and job title inside the sealed set?</strong> Please confirm they stay outside it, and that the publication never carries a sealed field.</td>
+<td>Source says they are outside. The sealed <code>PersonalData</code> holds date of birth, nationality, residence and tax-residency country, personal email, phone, home address, emergency contact, national identifiers and bank accounts (<code>people_ops_contracts.rs:1477</code>). <code>display_name</code> and <code>job_title</code> are plain fields (<code>people_contracts.rs:88-91</code>, <code>:69-85</code>).</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td><strong>Acceptance installation for YUNA's G2.</strong> Which host, by when, with which Kasumi topology, labeled as an acceptance deployment, and with synthetic or design-partner data?</td>
+<td>On 5 November the observed public origin returned 502 for <code>/api/v1/workspace</code> (<code>hosting.md:3</code>; <code>evidence/2026-11-05-ovh-hosting-observation.md</code>). Acceptance deployments must be labeled (<code>PLAN.md:209-210</code>).</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td><strong>Commercial release relative to YUNA's G5.</strong> When does Taga expect <code>status.py --require-complete</code> to pass? Is YUNA's employer design partner to be Taga's first workspace, and on which installation?</td>
+<td>All 16 workstreams are <code>in_progress</code> (<code>goals.json</code>). Workspaces are created only by paid provisioning (<code>README.md:53</code>).</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td><strong>Mainnet XOR profile.</strong> Will Taga install a reviewed Taira profile, and accept and test a Minamoto profile, before YUNA's G4? Which Taga Iroha build goes into each network's compatibility manifest, and will Taga supply results showing that build decodes each network's frames?</td>
+<td>&quot;Mainnet requires a separate accepted profile and tests&quot; (<code>PLAN.md:155-156</code>). &quot;No reviewed Taira profile file exists yet&quot; (<code>xor-network.md:79</code>). The fork <code>d0f6ad76…</code> has <code>qualification: false</code> (<code>iroha-sdk.lock.json:17637</code>).</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td><strong>Journey 9's payout, and real wages.</strong> Please confirm that on the acceptance network a payout run settles a simulation obligation to a YUNA account registered with Taga's destination proof, and that a Japanese entity's XOR wage run is refused even with the employee's consent. Please confirm that destination registration will be qualified on Minamoto under the accepted mainnet profile. Separately: which country and legal entity, if any, will Taga qualify for real XOR wages, and when? &quot;None&quot; is a valid answer: real wages are a market condition for YUNA, not a release blocker. Note that a non-payroll personal-wallet payment would use <code>SettleAtomic</code>, which leaves a settlement receipt.</td>
+<td>All 25 packages are unqualified, and each blocks or leaves unresolved real XOR wages; Japan rejects them (SPEC.md 5.5). <code>payment/mod.rs:88-102</code>.</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td><strong>Hosting for Taga's release gate.</strong> Which hosts does G16 qualify on, now that the Mac host is untrusted? Will PLAN.md's host lines be amended separately?</td>
+<td><code>PLAN.md:60-65</code>, <code>:214</code>; G16 acceptance row; <code>hosting.md:3</code>.</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td><strong>Notice and terms.</strong> Does the publication need a new employee privacy notice version with re-acceptance? (We ask about Taga's notice mechanism; whether the notice is sufficient is for counsel.) Does the owner accept partner data-processing terms when creating a connection?</td>
+<td>Legal acceptance is versioned per role, and employees accept the employee privacy notice (<code>browser-sign-in.md:37</code>).</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td><strong>Where do domain mappings live?</strong> A fourth record family, or a field on <code>sales.customer</code> and <code>purchasing.supplier</code>?</td>
+<td><code>SalesCustomer</code> has no domain field (<code>sales_contracts.rs:147-161</code>).</td>
+</tr>
+<tr>
+<td>Q11</td>
+<td><strong>Ledger shape.</strong> A new G17 with the validator change, or rows spread across existing workstreams?</td>
+<td>section 2.2</td>
+</tr>
+<tr>
+<td>Q12</td>
+<td><strong>Capture volume and approval routing.</strong> What <code>crm.activity</code> volume per workspace should scopes be sized for? Should capture acceptance be a routed approval subject type, with the owner-operated default?</td>
+<td>Record caps (<code>records.rs:47-48</code>); approval routing (<code>authorization.md</code> §Approval routing and delegation)</td>
+</tr>
+<tr>
+<td>Q13</td>
+<td><strong>Contract digest.</strong> Should Taga refuse a partner call under a contract digest other than the installed one?</td>
+<td>Consistent with the no-compatibility rule (<code>PLAN.md:12-17</code>). Needs Taga's confirmation.</td>
+</tr>
+<tr>
+<td>Q14</td>
+<td><strong>A stale statement in <code>personal-wallets.md</code>.</strong> It says &quot;no payout currently takes a hold&quot; (<code>personal-wallets.md:165-167</code>), but payout runs now stage holds (<code>treasury/runs.rs:606</code>, <code>signing.rs:766</code>, <code>relay.rs:166</code>). Which is current? Please correct the stale text.</td>
+<td>Journey 23 depends on the answer and is tested against the installed behaviour.</td>
+</tr>
+<tr>
+<td>Q15</td>
+<td><strong>Record both exceptions in PLAN.md?</strong> PLAN.md still says person details are owner-only, while <code>authorization.md</code> already makes a display-name exception for the approval member directory. Should both exceptions be recorded in PLAN.md?</td>
+<td><code>PLAN.md:95-96</code>; <code>authorization.md:194-212</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="4-when-each-answer-is-needed-and-what-settles-it">4. When each answer is needed, and what settles it<a class="h-anchor" href="#4-when-each-answer-is-needed-and-what-settles-it" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 4">
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>What we ask</th>
+<th>Needed by (YUNA SPEC.md 16.2)</th>
+<th>Settled by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>The amendment in sections 1 and 2, adopted</td>
+<td>YUNA's G0; release blocker</td>
+<td>Your written approval, and the amendment committed to <code>docs/first-release/PLAN.md</code> and <code>goals.json</code> in Taga's repository</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>The agreed contract text: record families and lifecycles, <code>crm.activity</code> sizing, CRM role bundles, the published fields and the team rule, the reviewed UTC employment boundaries, the sync read, partner registration and callbacks, the Rust client target (Q1–Q3, Q9–Q13)</td>
+<td>YUNA's G0</td>
+<td>Your written answers, and the text as committed under T1</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>When Taga expects its commercial release relative to YUNA's release, and whether YUNA's employer design partner is to be Taga's first workspace (Q5)</td>
+<td>YUNA's G0</td>
+<td>Your written answer. SORAMITSU's owner decides the employer question with you.</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>Which Taga Iroha build goes into each network's compatibility manifest (Q6)</td>
+<td>YUNA's G0 for the acceptance network; G4 for Minamoto</td>
+<td>Your written answer, then the build named in each approved manifest, with your results showing that it decodes that network's frames. The SORA Nexus operators approve the manifests.</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>A labelled acceptance installation on Kasumi running these flows, which YUNA can link to (Q4)</td>
+<td>YUNA's G2</td>
+<td>The installation's address and your written statement that it runs the agreed flows</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>A reviewed Taira profile installed; an accepted and tested Minamoto profile; the country and legal entity, if any, qualified for real XOR wages (Q6, Q7)</td>
+<td>The Taira profile by YUNA's G2 (journey 9); the Minamoto profile before G4, as part of the release blocker</td>
+<td>The installed and accepted profiles; journey 9's simulation payout and Japanese wage refusal shown on the acceptance installation; and your written answer on wage jurisdictions. &quot;None&quot; is a valid answer: journey 9 then proves the destination with a simulation payout.</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Production qualification of the composed Taga and Kasumi installation, on hosts you name (Q8)</td>
+<td>YUNA's release (G5); release blocker</td>
+<td>Taga's and Kasumi's qualification records for that installation</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Questions Q14 and Q15 are needed before YUNA's journey 23 and before T1 is committed, respectively.</p>
+<hr>
+<h2 id="5-line-references-on-tagas-integration-branches">5. Line references on Taga's integration branches<a class="h-anchor" href="#5-line-references-on-tagas-integration-branches" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Every line reference above is to <code>02031dd</code>, Taga's shared <code>master</code> on 28 November. Two integration branches were current that day. They change some of the cited files, but not one cited passage: each is still there with the same text, and only these move.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 5">
+<table>
+<thead>
+<tr>
+<th>Cited at <code>02031dd</code></th>
+<th>On <code>integration/first-release-20261127</code> (<code>d2fb85a</code>)</th>
+<th>On <code>integration/first-release-streams-20261126</code> (<code>dbca949</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PLAN.md:132-148</code> (Payroll)</td>
+<td>Same start; the section gains a 12-line paragraph on fiat settlement and late inputs and now runs to line 160</td>
+<td>Unchanged</td>
+</tr>
+<tr>
+<td><code>PLAN.md:150-186</code> (XOR and wallets), and <code>:155-156</code> within it</td>
+<td><code>:162-198</code>; <code>:167-168</code></td>
+<td>Unchanged</td>
+</tr>
+<tr>
+<td><code>PLAN.md:198</code> (the end of Verification, where section 1.5 appends)</td>
+<td><code>:210</code></td>
+<td>Unchanged</td>
+</tr>
+<tr>
+<td><code>PLAN.md:209-210</code> (acceptance deployments)</td>
+<td><code>:221-222</code></td>
+<td>Unchanged</td>
+</tr>
+<tr>
+<td><code>PLAN.md:214</code> (hosts)</td>
+<td><code>:226</code></td>
+<td>Unchanged</td>
+</tr>
+<tr>
+<td><code>authorization.md:194-212</code> (approval member directory)</td>
+<td><code>:375-393</code></td>
+<td>Unchanged</td>
+</tr>
+<tr>
+<td><code>authorization.md:254-255</code> (team members and employment)</td>
+<td><code>:438-439</code></td>
+<td>Unchanged</td>
+</tr>
+<tr>
+<td><code>personal-wallets.md:165-167</code> (&quot;no payout currently takes a hold&quot;)</td>
+<td><code>:249-251</code></td>
+<td><code>:249-251</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All other references are at the same lines on both branches. <code>goals.json</code> on <code>d2fb85a</code> changes only the scope and digest of its Kasumi pin evidence, to a candidate pin of Kasumi <code>3ae926bf</code>; it still has sixteen workstreams, all in progress, so section 2's entry and validator changes apply unchanged.</p>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#cover-note">Cover note</a></li><li><a href="#1-proposed-amendment-to-tagadocsfirst-releaseplanmd">1. Proposed amendment to ../taga/docs/first-release/PLAN.md</a><ol><li><a href="#11-header-after-line-3">1.1 Header (after line 3)</a></li><li><a href="#12-platform-lines-21-25-and-35-38">1.2 Platform (lines 21-25 and 35-38)</a></li><li><a href="#13-proactive-insights-lines-95-96">1.3 Proactive insights (lines 95-96)</a></li><li><a href="#14-new-section-inserted-after-line-130-and-before--payroll">1.4 New section, inserted after line 130 and before &quot;## Payroll&quot;</a></li><li><a href="#15-verification-after-line-198">1.5 Verification (after line 198)</a></li><li><a href="#16-what-stays-unchanged">1.6 What stays unchanged</a></li></ol></li><li><a href="#2-proposed-goalsjson-workstream">2. Proposed goals.json workstream</a><ol><li><a href="#21-the-entry">2.1 The entry</a></li><li><a href="#22-changes-the-ledger-validator-then-needs">2.2 Changes the ledger validator then needs</a></li><li><a href="#23-mapping-to-yunas-acceptance-journeys">2.3 Mapping to YUNA&#39;s acceptance journeys</a></li></ol></li><li><a href="#3-questions-only-tagas-owners-can-answer">3. Questions only Taga&#39;s owners can answer</a></li><li><a href="#4-when-each-answer-is-needed-and-what-settles-it">4. When each answer is needed, and what settles it</a></li><li><a href="#5-line-references-on-tagas-integration-branches">5. Line references on Taga&#39;s integration branches</a></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

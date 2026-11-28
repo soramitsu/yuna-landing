@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Fixture recheck against SPEC.md Draft 7 (08f3373) — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/reviews/fable-fixtures-recheck-1.html">
+<meta property="og:title" content="Fixture recheck against SPEC.md Draft 7 (08f3373) — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/reviews/fable-fixtures-recheck-1.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html" aria-current="page">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html" aria-current="page">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#1-row-by-row-recheck">1. Row-by-row recheck</a></li><li><a href="#2-resolutions">2. Resolutions</a><ol><li><a href="#21-replacement-setup-and-columns">2.1 Replacement Setup and Columns</a></li><li><a href="#22-unattributed-new-members-in-rows-4553-and-55">2.2 Unattributed new members in rows 45–53 and 55</a></li><li><a href="#23-row-56">2.3 Row 56</a></li><li><a href="#24-finding-16-dating-a-join-report">2.4 Finding 16: dating a join report</a></li><li><a href="#25-finding-4-the-three-late-records">2.5 Finding 4: the three &quot;late&quot; records</a></li><li><a href="#26-finding-5-row-37">2.6 Finding 5: row 37</a></li><li><a href="#27-findings-3-and-7">2.7 Findings 3 and 7</a></li></ol></li><li><a href="#3-findings-17-and-18">3. Findings 17 and 18</a><ol><li><a href="#31-corrected-rows-and-the-rule-each-depends-on">3.1 Corrected rows and the rule each depends on</a></li><li><a href="#32-new-rows-62111">3.2 New rows 62–111</a></li><li><a href="#33-numbering-and-journey-ranges">3.3 Numbering and journey ranges</a></li></ol></li><li><a href="#4-new-cases">4. New cases</a><ol><li><a href="#41-rows-already-numbered-in-32">4.1 Rows (already numbered in 3.2)</a></li><li><a href="#42-points-with-no-row">4.2 Points with no row</a></li></ol></li><li><a href="#what-i-did-not-verify">What I did not verify</a></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/reviews/fable-fixtures-recheck-1.md</code></p>
+    <article class="markdown">
+<blockquote>
+<p>Claude Fable 5.2 at xhigh effort, run read-only on 2026-11-28 against <code>08f3373</code> (SPEC.md Draft 7). Prompt: recheck all 61 growth counting fixtures against Draft 7 and journeys 37–38, resolve rows 45–53, 55 and 56 and late join-report dating, and propose new cases. Recorded verbatim; what Draft 8 applied is in <code>docs/requests/g0-status.md</code> section 3.2.</p>
+</blockquote>
+<h1 id="fixture-recheck-against-specmd-draft-7-08f3373">Fixture recheck against SPEC.md Draft 7 (<code>08f3373</code>)<a class="h-anchor" href="#fixture-recheck-against-specmd-draft-7-08f3373" aria-hidden="true" tabindex="-1">#</a></h1>
+<p><strong>Result.</strong> The fixture file cannot be frozen as it stands. Of the 61 rows:</p>
+<ul>
+<li><strong>32 stand as written:</strong> 1–15, 17, 20–22, 28, 30, 33–36, 39, 41–43, 54, 58, 59.</li>
+<li><strong>13 have a wrong or unfilled cell:</strong> 45–53 and 55 (U), 56 (U and Wd), 38 and 40 (cells left as &quot;as 28&quot;).</li>
+<li><strong>16 have correct columns but rest on an input, a clock or a record the text does not define:</strong> 16, 18, 19, 23–27, 29, 31, 32, 37, 44, 57, 60, 61.</li>
+</ul>
+<p>I propose a replacement Setup block, 36 replacement rows and 50 new rows (62–111). Journey 37 becomes rows 1–27 and 62–72; journey 38 becomes rows 28–61 and 73–111. Existing numbers do not move.</p>
+<p>The repository is untouched (<code>git status</code> clean). I recomputed every interval and sample size with scratch scripts outside the repo. Nothing was run against an implementation.</p>
+<p>Citations read &quot;SPEC:667&quot; for SPEC.md line 667. The paragraphs I cite most are 6.3 Counting (667), Open in the app (669, 671), the join report (673), 14.4 definitions (1256), the rate table (1260–1264), Not counted (1268–1275) and the decision rule (1289, 1291).</p>
+<p><strong>Decisions that are yours.</strong> Eleven places support two readings. Each is marked &quot;two readings&quot; below with my recommendation. The largest are the credential's epoch length (2.4), whether the credited card must be a carried one (row 74), and whether a join after a token's expiry is credited (row 73).</p>
+<hr>
+<h2 id="1-row-by-row-recheck">1. Row-by-row recheck<a class="h-anchor" href="#1-row-by-row-recheck" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Columns recomputed: FO, S, E, J, U, W, Wd, Kn, Kd. &quot;Also&quot; is the Also-expected cell.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Verdict</th>
+<th>Wrong or unsupported cell</th>
+<th>Decided by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>OK</td>
+<td></td>
+<td>SPEC:667 &quot;An HTTP request alone is never an open&quot;; 969</td>
+</tr>
+<tr>
+<td>2</td>
+<td>OK</td>
+<td></td>
+<td>667 &quot;visible and not prerendering&quot;; 1268</td>
+</tr>
+<tr>
+<td>3</td>
+<td>OK</td>
+<td></td>
+<td>667 &quot;reports nothing in a browser that declares automation&quot;. See the harness note in 4.2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>OK</td>
+<td></td>
+<td>667 &quot;Script-running scanners that declare nothing still count&quot;; 1277</td>
+</tr>
+<tr>
+<td>5</td>
+<td>OK</td>
+<td></td>
+<td>667 &quot;a path that runs no counting script … a linked member session counts nothing&quot;; 1269</td>
+</tr>
+<tr>
+<td>6</td>
+<td>OK</td>
+<td></td>
+<td>1277</td>
+</tr>
+<tr>
+<td>7</td>
+<td>OK</td>
+<td>Optional: say the third retry is answered</td>
+<td>667 request id</td>
+</tr>
+<tr>
+<td>8</td>
+<td>OK</td>
+<td></td>
+<td>1256 &quot;a second browser … counts again&quot;</td>
+</tr>
+<tr>
+<td>9</td>
+<td>OK</td>
+<td></td>
+<td>667 first sentence</td>
+</tr>
+<tr>
+<td>10</td>
+<td>OK</td>
+<td></td>
+<td>667 first sentence</td>
+</tr>
+<tr>
+<td>11</td>
+<td>OK</td>
+<td></td>
+<td>667 &quot;A card that reached the browser without a token&quot;</td>
+</tr>
+<tr>
+<td>12</td>
+<td>OK</td>
+<td></td>
+<td>1256</td>
+</tr>
+<tr>
+<td>13</td>
+<td>OK</td>
+<td>Optional: say B1's report on T5 is dropped</td>
+<td>1271, 1272</td>
+</tr>
+<tr>
+<td>14</td>
+<td>OK</td>
+<td>t0 is undefined here: the row has no qualifying open (Setup)</td>
+<td>667 member-open</td>
+</tr>
+<tr>
+<td>15</td>
+<td>OK</td>
+<td></td>
+<td>667 &quot;An event that arrives after its token was withdrawn&quot;</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Tidy</td>
+<td>Also: the unit of &quot;guest-card opens&quot; is undefined, and nothing says the save and guest card on TG send no counted report</td>
+<td>665 &quot;counted apart&quot;; 1275</td>
+</tr>
+<tr>
+<td>17</td>
+<td>OK</td>
+<td></td>
+<td>1260 &quot;both together count once&quot;</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Tidy</td>
+<td>Inputs: &quot;later&quot; has no time</td>
+<td>667 &quot;sent only within 7 days&quot;</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Columns OK</td>
+<td>Inputs: no clock named</td>
+<td>667 &quot;server's time at page load plus the page's monotonic clock&quot;; 1256</td>
+</tr>
+<tr>
+<td>20</td>
+<td>OK</td>
+<td></td>
+<td>1261; 663</td>
+</tr>
+<tr>
+<td>21</td>
+<td>OK</td>
+<td></td>
+<td>663 &quot;one copy per submission id&quot;</td>
+</tr>
+<tr>
+<td>22</td>
+<td>OK</td>
+<td>Optional: state the first open</td>
+<td>1261</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Unsupported</td>
+<td>Also (implied guest-card 0): 667 gives a condition for <code>engaged</code>, none for <code>guest-card</code></td>
+<td>667</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Tidy</td>
+<td>Inputs: &quot;keeps a guest card&quot; needs a field filled in, and times</td>
+<td>1261</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Unsupported</td>
+<td>E +1 needs &quot;with a field filled in&quot;; Also lacks guest-card +1</td>
+<td>1261; 663</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Columns OK</td>
+<td>Inputs: no clock named (two readings, 3.1)</td>
+<td>667; 1261</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Unsupported</td>
+<td>E blank and the implied share-back 0: 667 has no carry-over cut-off, only 1261's window cell has. Inputs do not say whose app or whether signup completes</td>
+<td>667; 1261</td>
+</tr>
+<tr>
+<td>28</td>
+<td>OK</td>
+<td></td>
+<td>673; 1262; 1264</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Columns OK</td>
+<td>Also: &quot;late carry-over +1&quot; is not a defined count</td>
+<td>673; 1256 &quot;credited or not&quot;</td>
+</tr>
+<tr>
+<td>30</td>
+<td>OK</td>
+<td></td>
+<td>671; 1264</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Columns OK</td>
+<td>Also is stale (finding 3); Inputs need &quot;with credit&quot;</td>
+<td>661 &quot;whether or not they use Save contact&quot;; 671</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Columns OK</td>
+<td>Inputs need &quot;with credit&quot; and a carry time</td>
+<td>671</td>
+</tr>
+<tr>
+<td>33</td>
+<td>OK</td>
+<td>Wording only (finding 7)</td>
+<td>1262</td>
+</tr>
+<tr>
+<td>34</td>
+<td>OK</td>
+<td>Wording only (finding 7)</td>
+<td>1256</td>
+</tr>
+<tr>
+<td>35</td>
+<td>OK</td>
+<td></td>
+<td>671 &quot;If the guest declines credit&quot;</td>
+</tr>
+<tr>
+<td>36</td>
+<td>OK</td>
+<td></td>
+<td>673; 1277</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Kn unsupported</td>
+<td>Kn +1 Bm cannot be checked: no INV-6 for Bm</td>
+<td>1264</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Cells unfilled</td>
+<td>&quot;as 28&quot; sits in FO; S to Kd are blank, which the header defines as no change</td>
+<td>fixtures:15</td>
+</tr>
+<tr>
+<td>39</td>
+<td>OK</td>
+<td></td>
+<td>673</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Cells unfilled</td>
+<td>As 38. Inputs must say the reinstall follows the report</td>
+<td>fixtures:15; 673</td>
+</tr>
+<tr>
+<td>41</td>
+<td>OK</td>
+<td>667 itself lacks the exception that 1274 states</td>
+<td>1274</td>
+</tr>
+<tr>
+<td>42</td>
+<td>OK</td>
+<td>Note: TG &quot;has a token&quot; under 671's letter; 673 and 1275 exclude it</td>
+<td>673; 1275</td>
+</tr>
+<tr>
+<td>43</td>
+<td>OK</td>
+<td></td>
+<td>673; 1256; 1271</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Columns OK</td>
+<td>Inputs: &quot;first launches&quot; is wrong, the app has run. Also: &quot;Recorded as late&quot; cannot be computed, the report carries no INV-6 date</td>
+<td>673</td>
+</tr>
+<tr>
+<td>45</td>
+<td>U wrong</td>
+<td>U blank, should be +1</td>
+<td>1256 &quot;the unseeded new members … less the join reports received&quot;</td>
+</tr>
+<tr>
+<td>46</td>
+<td>U wrong</td>
+<td>U +1</td>
+<td>1256</td>
+</tr>
+<tr>
+<td>47</td>
+<td>U wrong</td>
+<td>U +1</td>
+<td>1256</td>
+</tr>
+<tr>
+<td>48</td>
+<td>U wrong</td>
+<td>U +2. Inputs: no clock; &quot;transfers&quot; is not a defined event</td>
+<td>1256; 1263</td>
+</tr>
+<tr>
+<td>49</td>
+<td>U wrong</td>
+<td>U +1. W +1 follows from 665 and 1275 but not from 1263's parenthesis. Also lacks guest-card opens +1</td>
+<td>1256; 665; 1263</td>
+</tr>
+<tr>
+<td>50</td>
+<td>U wrong</td>
+<td>U +2</td>
+<td>1256</td>
+</tr>
+<tr>
+<td>51</td>
+<td>U wrong</td>
+<td>U +1</td>
+<td>1256</td>
+</tr>
+<tr>
+<td>52</td>
+<td>U wrong</td>
+<td>U +1</td>
+<td>1256</td>
+</tr>
+<tr>
+<td>53</td>
+<td>U wrong</td>
+<td>U +1</td>
+<td>1256</td>
+</tr>
+<tr>
+<td>54</td>
+<td>OK</td>
+<td></td>
+<td>1256 &quot;seeded&quot;; 1277</td>
+</tr>
+<tr>
+<td>55</td>
+<td>U wrong</td>
+<td>U +1. Also: &quot;Recorded as late&quot; has no basis and must not be per member</td>
+<td>1256; 1263; 1118</td>
+</tr>
+<tr>
+<td>56</td>
+<td>U, Wd wrong</td>
+<td>Z is a new member: Wd +1, and U +1 if unseeded with no report. Inputs give neither</td>
+<td>1256; 1263</td>
+</tr>
+<tr>
+<td>57</td>
+<td>Tidy</td>
+<td>&quot;Not reported&quot; for a save cohort under 7 d plus the lag follows 1289's &quot;met&quot; rule, not 175's report rule</td>
+<td>175; 1289</td>
+</tr>
+<tr>
+<td>58</td>
+<td>OK</td>
+<td>Optional: state the sharers, so the engagement cell's status is defined</td>
+<td>175</td>
+</tr>
+<tr>
+<td>59</td>
+<td>OK</td>
+<td></td>
+<td>175</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Unsupported</td>
+<td>Also: &quot;later events on A's tokens not counted&quot; is stated nowhere</td>
+<td>1122; 1274</td>
+</tr>
+<tr>
+<td>61</td>
+<td>Unsupported</td>
+<td>States a result with no mechanism. Rows 2–60 need A's tokens to count, yet 1271 excludes only test and staff tokens</td>
+<td>1271</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="2-resolutions">2. Resolutions<a class="h-anchor" href="#2-resolutions" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="21-replacement-setup-and-columns">2.1 Replacement Setup and Columns<a class="h-anchor" href="#21-replacement-setup-and-columns" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>This replaces lines 8–23 of the file. It carries the setup lines asked for in findings 5, 7, 13, 16 and 18, and the mechanism for row 61.</p>
+<pre tabindex="0"><code class="language-markdown">**Setup.**
+- Member A reached INV-6 at t0 − 10 days and member Bm at t0 − 20 days, each without a seat. Each one's first week has ended, and every first open of their tokens below falls inside all four of the owner's K windows. T4's first open in fixture 37, at t0 + 2 d, is 22 days after Bm's INV-6.
+- A's card C1 has tokens T1 (link) and T2 (email signature); A's card C2 has T3. Bm owns T4. These are tokens of signed cards whose binding a browser can confirm, with no expiry, unless the row says otherwise. Guest G publishes a guest card under TG.
+- Browsers B1 and B2 start with empty storage for the card host. They hold no linked session and no do-not-count flag, and declare no automation.
+- t0 is the server's receipt time of the first report in the row: a first open or, where there is none, a member-open or the row's first request. m0 is a new member N's INV-6 (last read-back, server time). N's signup starts at s0 &lt; m0.
+- N, N1, N2 and Z sign up without a seat, are not test or staff accounts, and share nothing in their first week, unless the row says otherwise.
+- **Joins.** N carries from B1. N's app sends its join report, and the collector receives it before N's membership week closes for join reports, unless the row says otherwise.
+- **First-week sharing.** Each N, N1 and N2 signed up directly, as in fixture 34: it carried no card and sends no join report, so it is unattributed and the row shows U +1 for it. Fixture 54's N is seeded and shows none. &quot;Another account&quot; is a member outside its own first week that is not a test or staff account.
+- **Installs.** &quot;Directly&quot; and &quot;from the store&quot; mean an install that did not start from **Open in the app**. Before G5 every such install comes through pre-release distribution (F3) and is counted exactly as a store install. Fixtures 33 and 34 run on pre-release builds until G5 and on the store builds at G5.
+- **Clocks.** Times written from t0, t0′ and m0 are the server's. A save or a kept guest card is timed by the page it happens on: the server's time at that page's load plus the page's monotonic clock, against the first-open time the server returned. A share-back is timed by the relay's acceptance. A transfer in an app is timed by the app's clock, corrected by its offset from server time at its last contact. Every window is half-open: an event exactly at its end is outside.
+- **Weeks.** A membership week runs from Monday 00:00:00 UTC to the next Monday 00:00:00 UTC, and a member belongs to the week of its INV-6. A week's join-report count closes 14 days after the week ends. Its first-week count closes 21 days after the week ends. A report received at or after a close is late.
+- **Counters.** Every row starts from empty counters, except that A and Bm are already counted in Wd and Kd for their own weeks and cohorts. Every account, token and browser in this file is marked synthetic and moves only a synthetic set of counters, which no partner report, sample or gate figure reads (fixture 61).
+- Journey 37 drives these rows through browsers that do not declare automation, apart from fixture 3. The page has no switch that turns that check off.
+
+**Columns.** Each column is the change to one count; blank means no change.
+- **FO**: first opens, the denominator of save and of engagement.
+- **S**: the save numerator.
+- **E**: the engagement numerator, which is also the denominator of join after engaging.
+- **J**: the numerator of join after engaging.
+- **U**: unattributed new members, counted by the membership week of INV-6 and reported beside the join rate. They do not change its outcome (14.4).
+- **W, Wd**: first-week sharing numerator and denominator.
+- **Kn**: K's numerator, credited to the cohort of the token's owner, at every age unless the row says otherwise.
+- **Kd**: K's denominator, the new member's own cohort.
+- **Also expected** names counts outside the columns. Per share and first-open date: member-open, share-back, guest-card. Per published copy: guest-card opens. Per membership week only, never per share or per member: join after day 30, received not credited, late join report, late first-week report.
+</code></pre>
+<h3 id="22-unattributed-new-members-in-rows-4553-and-55">2.2 Unattributed new members in rows 45–53 and 55<a class="h-anchor" href="#22-unattributed-new-members-in-rows-4553-and-55" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The setup line is the <strong>First-week sharing</strong> bullet above. It makes every N in that section unseeded with no join report, so U = 1 per member by SPEC:1256. Row 54 is unchanged.</p>
+<pre tabindex="0"><code class="language-markdown">| 45 | Link route, no report | N's token TN first-opened in B1 at m0 + 2 d; N's app is not opened again | +1 | | | | +1 | +1 | +1 | | +1 N | The server checks TN at m0 + 7 d; no app report is needed |
+| 46 | Member-app open | Bm's app opens TN at m0 + 1 d | | | | | +1 | +1 | +1 | | +1 N | member-open +1; no first open |
+| 47 | NFC session | N completes an NFC session with another account's device at m0 + 3 d | | | | | +1 | +1 | +1 | | +1 N | |
+| 48 | Window edges, in the app | N1 completes an NFC session with another account's device at its m0 + 7 d − 1 s, and N2 at exactly its m0 + 7 d. Each time is the app's clock corrected by its offset from server time at its last contact. Both apps are offline then and report on reconnecting | | | | | +2 | +1 | +2 | | +2 | Only N1 counts. Reconnecting creates no open |
+| 49 | Share made as a draft | At s0 + 1 min N, still a draft, publishes an unsigned card under TD; B1 opens TD at s0 + 2 min; N reaches INV-6 at m0, and its app names TD as published while a draft | | | | | +1 | +1 | +1 | | +1 N | guest-card opens +1 (TD), which is what the server's check at m0 + 7 d finds. TD changes no web-card rate |
+| 50 | Rich transfer | At m0 + 2 d N1's rich offline transfer is acknowledged by the receiving app of another account; N2's is one-way Petal with no return leg | | | | | +2 | +1 | +2 | | +2 | Only N1 counts |
+| 51 | Own device | N's NFC session and acknowledged rich transfer go only to N's second device | | | | | +1 | | +1 | | +1 N | |
+| 52 | Two routes, two devices | TN first-opened in B1 at m0 + 1 d; NFC session with another account's device at m0 + 2 d; both of N's devices report | +1 | | | | +1 | +1 | +1 | | +1 N | Counted once |
+| 53 | Offline QR only | N shows only a signed offline QR and a vCard QR | | | | | +1 | | +1 | | +1 N | Neither leaves a record (6.4) |
+| 55 | First-week report after the close | N's only share is an NFC session with another account's device at m0 + 2 d. N's app is next opened, and reports, at or after the close of N's membership week's first-week count | | | | | +1 | | +1 | | +1 N | late first-week report +1 for that week, pooled. N's per-member result is already deleted and none is made. W is not revised |
+</code></pre>
+<h3 id="23-row-56">2.3 Row 56<a class="h-anchor" href="#23-row-56" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Z is in A's cohort, so Z joined without a seat in A's month. Z is therefore unseeded, and with no join report Z is unattributed.</p>
+<pre tabindex="0"><code class="language-markdown">| 56 | Member with no credit | Member Z reaches INV-6 in the same UTC month as A, without a seat, signing up directly as in fixture 34. Z shares nothing in its first week, and no join is ever credited to a token of Z | | | | | +1 | | +1 | | +1 | Kd is A's cohort. K = credits ÷ every member, Z included: with fixture 28 loaded and only A and Z in the cohort, K at age 30 is 1 ÷ 2, not 1 ÷ 1 |
+</code></pre>
+<p>For journey 38's hand check I suggest one calendar anchor in the load: t0 = 2027-03-15T12:00:00Z, a Monday. That puts A's INV-6 on 2027-03-05 and Bm's on 2027-02-23, in different entry months, and N of fixture 28 on 2027-04-14.</p>
+<h3 id="24-finding-16-dating-a-join-report">2.4 Finding 16: dating a join report<a class="h-anchor" href="#24-finding-16-dating-a-join-report" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>The minimum mechanism.</strong> The report gains no field. YUNA rotates the key that issues the blind credential once per membership week, and the collector learns from the key which week the sender reached INV-6 in. (In RFC 9578 the token carries its issuing key's id. I am citing that from memory, not from a re-read.)</p>
+<ol>
+<li><strong>Issuing.</strong> Every unseeded new member reaching INV-6 in a week gets a credential under that week's key.</li>
+<li><strong>Before the week's close</strong>, 14 days after the week ends: the collector spends the credential and adds one to &quot;reports received&quot; for that week. If the token resolves to a creditable share and the report says &quot;within 30 days&quot;, the credit is queued for the weekly application. Otherwise it adds one to &quot;join after day 30&quot; or &quot;received, not credited&quot;.</li>
+<li><strong>At or after the close:</strong> the collector spends the credential, adds one to &quot;late join report&quot; for that week, and discards the token, date and flags unresolved. Nothing is credited and nothing is kept per share.</li>
+<li><strong>U for a week</strong> is its unseeded new members less its reports received. It is final at the close.</li>
+<li><strong>Kept:</strong> per membership week, four pooled counts and the set of spent credentials, which cannot be linked to members. Nothing per member.</li>
+</ol>
+<p><strong>A late first-week report</strong> arrives as the member. The server already holds that account's INV-6, so it knows the week and that the week's first-week count has closed. It adds one to &quot;late first-week report&quot; for that week, answers &quot;closed&quot; so the app stops, and writes nothing against the account. A request id kept 24 hours drops retries, as in SPEC:667.</p>
+<p><strong>Why a week, and the alternatives.</strong> The week is the unit SPEC:1263 already uses.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>Epoch</th>
+<th>Late rule the server can apply</th>
+<th>Added to 14.4's maturity</th>
+<th>Sender narrowed to the unseeded new members of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UTC date</td>
+<td>Received on or after date + 15 d</td>
+<td>At most 1 day</td>
+<td>One UTC date</td>
+</tr>
+<tr>
+<td><strong>Membership week (recommended)</strong></td>
+<td>Received at or after week end + 14 d; members get 14 to 21 days</td>
+<td>Up to 7 days for the join rate and K</td>
+<td>One week; the text now says about two</td>
+</tr>
+<tr>
+<td>UTC month</td>
+<td>Received at or after month end + 14 d</td>
+<td>Up to 31 days</td>
+<td>One month; matches section 15's unit</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>By my arithmetic the partner sample yields about three credited joins a week at the hypotheses (3,620 first opens × 2.5% over 27 weeks or more). A daily epoch would therefore usually identify the sender outright.</p>
+<p><strong>Two readings on the boundary.</strong> SPEC:673 says &quot;more than 14 days&quot;, so a report exactly at the limit is on time. SPEC:1256 makes windows half-open. I recommend half-open, &quot;at or after the close is late&quot;, and rows 85 and 92 follow it.</p>
+<p><strong>What 12.2's first exposure must then say.</strong> Its present &quot;about two weeks&quot; becomes false. Proposed sense:</p>
+<blockquote>
+<p>A join report carries no account. But the ingress observes its source address while delivering it; its credential shows the membership week in which the sender reached INV-6, which the server needs to count unattributed members by week and to recognise a late report; and the server knows when each new member reached INV-6. The server can therefore narrow the sender to the unseeded new members of that one week. In a week with one unseeded new member it knows which member sent the report and which share it names. A report that arrives early in its week narrows the sender further at the ingress. For each membership week the collector keeps only pooled counts: reports received, joins after day 30, reports received and not credited, and late reports.</p>
+</blockquote>
+<p>12.2's table needs those per-week counts and &quot;late first-week reports&quot; as a row. Its second exposure should add that after the close only the week's pooled counts remain, and that in a week with one new member they describe that member.</p>
+<p><strong>Rows this changes.</strong></p>
+<ul>
+<li>44 and 55: replacements in 2.5 and 2.2.</li>
+<li>29: its count is kept by membership week (2.5).</li>
+<li>57: maturity is stated by closes (3.1).</li>
+<li>Every row with U (33–35, 42, 45–53, 55, 56): U is counted by membership week; no cell changes beyond 2.2 and 2.3.</li>
+<li>New rows 84, 85, 87, 92, 96 and 97 pin the boundaries.</li>
+</ul>
+<p><strong>Text that follows, for Codex.</strong></p>
+<ul>
+<li>SPEC:673: the lag sentence.</li>
+<li>SPEC:1256: the definitions of the report lag and of unattributed members.</li>
+<li>SPEC:1264 and 1289: &quot;plus the report lag&quot; becomes &quot;once the join-report count has closed for every membership week in which one of its windows ends&quot;.</li>
+<li>SPEC:1380: unattributed members &quot;by UTC month&quot; cannot be exact from weekly epochs. Use the week, or sum the weeks that end in the month.</li>
+<li>Appendix B: the join-reports row.</li>
+</ul>
+<h3 id="25-finding-4-the-three-late-records">2.5 Finding 4: the three &quot;late&quot; records<a class="h-anchor" href="#25-finding-4-the-three-late-records" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>All three are pooled by membership week. None is per share, and none is per member.</p>
+<ul>
+<li><strong>Row 29.</strong> Call it <strong>join after day 30</strong>. It is a report received in time whose &quot;within 30 days&quot; flag is false. It is not &quot;late&quot;, which should mean only &quot;after a close&quot;. Nothing uses it per share: J and K exclude it, and U needs only the week's total. Two readings: SPEC:1264's &quot;counting a credit when … its join less than 30 days after&quot; can be read as a per-share credit that K filters. I recommend not crediting it, so 12.2's per-share list stays &quot;credited joins&quot;.</li>
+<li><strong>Row 44.</strong> <strong>Late join report.</strong> The token is never resolved, so it cannot be per share.</li>
+<li><strong>Row 55.</strong> <strong>Late first-week report.</strong> There is no share, and SPEC:1118 forbids keeping it per member.</li>
+</ul>
+<pre tabindex="0"><code class="language-markdown">| 29 | Engaged join, exactly at day 30 | As 28, but a delayed last read-back sets m0 = t0 + 30 d | +1 | | +1 | | | | +1 | | +1 N | Report says &quot;not within 30 days&quot;. It is received in time, so N is not unattributed, and it is credited to no share: join after day 30 +1, by N's membership week. It is not a late report |
+| 44 | Late join report | As 28, but N's app is not opened again until N's membership week has closed for join reports; the collector receives the report at or after that close | +1 | | +1 | | +1 | | +1 | | +1 N | The credential verifies under a closed week's key and is spent: late join report +1 for that week. The token is not resolved, nothing is credited, and nothing is kept per share or per member |
+</code></pre>
+<h3 id="26-finding-5-row-37">2.6 Finding 5: row 37<a class="h-anchor" href="#26-finding-5-row-37" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The setup line is the first bullet of 2.1: Bm reached INV-6 at t0 − 20 days, without a seat.</p>
+<pre tabindex="0"><code class="language-markdown">| 37 | Two possible sources | B1 first-opens T1 (A) at t0 without engaging; first-opens T4 (Bm) at t0 + 2 d and shares back 10 min later; N carries both cards with credit; m0 = t0 + 12 d | +2 | | +1 | +1 | | | +1 | +1 Bm | +1 N | Credit to T4 under 6.3's rule: the earliest-opened card B1 engaged with. None to A. Report: T4, its first-open date, engaged, within 30 days. T4's first open is 22 days after Bm's INV-6, so the credit counts in Bm's K at every age. share-back +1 (T4) |
+</code></pre>
+<h3 id="27-findings-3-and-7">2.7 Findings 3 and 7<a class="h-anchor" href="#27-findings-3-and-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<pre tabindex="0"><code class="language-markdown">| 31 | Join after only opening | B1 only opened T1, with no save and no engagement; N carries C1 with credit; m0 = t0 + 10 d | +1 | | | | | | +1 | +1 A | +1 N | C1 is in the collection without **Save contact** (6.3), and it is the earliest-opened carried card with a token, so 6.3's selection rule credits T1. Report: T1, not engaged, within 30 days |
+| 33 | Engaged, direct signup, no carry-over | Fixture 24; N installs without **Open in the app** (from the store; before G5, through pre-release distribution, F3) and signs up | +1 | | +1 | | +1 | | +1 | | +1 N | No report; N's credential is never spent. share-back +1, guest-card +1 |
+| 34 | Direct signup, no web card | N installs from the store (before G5, through pre-release distribution, F3) and signs up; no browser holds a card | | | | | +1 | | +1 | | +1 N | No report |
+</code></pre>
+<p>The freeze should state three things: a pre-release install is counted exactly as a store install; fixtures 33 and 34 run on pre-release builds until G5 and on store builds at G5; and the evidence record marks every join figure collected before G5 as measured through pre-release distribution (16.2, F3).</p>
+<hr>
+<h2 id="3-findings-17-and-18">3. Findings 17 and 18<a class="h-anchor" href="#3-findings-17-and-18" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="31-corrected-rows-and-the-rule-each-depends-on">3.1 Corrected rows and the rule each depends on<a class="h-anchor" href="#31-corrected-rows-and-the-rule-each-depends-on" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 3">
+<table>
+<thead>
+<tr>
+<th>Rows</th>
+<th>One-sentence rule</th>
+<th>Status in Draft 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23, 25</td>
+<td>6.3: &quot;<code>guest-card</code> is sent when the guest keeps a guest card with at least one field filled in; opening Card Studio, or keeping an empty card, sends nothing.&quot;</td>
+<td>Missing. <strong>Two readings.</strong> If <code>guest-card</code> covers any kept card, row 23's B2 shows guest-card +1 with E blank. I recommend one condition for both reports</td>
+</tr>
+<tr>
+<td>27</td>
+<td>6.3: &quot;From the first tap on the hand-off link with a card selected, the page sends no <code>share-back</code>, <code>guest-card</code> or <code>engaged</code> for that card, and every retry carries its engagement state at that tap.&quot;</td>
+<td>Missing. <strong>Two readings.</strong> Dropping the cut-off from SPEC:1261 gives E +1 and share-back +1. I recommend the tap rule: the browser can observe a tap, not an import, and J can then never exceed E</td>
+</tr>
+<tr>
+<td>49</td>
+<td>14.4 numerator: &quot;an open of one of their tokens was counted: a first open, a member-open report from another member's app, or an open of a card they published while a draft.&quot;</td>
+<td>SPEC:1263 omits the third; 665 and 1275 state it</td>
+</tr>
+<tr>
+<td>60, 89</td>
+<td>12.3: &quot;Deleting an account withdraws all its tokens; an event or a join report that arrives afterwards is not counted or credited on them, whatever its first-open date.&quot;</td>
+<td>Missing. SPEC:1274's withdrawal exception cannot apply: nothing remains to credit</td>
+</tr>
+<tr>
+<td>16, 42, 77</td>
+<td>6.3: &quot;An open of a published guest card is counted once per browser for each published copy; no other report on it is counted, and its token is never credited.&quot;</td>
+<td>SPEC:665 says only &quot;counted apart&quot;; SPEC:671's &quot;has a token&quot; would admit TG</td>
+</tr>
+<tr>
+<td>57</td>
+<td>2.6: &quot;A period is reported, and counts toward a sample, only after every window in it has ended plus the report lag.&quot;</td>
+<td>SPEC:175 waits for windows only; 1289 adds the lag for samples</td>
+</tr>
+<tr>
+<td>61</td>
+<td>14.4: &quot;Fixtures run with accounts marked synthetic, whose events move a separate set of counters that no partner report, sample or gate figure reads.&quot;</td>
+<td>Missing. It is needed because G5 reruns journeys 32–38 on the release build</td>
+</tr>
+<tr>
+<td>26, 70</td>
+<td>6.3: &quot;The relay returns its acceptance time, and the page sends <code>share-back</code> and <code>engaged</code> only if that time is less than 7 days after the first-open time the server returned.&quot;</td>
+<td><strong>Two readings.</strong> SPEC:667 names the page's clock for every report; 1261 anchors engagement on the relay's acceptance. I recommend the relay's time, since both ends are then server times</td>
+</tr>
+<tr>
+<td>19, 48</td>
+<td>No new rule. SPEC:667 names the page clock; SPEC:1256 names the corrected device clock</td>
+<td>In the text; the rows now say so</td>
+</tr>
+<tr>
+<td>18, 24, 32, 38, 40</td>
+<td>No rule; the inputs are made exact</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre tabindex="0"><code class="language-markdown">| 16 | Guest card's own token | B2 opens TG, saves it, and keeps a guest card made from it with a name filled in | | | | | | | | | | guest-card opens +1 (TG), counted apart, once per browser for each published copy. No `save`, `guest-card` or `engaged` is counted for TG |
+| 18 | Save on a second token | B1 first-opens T1 at t0; at t0 + 1 d it opens T2 (also C1) and saves from T2's page | +1 | +1 | | | | | | | | The `save` carries T1 and T1's first-open date; T2 gets nothing |
+| 19 | Save at the window's edge | B1 first-opens T1 at t0 and saves at t0 + 7 d − 1 s. B2 first-opens T1 at t0′ and saves at exactly t0′ + 7 d. Each save is timed by the page it happens on: the server's time at that page's load plus the page's monotonic clock, against the first-open time the server returned. B2's device clock is a day slow | +2 | +1 | | | | | | | | B1 sends `save`; B2 sends none. The device's own clock changes neither result |
+| 23 | Empty or abandoned guest card | B1 first-opens T1, opens Card Studio with **Make one like this** and leaves without keeping a card. B2 first-opens T1 and keeps a guest card with no field filled in | +2 | | | | | | | | | Neither sends `guest-card` or `engaged`: guest-card 0 |
+| 24 | Share-back and guest card | B1 first-opens T1; the relay accepts its share-back at t0 + 10 min; at t0 + 20 min B1 keeps a guest card with a name filled in | +1 | | +1 | | | | | | | share-back +1, guest-card +1, and one `engaged`, sent with the share-back |
+| 25 | Level 1 card | B1 first-opens T1 while the binding cannot be confirmed against the network, so the card shows at level 1 and share-back is refused; at t0 + 5 min B1 keeps a guest card with a name filled in | +1 | | +1 | | | | | | | share-back 0, guest-card +1, one `engaged` |
+| 26 | Engagement too late | B1 first-opens T1 at t0; the relay accepts B1's share-back at exactly t0 + 7 d, by the relay's clock, and returns that time to the page | +1 | | | | | | | | | The sealed share-back is delivered to A. The page sends no `share-back` and no `engaged`: share-back 0 |
+| 27 | Engagement after hand-off | B1 first-opens T1; at t0 + 1 d the guest taps **Open in the app** with C1 selected, and no signup completes in this row; at t0 + 2 d B1 shares back from T1's page and the relay accepts it | +1 | | | | | | | | | The sealed share-back is delivered to A. From the tap on, the page sends no `share-back`, `guest-card` or `engaged` for C1: share-back 0. A retry of the hand-off carries &quot;not engaged&quot; |
+| 32 | Join after late engagement | Fixture 26; N carries C1 with credit at t0 + 8 d; m0 = t0 + 10 d | +1 | | | | | | +1 | +1 A | +1 N | Report: T1, not engaged, within 30 days. Not a join after engaging; share-back 0 |
+| 38 | Join report retried | As 28; the app sends the report twice with the one credential | +1 | | +1 | +1 | | | +1 | +1 A | +1 N | The second is refused as spent. One credit, and the week's reports-received count moves once |
+| 39 | Forged join report | A report naming T1 with no credential, with an invalid one, and with one already spent | | | | | | | | | | Each is refused. Nothing is credited, and no week's reports-received count moves |
+| 40 | Interrupted carry-over, reinstall | As 28, with the hand-off interrupted and resumed before signup. After the join report has been sent, N deletes the app, reinstalls it and restores the same account | +1 | | +1 | +1 | | | +1 | +1 A | +1 N | One import and one report. The reinstall is given no credential, sends no report and adds no member |
+| 42 | Guest card carried | B2 opened TG and holds no other card; N carries it with credit and joins | | | | | +1 | | +1 | | +1 N | guest-card opens +1 (TG). No report: the only carried card is a guest card, and its token is never credited |
+| 57 | Cohort too young | (a) K at age 30, asked for before the join-report count has closed for the membership week that contains the instant 60 days after the INV-6 of the cohort's youngest member. (b) A save or an engagement cohort, less than 7 d + 14 d after its last first open. (c) A join cohort, before the join-report count has closed for the membership week in which its last 30-day window ends | | | | | | | | | | Not reported, and not counted toward a met sample. Fixture 96 pins (a) to the second |
+| 58 | Zero denominator | A first-open month with FO = 25 from 6 sharing members and E = 0 | | | | | | | | | | Engagement is shown as 0 of 25. Join after engaging is undefined for the month in the evidence record, not 0%, and the report withholds that cell |
+| 60 | Account deleted | B1 first-opens T1 at t0. A deletes their account at t0 + 2 d. At t0 + 3 d B1 saves from its collection and B2 opens T1. Run once with the period holding t0 already published, and once not | +1 | | | | | | | | | The pooled first open stays, and every published figure is unchanged. A stays in Wd and Kd. A's per-share counters are gone. Deletion withdraws every token of A: B1's `save` is not counted, and B2 gets no card and no first open |
+| 61 | Synthetic data stays out | Every row of this file, run on the instance that holds a partner sample, between two snapshots of the partner counters | | | | | | | | | | No pooled count, per-share count, sample size, cluster or report of the partner set differs between the snapshots |
+</code></pre>
+<p>Rows 7, 13 and 22 need only the optional wording in section 1.</p>
+<h3 id="32-new-rows-62111">3.2 New rows 62–111<a class="h-anchor" href="#32-new-rows-62111" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Rows that answer finding 18: 62–64, 70–76, 84, 85, 90–92, 95, 96 and 99–105. The rest are the new cases of section 4. Each is placed in the file section named in its group header.</p>
+<pre tabindex="0"><code class="language-markdown">| | **Opening and exclusions** (continued) | | | | | | | | | | | |
+| 62 | Expired token, opened after expiry | T1 is given an expiry x. B1 opens `/s/T1` after x | | | | | | | | | | The page shows that the share has expired. No first open; B1 keeps no flag |
+| 63 | Expired token, event after expiry | B1 first-opens T1 at t0; T1 expires at t0 + 2 d; B1 saves from its collection at t0 + 3 d | +1 | | | | | | | | | The `save` is not counted; the first open stays |
+| 64 | Another member's linked session | T1 is opened in a browser that holds Bm's linked session. The session ends, and the same browser opens T1 again | +1 | | | | | | | | | While the session is linked: no first open, no member-open and no flag. The open after it ended is a first open |
+| 65 | Member-app open, once per card | Bm's app opens T1 twice, then T2 (both C1) | | | | | | | | | | member-open +1, on T1; no rate changes |
+| 66 | UTC date of the first open | B1 first-opens T1 at 23:59:59 UTC on date D. B2 first-opens T1 at 00:00:00 UTC on D + 1. B1 saves at 00:10 UTC on D + 1. Both devices are set to JST | +2 | +1 | | | | | | | | One first open in D's cohort and one in D + 1's. B1's `save` carries D and counts in D's cohort |
+| 67 | First-open reply lost, then reload | B1 opens T1. The report reaches the server and its reply is lost. B1 reloads twice within 24 h; each reload resends with the stored request id, and the last reply arrives | +1 | | | | | | | | | The first-open time B1 keeps is the first receipt's |
+| 68 | Event report with no first open, or stale | (a) A `save` and an `engaged` arrive naming T1 and a date on which T1 has no counted first open. (b) B1 first-opens T1 on date D and saves at t0 + 1 h; a second `save` with a new request id follows, and an `engaged` arrives on D + 9 | +1 | +1 | | | | | | | | (a) Nothing is counted. (b) The second `save` and the stale `engaged` are not counted |
+| 69 | Card removed, then reopened | B1 first-opens T1, removes C1 from its collection, and opens T1 again | +1 | | | | | | | | | The second open is not a first open: C1's flag outlives the removal. Its token and first-open time went with the card, so C1 cannot be chosen for credit |
+| | **Engagement** (continued) | | | | | | | | | | | |
+| 70 | Engagement at the window's inner edge | B1 first-opens T1 at t0; the relay accepts its share-back at t0 + 7 d − 1 s, by the relay's clock. B2 first-opens T1 at t0′ and keeps a guest card with a name filled in at exactly t0′ + 7 d, by the page's clock | +2 | | +1 | | | | | | | B1: share-back +1 and one `engaged`. B2: no `guest-card` and no `engaged` |
+| 71 | Browser already holding a guest card | Fixture 22; at t0 + 1 d B1 first-opens T3 (C2) and does nothing more | +2 | | +1 | | | | | | | guest-card +1, for C1 only. The guest card B1 already holds engages nothing for C2 |
+| 72 | Guest card remade from a second card | As 71; then B1 uses **Make one like this** on T3's page and keeps the result, with the name carried over from the guest card it held | +2 | | +2 | | | | | | | guest-card +2, one for each card; B1 still holds one guest card |
+| | **Joins** (continued) | | | | | | | | | | | |
+| 73 | Join after expiry | Fixture 24; T1 expires at t0 + 3 d; N carries C1 with credit at t0 + 9 d; m0 = t0 + 10 d | +1 | | +1 | +1 | | | +1 | +1 A | +1 N | Credited, because the first-open date is on or before the expiry, as fixture 41 for a withdrawal |
+| 74 | Some cards carried | B1 first-opens T1 (A) at t0 and shares back at t0 + 10 min; first-opens T4 (Bm) at t0 + 2 d without engaging. N carries only Bm's card, with credit; m0 = t0 + 12 d | +2 | | +1 | | | | +1 | +1 Bm | +1 N | Credit to T4, the earliest-opened carried card with a token. Report: T4, not engaged, within 30 days. A's engaged first open stays in E and gets no join. share-back +1 (T1) |
+| 75 | No card carried | Fixture 24; N opens **Open in the app**, selects no card and keeps the credit, then installs and signs up; m0 = t0 + 10 d | +1 | | +1 | | +1 | | +1 | | +1 N | No import, so no credit and no report |
+| 76 | Only the guest's own guest card carried | Fixture 24; N carries only the guest card B1 kept, with credit; m0 = t0 + 10 d | +1 | | +1 | | +1 | | +1 | | +1 N | The guest card arrives in the app. No report: the only carried card is a guest card |
+| 77 | Guest card's token opened first | B1 opens TG, then a day later first-opens T1 at t0 without engaging. N carries both with credit; m0 = t0 + 10 d | +1 | | | | | | +1 | +1 A | +1 N | guest-card opens +1 (TG). Credit to T1: a guest card's token is never credited, although it was opened earlier |
+| 78 | Selection after a late engagement | B1 first-opens T1 (A) at t0, and the relay accepts its share-back at exactly t0 + 7 d. B1 first-opens T4 (Bm) at t0 + 1 d and shares back 10 min later. N carries both with credit at t0 + 8 d; m0 = t0 + 10 d | +2 | | +1 | +1 | | | +1 | +1 Bm | +1 N | Credit to T4. T1 was opened first, but B1 did not engage with it within 7 days (fixture 26). share-back +1 (T4) |
+| 79 | Import after INV-6, first open before it | Fixture 24; N installs and signs up without **Open in the app**, m0 = t0 + 5 d; at m0 + 1 h N returns to B1 and carries C1 with credit | +1 | | +1 | +1 | | | +1 | +1 A | +1 N | The first open came before INV-6, and less than 30 days before it, so the report is sent and credited as in fixture 28 |
+| 80 | First open after INV-6 | N signs up as in fixture 34 at m0. At m0 + 1 d N first-opens T1 in B1 and shares back; at m0 + 2 d N carries C1 into the app with credit | +1 | | +1 | | +1 | | +1 | | +1 N | No report: N was a member before the first open. N's credential stays unspent. share-back +1 |
+| 81 | Two browsers, one person | Fixture 24 in B1, and again in B2. N carries C1 from B1 with credit, m0 = t0 + 10 d. After the join report is sent, N carries C1 from B2 with credit | +2 | | +2 | +1 | | | +1 | +1 A | +1 N | Two engaged first opens and one join. The second import sends nothing: N has no credential left. share-back +2, guest-card +2 |
+| 82 | Channel of the credited token | As 31, but B1's first open is of T2, the email-signature token | +1 | | | | | | +1 | +1 A | +1 N | Credit to T2. In K's cut by channel it falls under email signature, and link gets none |
+| 83 | Credit to a seat member's token | Member S joined through a Teams seat at t0 − 10 d and owns T7. B1 first-opens T7 at t0 without engaging; N, who has no seat, carries it with credit; m0 = t0 + 10 d | +1 | | | | | | +1 | +1 S | +1 N | The credit counts in K for S's cohort, which is its month × Teams seat. A seat stops the joiner being a credit, not the owner earning one |
+| 84 | Report lag, just inside | As 28; N's app is next opened so that the collector receives the report 1 s before N's membership week closes for join reports | +1 | | +1 | +1 | | | +1 | +1 A | +1 N | Credited |
+| 85 | Report lag, at the close | As 28; the collector receives the report exactly at that close | +1 | | +1 | | +1 | | +1 | | +1 N | late join report +1; not credited, as fixture 44 |
+| 86 | Reinstall before the report is sent | As 28, but N deletes the app at m0 + 1 h, before the report's random time, then reinstalls and restores the account at m0 + 2 d | +1 | | +1 | | +1 | | +1 | | +1 N | The pending credit and the credential were only in the deleted app. No report; no member is added |
+| 87 | Two joiners in one week | N1 as 28 and N2 as 34, reaching INV-6 in the same membership week | +1 | | +1 | +1 | +1 | | +2 | +1 A | +2 | U = 2 unseeded new members − 1 report received. Nothing records which of the two is unattributed |
+| 88 | Credited token of a staff account | B1 first-opens T5, owned by a staff account, and shares back. N, who is not staff, carries that card with credit; m0 = t0 + 10 d | | | | | | | +1 | | +1 N | The report is received and credited to nothing: received, not credited +1. N is not unattributed |
+| 89 | Join report after the owner's deletion | Fixture 24; A deletes their account at t0 + 3 d; N carries C1 with credit; m0 = t0 + 10 d | +1 | | +1 | | | | +1 | | +1 N | T1 no longer resolves: received, not credited +1. N is not unattributed. The first open and the engagement were counted before the deletion and stay |
+| | **First-week sharing** (continued) | | | | | | | | | | | |
+| 90 | Another member's linked session | TN is opened at m0 + 1 d in a browser that holds Bm's linked session | | | | | +1 | | +1 | | +1 N | No first open and no member-open. First-week sharing reads low here |
+| 91 | Link-route window edges | N1's token is first-opened in B1, and the server receives the report at N1's m0 + 7 d − 1 s. N2's token is first-opened in B2, received at exactly N2's m0 + 7 d | +2 | | | | +2 | +1 | +2 | | +2 | Only N1 counts in W; both first opens count in FO. The clock is the server's |
+| 92 | First-week report just before the close | As 55, but the server receives the report 1 s before the close | | | | | +1 | +1 | +1 | | +1 N | Counted. The per-member result is deleted at the close, 1 s later |
+| 93 | Owner's own browser | N opens TN at m0 + 1 d in a browser with no linked session | +1 | | | | +1 | +1 | +1 | | +1 N | Known leak: first-week sharing reads high |
+| 94 | Two new members exchange | N1 and N2 complete an NFC session with each other, each inside its own window | | | | | +2 | +2 | +2 | | +2 | Each counts once |
+| | **Cohorts and reports** (continued) | | | | | | | | | | | |
+| 95 | K's age boundary | A's INV-6 is at 12:00 UTC on date D. B1 first-opens T1 at 23:59:59 UTC on D + 29, and B2 one second later, at 00:00:00 UTC on D + 30. N1 carries from B1 and N2 from B2, each with credit, each reaching INV-6 10 days after its first open | +2 | | | | | | +2 | +2 A | +2 | N1's credit counts in A's K at ages 30, 90, 180 and 365. N2's counts at 90, 180 and 365 only: age is the first-open date less the date of the owner's INV-6, and 30 is not less than 30 |
+| 96 | K's maturity boundary | K at age 30 for A's cohort is asked for 1 s before, and exactly at, the join-report close of the membership week that contains the instant 60 days after the INV-6 of the cohort's youngest member | | | | | | | | | | Not reported before the close; reported at it |
+| 97 | UTC boundaries of week and month | N1 reaches INV-6 at 2027-01-31T23:59:59Z, a Sunday, and N2 at 2027-02-01T00:00:00Z. Both sign up directly, on devices set to JST | | | | | +2 | | +2 | | +2 | N1: the membership week ending with 2027-01-31, and entry cohort 2027-01. N2: the week starting 2027-02-01, and cohort 2027-02 |
+| 98 | Small-cell boundaries | A cell of exactly 20 first opens from exactly 5 sharing members; one of 20 from 4; one of 19 from 5 | | | | | | | | | | The first is shown. The other two are withheld, with their complementary cells |
+| | **Decision rule** (synthetic samples loaded into the reporting job; thresholds as hypothesised) | | | | | | | | | | | |
+| 99 | Boundaries at the G3 sizes | d = 1 and at least 30 sharers. Save, 369 first opens: 167, 166, 130, 129 saves. Engagement, 385: 51, 50, 27, 26. Join after engaging, 289 engaged first opens: 87, 86, 58, 57. First-week sharing, 369 new members: 240, 239, 203, 202 | | | | | | | | | | In each set of four, in order: confirmed, undecided, undecided, miss |
+| 100 | Interval exactly at the threshold | Engagement: 15,625 first opens spread evenly over 125 sharers, so d is clamped at 1, with 1,636, 1,635, 1,489 and 1,488 engaged | | | | | | | | | | 1,636: the lower bound is exactly 10%; confirmed. 1,635: undecided. 1,489: the upper bound is exactly 10%, which is not below it; undecided. 1,488: miss |
+| 101 | 30-sharer floor | Save: 29 sharers, each with 13 first opens and 7 saves (203 of 377; interval 48.8% to 58.8%). Then 30 such sharers (210 of 390) | | | | | | | | | | 29 sharers: undecided, though the sample is met and the interval is wholly above 40%. 30 sharers: confirmed. First-week sharing has no such floor |
+| 102 | d clamped at 1 | Save: 41 sharers with 9 first opens each; 39 have 4 saves and 2 have 5 (166 of 369) | | | | | | | | | | The cluster-robust variance is about 0.02 of the binomial one. d = 1: effective size 369, interval 39.99% to 50.09%, undecided. With d = 0.02 it would be confirmed |
+| 103 | d above 1 | Save: 100 sharers with 10 first opens each; 48 have 7 saves and 52 have 2 (440 of 1,000) | | | | | | | | | | d ≈ 2.56; effective size ≈ 391, so the sample is met; interval about 39.2% to 49.0%: undecided. As 1,000 independent first opens it would be confirmed |
+| 104 | Sample not met: effective size | At the fixed G3 readout save has 40 sharers with 10 first opens each; 20 have 7 saves and 20 have 2 (180 of 400) | | | | | | | | | | d ≈ 2.59; effective size ≈ 154, below 369, though 400 first opens were collected. The job returns &quot;not met&quot; and no rate, interval or outcome. The rate is not confirmed, G3 stays open, and there is no undecided result for F7 |
+| 105 | Sample not met: immature | At the fixed readout the effective size is reached, but the last first open's window plus the report lag ends a day later | | | | | | | | | | Not met, as 104. Nothing is computed from the mature part |
+| 106 | Before the readout | An outcome is asked for the day before the fixed readout date, on a sample that is already met | | | | | | | | | | Refused: no rate is compared with its threshold before its readout |
+| 107 | Threshold changed at the baseline | In a synthetic F6 decision at the baseline, save moves from 40% to 35% | | | | | | | | | | The G3 sample is recomputed to 350 first opens; at d = 1 it confirms from 140 (40.00%) and is a miss up to 105 (30.00%). A threshold change entered at the G3 readout or at a retest is refused |
+| 108 | G3 units after the baseline | First opens dated on or before the date of the baseline sample's last first open are offered to the G3 sample. A G3 figure is asked for before the F6 decision is recorded | | | | | | | | | | Those first opens are left out of the G3 sample. No G3 figure is computed |
+| 109 | Retest after a miss | Save stands as a miss at the G3 readout. A remedy is recorded on date R. A retest sample of the G3 size, made only of first opens dated after R, is read out on a date fixed in advance: 150 saves of 369 at d = 1, which is undecided | | | | | | | | | | The retest is not a miss, so save no longer blocks G5. The record keeps the G3 miss, the remedy and the retest figures. The block stays if the retest is a miss, is not met at its date, or includes a first open dated on or before R. The threshold does not change |
+| 110 | Privacy journey failed | A sample is met and its interval is wholly above the threshold, but journey 5 or 35 failed on a build that collected part of it | | | | | | | | | | Not confirmed, and the gate stays open |
+| 111 | Account deleted during a sample | A sharer whose shares hold 13 of a sample's first opens deletes their account before the readout | | | | | | | | | | The 13 first opens and their events stay in the pooled counts. They stay in d and in the count of sharers as one cluster with no token or account, kept until the readout |
+</code></pre>
+<p><strong>Rules the finding-18 rows depend on.</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 4">
+<table>
+<thead>
+<tr>
+<th>Rows</th>
+<th>Rule</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>62, 63</td>
+<td>SPEC:667 &quot;after its token was withdrawn or expired is not counted&quot;</td>
+<td>In the text</td>
+</tr>
+<tr>
+<td>73</td>
+<td>14.4: &quot;except a join report whose first-open date is on or before the withdrawal or the expiry&quot;</td>
+<td><strong>Two readings.</strong> SPEC:1274 names withdrawal only. By its letter row 73 has J and Kn blank, with U still blank because the report is received. I recommend the extension: event editions expire by design (SPEC:835), so the letter would zero their later joins</td>
+</tr>
+<tr>
+<td>74–76</td>
+<td>6.3: &quot;The credited card is chosen among the cards carried.&quot;</td>
+<td><strong>Two readings.</strong> SPEC:671 can be read across the whole collection, which credits T1 in row 74 (J +1, Kn +1 A). I recommend &quot;carried&quot;: SPEC:673 already sends no report when &quot;the only carried card is a guest card&quot;, and the review that proposed the rule wrote &quot;carried card&quot;</td>
+</tr>
+<tr>
+<td>71, 72</td>
+<td>6.3: &quot;<code>guest-card</code> counts for the card from whose page the guest made and kept a guest card, whether its fields were typed then or carried from an earlier one.&quot;</td>
+<td><strong>Two readings</strong> for 72. If a browser's guest card counts once ever, E stays +1</td>
+</tr>
+<tr>
+<td>64, 90</td>
+<td>14.4: &quot;An open in any member's linked session counts nothing; an open in another member's app counts only as a member-open report.&quot;</td>
+<td>SPEC:667 and 895 decide it: the page learns only that a session exists, so it cannot tell the owner's from another member's. SPEC:1270 can be misread</td>
+</tr>
+<tr>
+<td>95</td>
+<td>14.4, K: &quot;its first-open date is fewer than <em>t</em> days after the date of the owner's INV-6&quot;</td>
+<td><strong>Two readings.</strong> SPEC:1264 reads as elapsed time, but the join report carries only the date. The date rule is never looser than the elapsed one, so K stays a lower bound</td>
+</tr>
+<tr>
+<td>84, 85, 92, 96</td>
+<td>The close rule of 2.4, with &quot;at or after&quot;</td>
+<td>Depends on 2.4</td>
+</tr>
+<tr>
+<td>99, 100</td>
+<td>14.4: &quot;The comparison is exact: confirmed when p̂ &gt; θ and (n ÷ d)(p̂ − θ)² ≥ 1.96² θ(1 − θ); a miss when p̂ &lt; θ and that product is greater.&quot;</td>
+<td>Missing. This is the Wilson rule without a square root. In floating point, 37,794 saves of 93,750 gives a lower bound of 0.3999999999999999 and would wrongly read as undecided</td>
+</tr>
+<tr>
+<td>101–103</td>
+<td>14.4: the estimator of d, stated as a formula</td>
+<td>Missing. I used v = [m ÷ (m − 1)] Σ(y − p̂n)² ÷ n² over the binomial variance. Rows 102–104 give the same outcome without the m ÷ (m − 1) factor (d ≈ 2.53 in 103 and 104)</td>
+</tr>
+<tr>
+<td>104–106</td>
+<td>14.4: &quot;At a readout whose sample is not met, the job reports only that; no rate is computed, and the next readout date is fixed in advance.&quot;</td>
+<td><strong>Two readings</strong> (finding 14). The other computes an outcome that can be a miss but never confirmed. I recommend no outcome: a figure from an unmet sample is an interim look</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="33-numbering-and-journey-ranges">3.3 Numbering and journey ranges<a class="h-anchor" href="#33-numbering-and-journey-ranges" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Existing rows keep their numbers, so every current reference stays valid.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 5">
+<table>
+<thead>
+<tr>
+<th>Journey</th>
+<th>Rows now</th>
+<th>Rows proposed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>37 (web card and counting endpoint)</td>
+<td>1–27</td>
+<td>1–27, 62–72</td>
+</tr>
+<tr>
+<td>38 (cohort report)</td>
+<td>28–61</td>
+<td>28–61, 73–111</td>
+</tr>
+<tr>
+<td>32</td>
+<td>20–21</td>
+<td>20–21, 70</td>
+</tr>
+<tr>
+<td>33</td>
+<td>28–44</td>
+<td>28–44, 73–89</td>
+</tr>
+<tr>
+<td>34</td>
+<td>45–55</td>
+<td>45–55, 90–94</td>
+</tr>
+<tr>
+<td>35</td>
+<td>58–60</td>
+<td>58–60, 98</td>
+</tr>
+<tr>
+<td>36</td>
+<td>16</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Journey 38's text should add the decision-rule outcomes of rows 99–111 to what is checked by hand. Row 27 now needs no app, so it stays in journey 37.</p>
+<hr>
+<h2 id="4-new-cases">4. New cases<a class="h-anchor" href="#4-new-cases" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="41-rows-already-numbered-in-32">4.1 Rows (already numbered in 3.2)<a class="h-anchor" href="#41-rows-already-numbered-in-32" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 6">
+<table>
+<thead>
+<tr>
+<th>Rows</th>
+<th>Case</th>
+<th>Why it matters</th>
+<th>Rule needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>79, 80</td>
+<td>Import before or after INV-6</td>
+<td>A guest can finish signup before returning to the browser. Without row 80's rule an existing member who carries a colleague's card is counted as that colleague's recruit</td>
+<td>&quot;The app sends a join report only for a card first opened before its INV-6.&quot; By SPEC:673's letter row 80 could send &quot;not within 30 days&quot;, which would wrongly make N attributed</td>
+</tr>
+<tr>
+<td>78</td>
+<td>Selection after a late engagement</td>
+<td>&quot;Engaged with&quot; in SPEC:671 has no window</td>
+<td>&quot;…the earliest-opened carried card for which this browser sent <code>engaged</code>&quot;</td>
+</tr>
+<tr>
+<td>77</td>
+<td>A guest card's token opened first</td>
+<td>SPEC:671's &quot;has a token&quot; admits TG</td>
+<td>See 3.1</td>
+</tr>
+<tr>
+<td>81</td>
+<td>Two browsers, one person</td>
+<td>Stated in SPEC:1262 and pinned nowhere</td>
+<td>None. Undefined still: two imports that both precede INV-6</td>
+</tr>
+<tr>
+<td>82, 83</td>
+<td>K's channel cut; credit to a seat member's token</td>
+<td>The setup defines T2's channel and no row uses it. Seat exclusion applies to the joiner, not the owner</td>
+<td>None</td>
+</tr>
+<tr>
+<td>86</td>
+<td>Reinstall before the report is sent</td>
+<td>Row 40 covers only the reinstall after it</td>
+<td>&quot;The pending credit and the credential are kept only in the app and are in no backup.&quot;</td>
+</tr>
+<tr>
+<td>87</td>
+<td>U is a difference</td>
+<td>Pins &quot;counted, not identified&quot;</td>
+<td>None</td>
+</tr>
+<tr>
+<td>88, 89</td>
+<td>Report received and credited to nothing</td>
+<td>SOLAMITSU-style staff programmes hand cards to many people; by SPEC:1256 &quot;credited or not&quot; these joiners are not unattributed</td>
+<td>Row 89 needs the deletion rule of 3.1</td>
+</tr>
+<tr>
+<td>65, 66, 97</td>
+<td>Member-open once per card; UTC dates, weeks and months</td>
+<td>SPEC:667 and 1256 state them; no row pins them. The membership week's start day is undefined</td>
+<td>&quot;A membership week starts on Monday 00:00 UTC.&quot;</td>
+</tr>
+<tr>
+<td>67</td>
+<td>Reply lost, then reload</td>
+<td>SPEC:667 does not say when the flag is set or whether the request id survives a reload</td>
+<td>&quot;The page stores a report's request id before sending and reuses it until a reply arrives.&quot;</td>
+</tr>
+<tr>
+<td>68</td>
+<td>Event report with no first open, or stale</td>
+<td>Reports are unauthenticated and the server knows only the first-open date</td>
+<td>&quot;An event report is counted only up to the first opens counted for that share and date, and only if received before the end of the eighth UTC date after the date it carries.&quot;</td>
+</tr>
+<tr>
+<td>69</td>
+<td>Card removed, then reopened</td>
+<td><strong>Two readings.</strong> If the flag goes with the card, FO +2</td>
+<td>&quot;Removing a card removes its token and first-open time and keeps its flag.&quot;</td>
+</tr>
+<tr>
+<td>93, 94</td>
+<td>Owner's own browser in the first week; two new members exchanging</td>
+<td>SPEC:1263 says the rate reads high for the first; no row pins either</td>
+<td>None</td>
+</tr>
+<tr>
+<td>98</td>
+<td>Small cells at exactly 20 and 5</td>
+<td>Row 59 tests only below the limits</td>
+<td>None</td>
+</tr>
+<tr>
+<td>106–110</td>
+<td>No early readout; threshold change only at the baseline; G3 units after the baseline; retest; privacy failure</td>
+<td>All are in SPEC:1291 and untested. Row 108 must work by date, since counters are per date. Row 109 follows your constraint that a retest that is not a miss lifts the block; its wording depends on Codex's text for finding 15</td>
+<td>Row 108: &quot;The G3 sample starts on the UTC date after the baseline's last unit.&quot;</td>
+</tr>
+<tr>
+<td>111</td>
+<td>Account deleted during a sample</td>
+<td>SPEC:1122 deletes per-share counters, so n no longer equals the sum over clusters, and d and the 30-sharer count are undefined</td>
+<td>One anonymous cluster total kept until the readout, or a stated exclusion. Your call</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Correction to one cell above: the staff programme in rows 88–89 is SORAMITSU's own (L4).</p>
+<h3 id="42-points-with-no-row">4.2 Points with no row<a class="h-anchor" href="#42-points-with-no-row" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li><strong>The automated harness trips fixture 3.</strong> WebDriver-based drivers set <code>navigator.webdriver</code>, so every other row of journey 37 would report nothing. The last Setup bullet covers it. A test switch in the page would be the bypass fixture 3 exists to exclude.</li>
+<li><strong>Share-back on an expired token.</strong> SPEC:663 disables share-back for a withdrawn token but does not list an expired one. Row 63 therefore tests only the save.</li>
+<li><strong>12.2's per-share list.</strong> J and its design effect need credited joins split by engaged or not, per share. SPEC:1114 says only &quot;credited joins&quot;.</li>
+<li><strong>Row 58.</strong> Showing engagement as 0 of 25 lets a reader derive the withheld join cell as 0 of 0. I think that is harmless, because it discloses nothing the engagement cell does not. SPEC:175's &quot;cannot be derived&quot; should say so, or both cells are withheld.</li>
+<li><strong>Row 7 past 24 hours.</strong> If no reply arrives within 24 hours the request id is gone, and a later open is counted again. That is a third small leak, bounded and unstated.</li>
+<li><strong>A member who deletes their account inside their first week.</strong> Whether they stay in Wd, and what happens to their per-member result, is undefined.</li>
+</ul>
+<hr>
+<h2 id="what-i-did-not-verify">What I did not verify<a class="h-anchor" href="#what-i-did-not-verify" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Nothing was run against code. Every expectation is derived from the text.</li>
+<li>The RFC 9578 detail in 2.4 is from memory.</li>
+<li>The three-joins-a-week figure in 2.4 is my arithmetic from the hypotheses, not an observation. No fixture or figure here is an observation of any rate.</li>
+<li>Rows 103 and 104 depend on the estimator of d, which Draft 7 does not state as a formula.</li>
+</ul>
+<p>Scratch scripts for the arithmetic are in <code>[scratchpad]</code> (<code>w.py</code>, <code>d.py</code>, <code>e.py</code>), outside the repository.</p>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#1-row-by-row-recheck">1. Row-by-row recheck</a></li><li><a href="#2-resolutions">2. Resolutions</a><ol><li><a href="#21-replacement-setup-and-columns">2.1 Replacement Setup and Columns</a></li><li><a href="#22-unattributed-new-members-in-rows-4553-and-55">2.2 Unattributed new members in rows 45–53 and 55</a></li><li><a href="#23-row-56">2.3 Row 56</a></li><li><a href="#24-finding-16-dating-a-join-report">2.4 Finding 16: dating a join report</a></li><li><a href="#25-finding-4-the-three-late-records">2.5 Finding 4: the three &quot;late&quot; records</a></li><li><a href="#26-finding-5-row-37">2.6 Finding 5: row 37</a></li><li><a href="#27-findings-3-and-7">2.7 Findings 3 and 7</a></li></ol></li><li><a href="#3-findings-17-and-18">3. Findings 17 and 18</a><ol><li><a href="#31-corrected-rows-and-the-rule-each-depends-on">3.1 Corrected rows and the rule each depends on</a></li><li><a href="#32-new-rows-62111">3.2 New rows 62–111</a></li><li><a href="#33-numbering-and-journey-ranges">3.3 Numbering and journey ranges</a></li></ol></li><li><a href="#4-new-cases">4. New cases</a><ol><li><a href="#41-rows-already-numbered-in-32">4.1 Rows (already numbered in 3.2)</a></li><li><a href="#42-points-with-no-row">4.2 Points with no row</a></li></ol></li><li><a href="#what-i-did-not-verify">What I did not verify</a></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

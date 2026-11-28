@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>YUNA Draft 8 — proposed resolutions for G0 — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/reviews/codex-astra-consult-7.html">
+<meta property="og:title" content="YUNA Draft 8 — proposed resolutions for G0 — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/reviews/codex-astra-consult-7.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html" aria-current="page">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html" aria-current="page">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#1-n8-is-due-before-release-pricing-and-g3">1. N8 is due before release pricing and G3</a></li><li><a href="#2-give-both-g0-funding-inputs-a-home-in-162">2. Give both G0 funding inputs a home in §16.2</a></li><li><a href="#3-remove-the-obsolete-option-label-from-fixture-31">3. Remove the obsolete option label from fixture 31</a></li><li><a href="#4-distinguish-three-different-meanings-of-late">4. Distinguish three different meanings of “late”</a></li><li><a href="#5-supply-the-missing-owner-age-for-fixture-37">5. Supply the missing owner age for fixture 37</a></li><li><a href="#6-permit-ceiling-based-prices-for-the-two-partner-contracts">6. Permit ceiling-based prices for the two partner contracts</a></li><li><a href="#7-define-the-pre-release-substitute-for-a-direct-store-signup">7. Define the pre-release substitute for a direct store signup</a></li><li><a href="#8-require-both-recruitment-filings-by-g0">8. Require both recruitment filings by G0</a></li><li><a href="#9-require-alias-authority-in-both-signup-modes">9. Require alias authority in both signup modes</a></li><li><a href="#10-limit-the-native-recovery-claim-to-cases-the-ledger-accepts">10. Limit the native recovery claim to cases the ledger accepts</a></li><li><a href="#11-state-exactly-what-the-taga-hosting-observation-establishes">11. State exactly what the Taga hosting observation establishes</a></li><li><a href="#12-update-the-wire-identity-and-retain-the-deployment-distinction">12. Update the wire identity and retain the deployment distinction</a></li><li><a href="#13-apply-unattributed-member-accounting-independently-of-first-week-sharing-and-k">13. Apply unattributed-member accounting independently of first-week sharing and K</a></li><li><a href="#14-start-each-g3-sample-after-f6-and-precommit-the-shortfall-calendar">14. Start each G3 sample after F6 and precommit the shortfall calendar</a></li><li><a href="#15-give-g3-and-later-retests-complete-distinct-decision-rules">15. Give G3 and later retests complete, distinct decision rules</a></li><li><a href="#16-make-lateness-and-signup-period-assignment-verifiable">16. Make lateness and signup-period assignment verifiable</a></li><li><a href="#17-define-the-events-behind-the-remaining-defective-rows">17. Define the events behind the remaining defective rows</a></li><li><a href="#18-specify-the-missing-boundary-and-selection-rules">18. Specify the missing boundary and selection rules</a></li><li><a href="#19-state-retention-and-identifiers-precisely">19. State retention and identifiers precisely</a></li><li><a href="#additional-inconsistencies-beyond-the-19-findings">Additional inconsistencies beyond the 19 findings</a></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/reviews/codex-astra-consult-7.md</code></p>
+    <article class="markdown">
+<blockquote>
+<p>Codex <code>gpt-6.2-astra</code> at ultra reasoning (codex-cli 0.172.0), run read-only on 2026-11-28 against a frozen copy of <code>08f3373</code> (SPEC.md Draft 7 and the G0 packet), with <code>../iroha</code> at <code>67caea8965</code> and <code>dc415ed6bb</code> and <code>../taga</code> at <code>02031dd</code>. Prompt: proposed Draft 8 resolutions of the 19 findings in <code>docs/requests/g0-status.md</code> section 5. Recorded verbatim; what Draft 8 applied is in <code>docs/requests/g0-status.md</code> section 4.</p>
+</blockquote>
+<h1 id="yuna-draft-8--proposed-resolutions-for-g0">YUNA Draft 8 — proposed resolutions for G0<a class="h-anchor" href="#yuna-draft-8--proposed-resolutions-for-g0" aria-hidden="true" tabindex="-1">#</a></h1>
+<p>I reviewed the frozen <code>08f3373</code> working copy and checked the two Iroha revisions directly. <strong>G0 is open.</strong> The four thresholds remain hypotheses with no observations and zero sample in every row: save ≥ 40%, engagement ≥ 10%, join after engaging ≥ 25%, and first-week sharing ≥ 60%. There is one release, at G5. None of the edits below records an outside filing, approval, deployment or owner decision.</p>
+<p>Three choices affect several findings. I recommend <strong>G3 enrolment after each rate’s written F6 decision</strong>, <strong>one F7 at the G3 readout with a prospective rule for later retests</strong>, and <strong>a join credential that discloses one UTC signup day and proves the exact report-lag comparison separately</strong>. Each needs owner confirmation. The last also needs an engineering demonstration and counsel’s written F5 answer.</p>
+<p>Line numbers below refer to Draft 7 in <code>08f3373</code>. Quoted old text is the literal replacement target, sometimes a single table cell or clause. Request filenames are relative to <code>docs/requests/</code>. For <code>g0-status.md</code>, apply changes to a dated Draft 8 reconciliation or current-use table. Preserve its November 26 observations and its record of what the reviewers found in Draft 7. No files were modified.</p>
+<h2 id="1-n8-is-due-before-release-pricing-and-g3">1. N8 is due before release pricing and G3<a class="h-anchor" href="#1-n8-is-due-before-release-pricing-and-g3" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> G0 sets production cost ceilings. Actual Minamoto prices, endorsement policy and sponsored fees are required before release prices or the free tier are approved and before G3 measures margins. Finding 6 specifies the exception for the two partner contracts.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li><strong>§16.2, N8, L1462.</strong> Replace <code>G0 cost per member (11.2)</code> with <code>Before approval of release prices or the free tier, and before G3 measures margins (11.2)</code>. Keep the status <code>Unknown</code>.</li>
+<li><strong><code>sora-nexus-operators.md</code> L15.</strong> Replace “N8 before YUNA's prices and free tier are approved and before G3 (11.2; 16.2 says G0).” with “N8 before approval of YUNA’s release prices or free tier and before G3 measures margins (11.2, 16.2).”</li>
+<li><strong><code>g0-status.md</code> L72.</strong> Replace the timing cell “Before prices and the free tier are approved, and before G3 (11.2). 16.2 says G0 (section 5, finding 1).” with the new N8 timing cell above. Keep the closing evidence in that row: the operators’ written figures, confirmed by the Minamoto survey.</li>
+</ul>
+<p><strong>Knock-on effects.</strong> §11.2 L1027 and the operators’ item 6 at L103 receive the pricing distinction under finding 6. A Taira price, a G0 ceiling or a failed Minamoto survey cannot supply N8.</p>
+<p><strong>Owner decision needed?</strong> No for the timing correction. Yes for the partner-price exception in finding 6.</p>
+<h2 id="2-give-both-g0-funding-inputs-a-home-in-162">2. Give both G0 funding inputs a home in §16.2<a class="h-anchor" href="#2-give-both-g0-funding-inputs-a-home-in-162" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> Add an owner row for the production cost ceilings. Expand the existing treasury row to cover commissioning-account funding, with a separate deadline for each network.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li><strong>§16.2, after O3, L1478.</strong> Insert <code>O4 | A written production cost ceiling for each item in 11.2: Minamoto alias lease and renewal, sponsored identity transactions, AI usage, storage and sync, recovery support, store commission, and hardware returns | Owner | G0 | Not supplied</code>.</li>
+<li><strong>§16.2, N7, L1461.</strong> Replace “Sponsor funding (≥ 30 days) and the renewal budget (≥ 60 days) on each network” with “Funding for the YUNA commissioning account, the domain, the sponsor programs (≥ 30 days) and the separate renewal budget (≥ 60 days) on each network.” Replace <code>Blocker; journeys 6, 15</code> with <code>Acceptance network: commissioning account by G0, domain and sponsor programs by G1, renewal budget before journeys 6 and 15. Minamoto: before G4, a release blocker.</code> Keep <code>Funding unverified</code>.</li>
+<li><strong>§14.3, G0, L1219.</strong> After “The workload profile is frozen and storage decided by a capacity test against it (14.4).” insert “The owner records the production cost ceilings in O4.” The opening sentence already requires the funded commissioning account’s applied transaction.</li>
+<li><strong><code>owner-decisions.md</code> L4, L17, L57.</strong> Replace <code>O1, O2 and O3</code> with <code>O1–O4</code>, and “and two things G0 needs that have no row in 16.2: the growth-protocol freeze (14.3, 14.4) and the production cost ceilings (11.2)” with “and the G0 growth-protocol freeze (14.3, 14.4)”. Rename <code>Cost ceilings</code> to <code>O4 — production cost ceilings</code>. Replace “16.2 has no row for this decision.” with “Record the dated ceilings against O4.” In the treasury request replace “On Minamoto, the domain, sponsor funding and renewal budget are release blockers, needed before G4.” with “Before G4, Minamoto needs its funded commissioning account, domain, sponsor funding and renewal budget.”</li>
+<li><strong><code>README.md</code> L17 and <code>g0-status.md</code> L148.</strong> Replace <code>O1–O3</code> with <code>O1–O4</code>. In the current equivalent of <code>g0-status.md</code> L52 replace “Open. 16.2 has no row for this (section 5, finding 2).” with “Open. O4 closes on the owner’s dated written ceilings.”</li>
+</ul>
+<p><strong>Knock-on effects.</strong> Keep the evidence distinct. Treasury approval and the funded balance support N7. The operator’s read of the committed selection and the applied transaction with hash, account, public key and generation support N3 and G0 commissioning (§4.9 L497). <code>owner-decisions.md</code> L24, L51 and <code>g0-status.md</code> L35, L71 already make this distinction.</p>
+<p><strong>Owner decision needed?</strong> No for adding the rows. The amounts, funded balances and written approvals remain outstanding.</p>
+<h2 id="3-remove-the-obsolete-option-label-from-fixture-31">3. Remove the obsolete option label from fixture 31<a class="h-anchor" href="#3-remove-the-obsolete-option-label-from-fixture-31" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> A guest can carry a signed card they opened without saving or engaging. If they keep credit and no selected eligible card was engaged, §6.3 selects the earliest eligible first open.</p>
+<p><strong>Edits.</strong> No SPEC sentence needs replacement for the defect in this row. §6.3 L661 already says “Every card a guest opens, and every guest card they keep, stays in that browser's storage on the card host, its <strong>collection</strong>, whether or not they use <strong>Save contact</strong>.” In fixture 31 replace “B1 only opened T1; N carries it; m0 = t0 + 10 d” with “B1 only opened T1; N carries C1 with credit; m0 = t0 + 10 d”. Replace “Needs option A (F-10)” with “T1 receives credit under the selection rule in 6.3.” No request repeats the stale option.</p>
+<p><strong>Knock-on effects.</strong> The join counts in eligible K windows, with no engagement and no join-after-engaging numerator. Journey 33 and journey 38 should retain that distinction. Finding 18 narrows the candidate set when only some cards are carried.</p>
+<p><strong>Owner decision needed?</strong> No.</p>
+<h2 id="4-distinguish-three-different-meanings-of-late">4. Distinguish three different meanings of “late”<a class="h-anchor" href="#4-distinguish-three-different-meanings-of-late" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> Keep three separate <strong>pooled-only</strong> diagnostics. An on-time report saying INV-6 occurred at least 30 days after the first open, a join report received after its report lag, and a first-week transfer report received after weekly close have different effects. None needs a per-share or per-member late counter.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Pooled diagnostic</th>
+<th>Effect on the rate and signup period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixture 29. Valid, timely report, INV-6 exactly at day 30</td>
+<td><code>join outside 30 days +1</code></td>
+<td>Subtract the report in the signup period. U, J and K numerator each change by zero.</td>
+</tr>
+<tr>
+<td>Fixture 44. Valid join report received more than 14 elapsed days after INV-6</td>
+<td><code>late join report +1</code></td>
+<td>No subtraction for a timely report. U +1, J and K numerator unchanged.</td>
+</tr>
+<tr>
+<td>Fixture 55. Authenticated first-week report received after its membership week closed</td>
+<td><code>late first-week receipt +1</code></td>
+<td>W unchanged. Wd and K denominator include the member. U +1 because the fixture supplies no separate timely join report. Discard the late payload and member association.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Edits</strong></p>
+<ul>
+<li><strong>§12.2 L1114.</strong> Replace “Per share and first-open date: counts of first opens, saves, share-backs, guest cards, engagements, member-app opens and credited joins (6.3)” with “Per signed share and UTC first-open date, counts of first opens, saves, share-backs, guest cards, engagements and eligible join credits. Join credits distinguish engaged and unengaged first opens and the K ages for which they qualify. Member-app opens are counted per share by their own UTC receipt date.” Replace the opposite cell “Who opened, saved or shared back; which new member a join came from” with “No stored browser identity or direct mapping from a join credit to the new account. The inference possible in a small signup group is described below.”</li>
+<li><strong>§12.2, after L1114.</strong> Insert “Pooled counts by UTC signup period record eligible unseeded signups and valid timely join reports. Separate pooled counts record timely joins outside 30 days, late join reports and first-week reports received after weekly close. The diagnostics retain no share, account, endpoint or individual event row.” Use signup period for the outside-30 count and receipt period for the two late-arrival diagnostics. A late join takes only the late branch. The late first-week counter counts <strong>receipts</strong>, including retries, and must never be presented as a number of people.</li>
+<li><strong>§6.3 L673.</strong> Replace “The server applies accepted reports to per-share counts once a week and keeps no record of which new member sent one. A report that arrives more than 14 days after INV-6, the <strong>report lag</strong>, is recorded as late and not credited.” with “The collector spends each valid credential once. A timely report enters its pooled signup-period count even when it says the join was outside 30 days. Only an eligible join inside 30 days earns share credit. A later valid report increments only the pooled late-join count. The weekly job applies all timely receipts through the cutoff before closing the period.” Finding 16 gives the timing mechanism.</li>
+<li><strong>§14.4 L1263.</strong> After “The server counts each member once, adds one to that membership week's count if either holds, and deletes the per-member result when the week's count closes, one report lag after the last window of the week ends.” insert “After close, a transfer report increments only the pooled late-receipt count. The collector discards the payload and member association without reopening the week.”</li>
+<li><strong><code>counsel.md</code> L32, L35.</strong> Replace “The server keeps counts per share and per first-open date: first opens, saves, share-backs, guest cards, engagements, member-app opens and credited joins.” with the counter description in the first edit. After “Pooled figures hold no token or account, and they remain.” insert the three diagnostic definitions above. Replace “After that, only the weekly count remains.” with “After close only pooled counts remain. A later first-week report increments a receipt count and leaves no record for that member.”</li>
+</ul>
+<p><strong>Knock-on effects.</strong> Rename fixture 29’s “late carry-over” accordingly. Journeys 33, 34, 35 and 38 should check the three distinct effects, weekly close and suppression. The reporting job must not expose these small diagnostic cells to a member.</p>
+<p><strong>Owner decision needed?</strong> Yes for retaining the three diagnostics and their pooling. Their effects on J, K and U follow from the window and denominator definitions.</p>
+<h2 id="5-supply-the-missing-owner-age-for-fixture-37">5. Supply the missing owner age for fixture 37<a class="h-anchor" href="#5-supply-the-missing-owner-age-for-fixture-37" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> K tests the age of the <strong>owner of the credited token</strong> when its first open occurred. Fixture 37 needs Bm’s INV-6 instant as well as N’s.</p>
+<p><strong>Edits.</strong> No SPEC or request edit is needed for this missing setup. §14.4 L1264 already says “counting a credit when its first open came less than <em>t</em> days after the owner's INV-6 and its join less than 30 days after that first open”. In fixture setup, replace “Member Bm owns T4.” with “Member Bm owns T4 and reached INV-6 at t0 − 10 days.”</p>
+<p><strong>Knock-on effects.</strong> T4 opens at <code>t0 + 2 d</code>, when Bm is 12 days old. N reaches INV-6 ten days after that open. Bm receives one credit at each of the 30-, 90-, 180- and 365-day K readouts once mature. A receives none. Journey 38 should check the owner cohort as well as the total.</p>
+<p><strong>Owner decision needed?</strong> No. The proposed instant is synthetic fixture data.</p>
+<h2 id="6-permit-ceiling-based-prices-for-the-two-partner-contracts">6. Permit ceiling-based prices for the two partner contracts<a class="h-anchor" href="#6-permit-ceiling-based-prices-for-the-two-partner-contracts" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> Let the owner make binding JPY offers to the two design partners against the written G0 ceilings. Require surveyed Minamoto costs for release pricing, the free tier and G3 contribution margins. This permits G2 collection if N1 still blocks N8.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li><strong>§11.2 L1027.</strong> Replace “Actual Minamoto figures, from the Minamoto survey, are required before prices and the free tier are approved and before G3 measures margins.” with “The owner may set the two design partners’ contract prices in JPY against the G0 cost ceilings. Actual Minamoto figures from the survey are required before release prices or the free tier are approved and before G3 measures margins.” Keep the negative-margin rule at L1029.</li>
+<li><strong>§16.2, O3, L1478.</strong> Replace <code>JPY prices for every paid line</code> with <code>Written JPY offers for the two partner contracts, and approved release prices in JPY for every paid line</code>. Replace <code>Partner contracts; commercial acceptance</code> with <code>Partner offers before agreement. Release prices after N8. Commercial acceptance uses the signed price.</code> T6 at L1438 still requires the Teams comparison with both Taga employee rates.</li>
+<li><strong><code>owner-decisions.md</code> L17.</strong> Replace “Actual Minamoto figures (operators' item N8) replace them before prices and the free tier are approved, and before G3 measures margins.” with “The two partner offers may use the ceilings. Surveyed Minamoto figures under N8 are required for release prices, the free tier and G3 margins.”</li>
+<li><strong><code>owner-decisions.md</code> L30–31.</strong> Replace “R6a cannot be sent until it is set.” with “The R6a agreement offer requires it. Recruitment may be filed after D8.” Replace “11.2 requires actual Minamoto costs before prices are approved; see <span class="xref">g0-status.md section 5</span> <code class="xref-target" title="Not published on this site">docs/requests/g0-status.md#5-findings-for-the-next-draft</code>.” with “Record the two partner offers against O3 before agreement. Approve release prices after N8.” Split the O3 deadline in <code>g0-status.md</code> L144 the same way.</li>
+<li><strong><code>sora-nexus-operators.md</code> L103.</strong> Replace “Its prices and free tier cannot be approved until it has them (SPEC.md 11.2).” with “YUNA needs these figures for release pricing, free-tier approval and G3 margin measurement. The two partner offers may use the G0 ceilings.”</li>
+<li><strong><code>design-partners.md</code> L9.</strong> Replace “<em>Agreement</em>, which needs an actual JPY offer: T6 and O3 for the employer, O3 for the event.” with “<em>Agreement</em> requires a written JPY offer under 11.2, with T6 and O3 for the employer and O3 for the event. The owner may price these offers against the G0 ceilings.”</li>
+</ul>
+<p><strong>Knock-on effects.</strong> L1/L2 must still be signed, priced and sized before collection (§14.3 L1221; §16.2 L1445–1446). Commercial acceptance at L1249 uses the amount actually invoiced and paid. If surveyed costs make a release price loss-making, §11.2 L1029 applies. A ceiling supplies neither an observed margin nor an N8 artifact.</p>
+<p><strong>Owner decision needed?</strong> <strong>Yes.</strong> This is a commercial exception to Draft 7’s price-approval rule.</p>
+<h2 id="7-define-the-pre-release-substitute-for-a-direct-store-signup">7. Define the pre-release substitute for a direct store signup<a class="h-anchor" href="#7-define-the-pre-release-substitute-for-a-direct-store-signup" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> Before G5, a direct install through TestFlight or Google Play testing exercises the no-carry-over store path in fixtures 33 and 34. Record the distribution channel and the resulting limitation on the measured join rate.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li><strong>§14.4 L1291.</strong> Replace “Before G5, guests install through pre-release distribution, and partner members hold accounts on a network the owner names (16.2, F3, F4).” with “Before G5, guests install through TestFlight or Google Play testing and partner members hold accounts on the network named under F4. For journey 33 and fixtures 33 and 34, a direct install through the relevant testing channel stands for a direct store install. The evidence records the channel and states that the join rate may differ after store release.”</li>
+<li><strong>§14.5, journey 33, L1337.</strong> Replace <code>a direct signup from the store</code> with <code>a direct signup through the distribution channel specified in 14.4</code>.</li>
+<li><strong><code>owner-decisions.md</code> L16.</strong> After “G0 freezes the protocol, not the thresholds.” insert “The freeze records the pre-release install equivalence for fixtures 33 and 34.” §16.2 F3 L1423, <code>owner-decisions.md</code> L32 and <code>g0-status.md</code> L158 already state the limitation or equivalence.</li>
+</ul>
+<p><strong>Knock-on effects.</strong> In fixtures 33–34 label the channel used in the run. Both cases still produce no join report and U +1 for the unseeded member. F3 still requires written platform evidence for distribution throughout collection. Partner payments remain by invoice.</p>
+<p><strong>Owner decision needed?</strong> No separate product decision. Include the equivalence in the written G0 freeze.</p>
+<h2 id="8-require-both-recruitment-filings-by-g0">8. Require both recruitment filings by G0<a class="h-anchor" href="#8-require-both-recruitment-filings-by-g0" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> D8 must name the employer and event community before G0 closes. For R6a and R6b, the G0 filing is the recruitment message to the named counterparty. The agreement is a later stage of the same request and is due before G2 collection.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li><strong>§14.3, G0, L1219.</strong> Replace “Every outside request filed.” with “Every outside request is filed. The owner records D8 and a dated recruitment plan for each named partner. The recruitment stage of R6a and R6b is sent and archived by G0.”</li>
+<li><strong>§16.2, L1 and L2, L1445–1446.</strong> In each row replace “G0: a dated recruitment plan. Before G2 collection: signed, priced and sized.” with “By G0, D8 names the counterparty, the owner records its dated recruitment plan, and the recruitment request is filed. Before G2 collection, the agreement is signed, priced and sized.” In §16.1 D8, L1408, replace the status <code>Open</code> with <code>Open. Needed by G0.</code></li>
+<li><strong><code>README.md</code> L37–38.</strong> Replace “D8 names the employer. T6 and O3 set the price.” with “Recruitment by G0 after D8 names the employer. The agreement offer requires T6 and O3.” Replace “D8 names the community. O3 sets the event price.” with “Recruitment by G0 after D8 names the community. The agreement offer requires O3.” This removes the conflict with the two-stage instruction at L41.</li>
+<li><strong><code>design-partners.md</code> L5.</strong> Replace “at G0, the owner's dated recruitment plan for each partner (owner checklist, row &quot;L1, L2&quot;).” with “by G0, the owner’s written D8 choice, both dated recruitment plans, and a filed recruitment message to each named partner.” In <code>owner-decisions.md</code> L19 replace “G0 needs the plan.” with “G0 needs both plans and the two filed recruitment messages.” Apply the same timing to <code>g0-status.md</code> L95–96. Its L40 and L94 already identify the dependency.</li>
+</ul>
+<p><strong>Knock-on effects.</strong> A copy of a sent message establishes filing. Interest can inform F2. Only the signed agreements and named L1/L2 artifacts close the partner inputs. Keep §14.2 L1192, §14.3 L1221 and the written renewal requirement at L1249. Preserve Appendix D L1678 as the history of Draft 6.</p>
+<p><strong>Owner decision needed?</strong> Confirm this interpretation in Draft 8 and supply D8 separately in writing. The packet already uses this filing order.</p>
+<h2 id="9-require-alias-authority-in-both-signup-modes">9. Require alias authority in both signup modes<a class="h-anchor" href="#9-require-alias-authority-in-both-signup-modes" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> The operator needs alias-management scope for renewal and rebinding in either signup mode. The onboarding token is a separate credential for the readiness survey and, if chosen, sponsored onboarding.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li><strong>§16.2, N5, L1459.</strong> Replace “The <code>yuna</code> domain and any endorsement, operator accounts with alias scope, or an onboarding token scoped to <code>yuna.universal</code>” with “The registered <code>yuna</code> domain in <code>universal</code>, any required endorsement, and operator accounts holding <code>CanManageAccountAlias</code> for <code>yuna.universal</code> in either signup mode.” Replace <code>Blocker; G1, G4</code> with <code>Acceptance network by G1. Minamoto before G4, a release blocker.</code></li>
+<li><strong>§16.2, N6, L1460.</strong> Replace “Credentialed survey inputs: an onboarding token and the runtime facts” with “Credentialed survey inputs: an onboarding token scoped to <code>yuna.universal</code> and the runtime facts. Sponsored onboarding uses the scoped token if that mode is selected.”</li>
+</ul>
+<p><strong>Knock-on effects.</strong> §4.4 L324–327, §4.9 L514 and §4.11 L529–530 already distinguish the capabilities. <code>sora-nexus-operators.md</code> L88–89, L99 and <code>g0-status.md</code> L69–70 already request the right evidence. Keep registration, endorsement, proof of scope and possession of a survey token as distinct checks.</p>
+<p><strong>Owner decision needed?</strong> No.</p>
+<h2 id="10-limit-the-native-recovery-claim-to-cases-the-ledger-accepts">10. Limit the native recovery claim to cases the ledger accepts<a class="h-anchor" href="#10-limit-the-native-recovery-claim-to-cases-the-ledger-accepts" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> Receipt-preserving rekeying could cover the existing receipts its implementation supports. An opt-out affects future incoming settlements. Other retained uses can independently force rebinding under §4.4.</p>
+<p>At <strong>both <code>67caea8965</code> and <code>dc415ed6bb</code></strong>, <code>crates/iroha_core/src/smartcontracts/isi/multisig.rs</code> has the following positions. The file is identical across the two revisions.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Lines at <code>dc415ed6bb</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retail identity binding or holding a retail-governed asset</td>
+<td>518–536, refusal at 532–535</td>
+</tr>
+<tr>
+<td>Retained contract subject</td>
+<td>537–547, refusal text at 543</td>
+</tr>
+<tr>
+<td>Call to <code>ensure_settlement_receipts_allow_rekey</code></td>
+<td>638</td>
+</tr>
+<tr>
+<td>Definition and matching logic</td>
+<td>Definition at 1474. Lines 1483–1493 match authority, movement source or destination and refuse the rekey.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Thus the old <code>:525–545</code>, <code>:638</code> and <code>:1474</code> citations still point to the cited refusals. <code>settlement/atomic.rs:70–85</code> checks consent from foreign sources.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li><strong>§4.4 L364.</strong> Replace “So anyone who pays a member by atomic settlement makes that account permanently ineligible.” with “Under the reviewed routine, a committed atomic-settlement receipt naming the member prevents native rekeying. A retained contract subject, a retail identity binding or a holding of a retail-governed asset can also prevent it.”</li>
+<li><strong>§4.4 L372.</strong> Replace “The <code>../iroha</code> maintainers are asked for a change that lets recovery succeed despite retained receipts, or lets an account refuse incoming settlements (14.2); once one exists, the native path covers every account.” with “YUNA asks the Iroha maintainers for receipt-preserving rekeying or a way for an account to refuse future incoming settlements (14.2). When a change is active on the member’s network, YUNA uses native recovery for the accounts it supports. An opt-out leaves existing receipts intact. An account the ledger still refuses recovers by the rebinding procedure above.”</li>
+<li><strong>§5.5 L613.</strong> Replace “An account that receives one recovers by rebinding (4.4), and the app tells the member when that happens.” with “When the ledger refuses native rekeying, the account recovers by rebinding (4.4), and the app tells the member.” In §4.11 L531 replace <code>Requested upstream; rebinding covers the release</code> with <code>Upstream request drafted. Rebinding covers the release.</code></li>
+<li><strong>§14.5, journey 16, L1317.</strong> Replace “An account receives an atomic settlement. Guardian recovery and Replace keys both complete by rebinding the handle, and every device and guardian is notified.” with “For an account the ledger refuses to rekey after an atomic settlement, guardian recovery and Replace keys each complete by rebinding the handle, and every device and guardian is notified. An activated native remedy is tested for the account cases it supports.”</li>
+<li><strong><code>iroha-maintainers.md</code> L5–6, L15, L17, L24.</strong> Retain the dated <code>67caea8965</code> check and append “Rechecked at <code>dc415ed6bb</code>. The receipt call and definition remain at lines 638 and 1474. The retail and contract-subject checks are at lines 518–547.” Replace “So anyone who pays an account once by <code>SettleAtomic</code> makes it permanently ineligible for guardian recovery and for controller replacement.” with “Under the reviewed routine, one committed <code>SettleAtomic</code> payment naming an account prevents native guardian recovery and controller replacement.” Replace <code>around line 532</code> with <code>lines 518–547 at dc415ed6bb</code>. The substantive limits in L24 and the request for a written disposition in L26 are already correct.</li>
+</ul>
+<p><strong>Knock-on effects.</strong> §14.2 L1209 and §16.2 N11 L1465 remain a nonblocking upstream request. A written disposition answers R3. Evidence of an active change on a network YUNA uses establishes only the supported cases. D10, the active-alias precondition, and the two authorised rebinding procedures still apply. Update the current source citation alongside <code>g0-status.md</code> L75.</p>
+<p><strong>Owner decision needed?</strong> No. This corrects a source claim and preserves the existing D10 decision boundary.</p>
+<h2 id="11-state-exactly-what-the-taga-hosting-observation-establishes">11. State exactly what the Taga hosting observation establishes<a class="h-anchor" href="#11-state-exactly-what-the-taga-hosting-observation-establishes" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> One public origin returned <code>502</code> for one route on November 5. The outstanding input is a documented, labelled Kasumi acceptance installation running the agreed flows.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li><strong>§16.2, T3, L1435.</strong> Replace “None. Taga's backend is not installed on any public host; <code>/api/v1/workspace</code> answered <code>502</code> on 2026-11-05.” with “No acceptance installation is documented. On 2026-11-05 the observed public origin returned <code>502</code> for <code>/api/v1/workspace</code>.”</li>
+<li><strong>§5.1 L543.</strong> Replace “Its backend is not installed on any public host, a workspace can be created only through paid provisioning, and its own commercial gate needs every one of its sixteen workstreams accepted, none of which was complete on 2026-11-25” with “On 2026-11-05 the observed public origin returned <code>502</code> for <code>/api/v1/workspace</code>. Workspaces require paid provisioning. Taga’s commercial gate requires acceptance of all sixteen workstreams, none complete on 2026-11-25”. Keep the existing citations for provisioning and workstream status.</li>
+<li><strong>Appendix A L1530.</strong> Replace <code>backend not installed</code> with <code>`/api/v1/workspace` returned `502` at the observed origin on 2026-11-05</code>. In <strong><code>taga-release-contract.md</code> Q4, L304</strong>, replace “On 5 November the observed public origin returned 502 for <code>/api/v1/workspace</code>, with no backend behind it” with “On 5 November the observed public origin returned 502 for <code>/api/v1/workspace</code>”. Keep its Taga evidence references exactly as written.</li>
+</ul>
+<p><strong>Knock-on effects.</strong> <code>g0-status.md</code> L85 and R2’s closing-evidence cell at L327 already require the address and Taga’s written statement that the installation runs the §5.3 flows. T3 is open. All Taga line references remain at <code>02031dd</code>.</p>
+<p><strong>Owner decision needed?</strong> No.</p>
+<h2 id="12-update-the-wire-identity-and-retain-the-deployment-distinction">12. Update the wire identity and retain the deployment distinction<a class="h-anchor" href="#12-update-the-wire-identity-and-retain-the-deployment-distinction" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> The November 15 Taira observation, the historical phase-4 wire identity and the current source pin are three different facts. At <code>dc415ed6bb</code>, the coordinated decoder rollout is authorised and remains open.</p>
+<p><strong>Verified source.</strong> At <code>dc415ed6bb</code>, <code>crates/iroha_core/src/snapshot/byte_accounting_tests.rs:247–272</code> computes the release identities and asserts wire <code>6dd75f608b5935ee4de7fb9c72b1c192c6c906b0963b52cbc83a9865184727b1</code> at L268 and ABI <code>7531b45dd9d79aabc3a0f64ab30a053af847dfe248078cff839ab2e14e3261a7</code> at L272. The pins are identical at <code>67caea8965</code>. <code>status.md:14</code> records the November 18 authorisation and the outstanding combined-candidate qualification, decoder rollout and governed activation. Lines 270–275 distinguish the observed endpoint from the deployment owner’s outstanding per-validator binary confirmation. Lines 284–288 and 297 also record open qualification work.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li><strong>§4.9 L495.</strong> Keep the first two historical sentences. Replace “The current source (<code>a8647cfd91</code>) has restored ABI <code>7531b45d…</code> and reconstructs Taira's installed selection, yet its release wire identity is <code>9d96f872…</code>, and <code>../iroha</code> records that Taira's binary cannot read its frames (<code>../iroha/specs/runtime/ivm_baseline_and_c10_profiles.md</code>, phase-4 record). A matching ABI or selection does not prove wire compatibility; only the manifest's decode evidence does.” with “At <code>a8647cfd91</code>, phase 4 restored ABI <code>7531b45d…</code> and reconstructed the recorded Taira selection. Its release frames had wire identity <code>9d96f872…</code>, and the surveyed binary could not read them. At <code>67caea8965</code> and <code>dc415ed6bb</code> the source pins release wire identity <code>6dd75f60…</code> and baseline ABI <code>7531b45d…</code>. Iroha records authorisation for a coordinated decoder rollout. Qualification, decoder rollout and governed activation remain open. The deployment owner identifies the binary on each validator. Each network’s approved manifest includes evidence that YUNA’s pinned build and Taga’s build each decode that network’s frames.”</li>
+<li><strong>Introduction L33.</strong> Replace “records that Taira's running binary cannot read the release frames of the current source, although that source reconstructs Taira's installed runtime selection (4.9)” with “records the historical phase-4 incompatibility and the open coordinated decoder rollout (4.9)”. At L34 and §4.2 L246 replace <code>46 commits behind the source reviewed here</code> and <code>46 commits behind the reviewed source</code> with <code>46 commits behind the source used in the original survey comparison</code>.</li>
+<li><strong>Appendix A L1490.</strong> Replace “The current source restores ABI <code>7531b45d…</code>, but Taira's binary cannot read its release frames (<code>9d96f872…</code> against <code>072924c3…</code>)” with “Taira reported wire <code>072924c3…</code> on 2026-11-15. Phase 4 restored ABI <code>7531b45d…</code> with wire <code>9d96f872…</code>. At <code>dc415ed6bb</code> the source pins the same ABI with wire <code>6dd75f60…</code>.” Add the snapshot test and <code>status.md</code> references above. Append to the source scope at L13 and §16.2 L1415: “Draft 8 rechecks native rekey refusals, release wire and ABI pins, and decoder-rollout status in Iroha at <code>dc415ed6bb</code>.” This avoids implying a re-audit of every Iroha citation.</li>
+<li><strong><code>sora-nexus-operators.md</code> L59.</strong> Replace “Iroha's source has since moved to another wire identity.” with “At <code>dc415ed6bb</code> the source pins wire <code>6dd75f60…</code> and ABI <code>7531b45d…</code>. The coordinated decoder rollout and qualification remain open.” Append the targeted revision to the preparation note at L5.</li>
+</ul>
+<p><strong>Knock-on effects.</strong> §4.9 L485–493, journey 28 L1329 and §16.2 T7/N2/N9 L1439, L1456, L1463 still require the manifest, decode tests in the stated direction and deployment evidence. The 76 commits between the two Iroha revisions establish no change to Taga’s pin and no validator deployment.</p>
+<p><strong>Owner decision needed?</strong> No.</p>
+<h2 id="13-apply-unattributed-member-accounting-independently-of-first-week-sharing-and-k">13. Apply unattributed-member accounting independently of first-week sharing and K<a class="h-anchor" href="#13-apply-unattributed-member-accounting-independently-of-first-week-sharing-and-k" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> Every eligible new member enters the first-week and K denominators once. Calculate U from pooled signup-period totals, independently of whether that member’s own card reaches anyone or earns K credit.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li><strong>§14.4 L1256.</strong> Replace “<strong>Unattributed</strong> new members are counted, not identified: the unseeded new members of a period less the join reports received for it within the report lag, credited or not.” with “For each UTC signup period, <strong>unattributed</strong> is the eligible unseeded INV-6 count less the number of distinct valid timely join reports for that signup period. A timely report saying that INV-6 fell outside 30 days enters the subtraction. Every eligible new member also enters the first-week and K denominators once.”</li>
+<li><strong>§2.6 L173.</strong> Replace “The others without a credited join are counted, not identified, as unattributed.” with “Unattributed new members are counted by signup period from the eligible unseeded signups and valid timely join reports defined in 14.4.”</li>
+<li><strong>§14.5, journey 38, L1342.</strong> Replace <code>members with no credit counted</code> with <code>every eligible new member in both member denominators, and unattributed members computed from signup-period totals</code>. No request repeats the incorrect subtraction. The changed data flows belong in the F5 disclosure under finding 16.</li>
+</ul>
+<p><strong>Knock-on effects.</strong> U +1 in rows <strong>45–47, 49, 51–53 and 55</strong>. U +2 in <strong>48 and 50</strong>. Row <strong>54</strong> is seeded and adds zero to U. In <strong>56</strong>, specify that Z is a new, eligible, unseeded member of A’s entry cohort, sends no join report and earns no credit. Then U +1, Wd +1 and K denominator +1, with W and K numerator unchanged. In row 29 the timely report makes U zero despite the absence of share credit.</p>
+<p><strong>Owner decision needed?</strong> No. The proposed Z setup removes a fixture ambiguity.</p>
+<h2 id="14-start-each-g3-sample-after-f6-and-precommit-the-shortfall-calendar">14. Start each G3 sample after F6 and precommit the shortfall calendar<a class="h-anchor" href="#14-start-each-g3-sample-after-f6-and-precommit-the-shortfall-calendar" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> For each rate, G3 enrolment begins after its written F6 decision. G0 fixes the initial baseline and G3 readouts, their enrolment cutoffs and a recurring calendar of fallback dates. An unmet sample produces a shortfall record and continued collection, without a threshold comparison.</p>
+<p><strong>Minimum collection length.</strong> At the hypotheses, with <code>d = 1</code>, the join baseline needs about 730 first opens and G3 needs about 2,890. Each enrolment period is followed by <strong>30 days for joining plus 14 days for reports</strong>. For <code>r</code> first opens per week:</p>
+<p>[
+T(r)=730/r+(30+14)/7+2{,}890/r+(30+14)/7.
+]</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 3">
+<table>
+<thead>
+<tr>
+<th style="text-align:right">First opens per week</th>
+<th style="text-align:right">Baseline enrolment</th>
+<th style="text-align:right">Baseline maturity and lag</th>
+<th style="text-align:right">G3 enrolment</th>
+<th style="text-align:right">G3 maturity and lag</th>
+<th style="text-align:right">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">200</td>
+<td style="text-align:right">3.65 weeks</td>
+<td style="text-align:right">6.286 weeks</td>
+<td style="text-align:right">14.45 weeks</td>
+<td style="text-align:right">6.286 weeks</td>
+<td style="text-align:right"><strong>30.67 weeks, or 31 whole weeks</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">100</td>
+<td style="text-align:right">7.30 weeks</td>
+<td style="text-align:right">6.286 weeks</td>
+<td style="text-align:right">28.90 weeks</td>
+<td style="text-align:right">6.286 weeks</td>
+<td style="text-align:right"><strong>48.77 weeks, or 49 whole weeks</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These are join-path planning illustrations. They assume the hypothesised engagement rate, constant arrivals, immediate F6 at maturity, unchanged thresholds, sufficient sharers and sufficient new members for the other rates. Waiting for a scheduled readout, a larger design effect, slower recruitment or a retest extends them.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li><strong>§14.4 L1291.</strong> Replace “The G3 sample is made of first opens, or for first-week sharing new members, that come after the baseline sample's last one, and no G3 figure is computed before the decision.” with “For each rate, G3 enrolment begins with the first eligible first open or new member after the owner’s written F6 decision for that rate. Units accrued while the baseline matures or awaits decision do not enter that rate’s G3 sample.”</li>
+<li>At the same line replace “Readouts happen only on the dates fixed at G0, and no rate is compared with its threshold before its readout.” with “G0 fixes the baseline and G3 readout dates, the enrolment cutoffs feeding them and a recurring fallback calendar. At each date the reporting job first checks size, maturity, receipt processing and privacy validity. If a required sample is short or immature, record the shortfall, keep the gate open and continue to the next scheduled date. Do not release a rate or compare it with its threshold. Repair a failed privacy check before using the evidence. F7 occurs at the single G3 readout for which all required samples are ready. Retest dates are fixed under the miss rule.” Use consecutive eligible units under the frozen cutoffs. This avoids both selecting favourable units and perpetually adding immature ones.</li>
+<li>Replace “Each join needs a full 30-day window, so a baseline and a fresh G3 sample take at least two such windows plus collection time: at least 27 weeks at 200 first opens a week, and 45 at 100.” with “At the hypotheses and a design effect of one, the join illustration takes 30.67 weeks at 200 first opens a week or 48.77 weeks at 100. Each sample allows 30 days for joins and 14 further days for reports after enrolment. Scheduled readouts and actual recruitment can extend these times.”</li>
+<li><strong>§14.3 L1219 and §16.2 F2 L1422.</strong> Replace <code>the readout dates and the decision rule</code> with <code>the initial readouts, enrolment cutoffs, recurring fallback dates and decision rule</code>. In F2 replace <code>the dates of enrolment, maturity, the report lag and each decision</code> with <code>the enrolment cutoffs, maturity dates, end of each report lag, scheduled readouts and recurring fallback dates</code>. <strong>F6 L1426:</strong> replace <code>Before the G3 sample</code> with <code>At that rate’s scheduled, met baseline readout, before its G3 enrolment</code>.</li>
+<li><strong><code>owner-decisions.md</code> L15–16, L42.</strong> Make the same F2 calendar edit. Replace “As an illustration only (no partner has estimated a volume), at 200 first opens a week that takes at least 27 weeks.” with “At the hypotheses and a design effect of one, the join illustration takes 31 whole weeks at 200 first opens a week or 49 at 100, before any scheduling delay. No partner has estimated either volume.” Replace <code>the readout dates from F2</code> with <code>the readouts, cutoffs and fallback calendar from F2</code>. Replace “Once, when that rate's baseline sample is met, and before any G3 figure is computed (14.4; 16.2 says &quot;before the G3 sample&quot;)” with “Once, at that rate’s scheduled, met baseline readout, before its G3 enrolment.”</li>
+<li><strong><code>commercial-counterparts.md</code> L40.</strong> Replace “Before store release, guests and the members of two design partners will install YUNA through TestFlight external testing and Google Play testing, for at least 27 weeks (SPEC.md 14.4, input F3).” with “Guests and partner members need installable TestFlight and Google Play testing builds throughout collection and any retest. The join illustration takes 31 or 49 whole weeks at 200 or 100 first opens a week, before scheduling delays (14.4, F3).”</li>
+<li><strong><code>sora-nexus-operators.md</code> L109.</strong> Replace “The employer uses YUNA for at least eight consecutive weeks, and the growth measurement runs for at least 27 weeks (SPEC.md 14.4).” with “Commercial acceptance needs eight consecutive weeks. Partner accounts are needed throughout growth collection and any retest. The join illustration takes 31 or 49 whole weeks at 200 or 100 first opens a week, before scheduling delays.” Apply the F2 calendar and F6 timing in the current equivalent of <code>g0-status.md</code> L42 and L118.</li>
+</ul>
+<p><strong>Knock-on effects.</strong> Journey 38 and the new decision fixtures should exercise a missed date, a met fallback, no interim comparison, distinct baseline/G3 units, and one common G3 readout. F3 build availability, F4 account continuity, L1 seat start dates and L2 editions must cover the actual calendar. The eight weeks at §14.4 L1249 can overlap collection.</p>
+<p><strong>Owner decision needed?</strong> <strong>Yes.</strong> Serial enrolment and the fallback calendar choose between readings that materially change the time commitment.</p>
+<h2 id="15-give-g3-and-later-retests-complete-distinct-decision-rules">15. Give G3 and later retests complete, distinct decision rules<a class="h-anchor" href="#15-give-g3-and-later-retests-complete-distinct-decision-rules" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> F7 is the owner’s written decision <strong>at the G3 readout</strong>. Thereafter apply a rule frozen at G0 to every fresh post-change retest. I propose an explicit disposition for an undecided retest so that an interval overlapping the threshold neither silently clears G5 nor automatically requires interval confirmation.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li>
+<p><strong>§14.3, G3, L1222.</strong> Replace “The growth funnel's G3 samples are met under 14.4, and at its readout each rate is confirmed, a miss, or undecided with the owner's written decision (F7).” with “The growth funnel’s G3 samples are met and valid under 14.4. At the G3 readout the owner records F7. On the recorded figures the owner decides whether each undecided result stands as confirmed or as a miss. For every standing miss the owner records the addressing change and fixes the retest readout date. A standing miss blocks G5.”</p>
+</li>
+<li>
+<p><strong>§14.4 L1291.</strong> Replace “Anything else is <strong>undecided</strong>, and the owner decides in writing, on the recorded figures, whether it stands as confirmed or as a miss (F7).” with “Any other met, valid result is <strong>undecided</strong>, including a web rate below the 30-sharer floor. At the G3 readout the owner records whether each undecided result stands as confirmed or as a miss (F7). An interval miss stands as a miss.”</p>
+</li>
+<li>
+<p>Keep “A miss blocks G5 until a new sample of the G3 size, collected after a change to the product or the launch programme that addresses it and read out on a date fixed in advance, is not a miss. The threshold itself changes only at the baseline.” Immediately after it insert:</p>
+<blockquote>
+<p>The Growth lead records when the addressing change took effect. Only later eligible units enter the retest. At its fixed readout, a met, privacy-valid retest with a confirming interval clears the miss. An interval miss remains a miss. For an undecided retest that meets the applicable sharer floor, the result stands as confirmed if its estimate is at or above the frozen threshold and as a miss otherwise. An undecided web retest below the floor stands as a miss. The evidence retains the interval and its undecided classification alongside this disposition. After every retest that stands as a miss, the owner records the next addressing change and fixes the next retest date before fresh enrolment. An incomplete, immature or privacy-invalid retest leaves the existing miss in force. These entries are retest records. F7 is made only at G3.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>§14.3, G5, L1224.</strong> Replace “Commercial acceptance met, and every growth funnel rate confirmed or accepted by the owner's written decision under 14.4, with none standing as a miss.” with “Commercial acceptance is met. Each growth rate stands as confirmed at G3 or has cleared its standing miss on a valid post-change retest under 14.4. Any outstanding miss keeps G5 open.”</p>
+</li>
+<li>
+<p><strong>§16.2, F7, L1427.</strong> Replace “The owner's written decision on each undecided G3 result, and on whether a rate standing as a miss is remedied and retested” with “The owner’s written disposition of each undecided G3 result, and the addressing change and fixed retest date for every rate standing as a miss”. Replace <code>G3</code> in the timing cell with <code>At the G3 readout</code>.</p>
+</li>
+<li>
+<p><strong><code>owner-decisions.md</code> L43.</strong> Keep its F7 timing cell. After “Until that retest is not a miss, the miss blocks G5.” insert “Later retests use the disposition rule frozen in 14.4. After any further standing miss the owner records the next change and readout date in the release evidence.” In <strong><code>g0-status.md</code> L119</strong> replace the closing-evidence cell with the new F7 input above. At L25 replace <code>then the G3 readout, then F7 for any result that is undecided</code> with <code>then F7 at the G3 readout for undecided results and standing misses</code>. <code>README.md</code> L17 already gives the correct timing.</p>
+</li>
+</ul>
+<p><strong>Knock-on effects.</strong> Journey 38 should include an interval miss that nobody may override, both sides of the proposed undecided-retest rule, an unmet retest, and a second miss followed by another recorded change. G3 may record a valid miss and complete qualification. G5 remains blocked. F6 is the only threshold-change point.</p>
+<p><strong>Owner decision needed?</strong> <strong>Yes for the prospective undecided-retest rule.</strong> The point-estimate disposition is a proposal. F7’s timing, the persistent block, the post-change sample size and the prohibition on accepting a standing miss are fixed constraints.</p>
+<h2 id="16-make-lateness-and-signup-period-assignment-verifiable">16. Make lateness and signup-period assignment verifiable<a class="h-anchor" href="#16-make-lateness-and-signup-period-assignment-verifiable" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> Use one shared <strong>24-hour UTC issuance epoch</strong>, midnight to midnight, for eligible accounts reaching INV-6 that day. The epoch assigns the signup period. A day alone cannot determine which side of an exact 14-day deadline a receipt falls on. Bind the precise server-side INV-6 instant privately and prove the comparison at redemption without disclosing that instant.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li>
+<p><strong>§6.3 L673.</strong> Replace “The report carries a single-use credential that YUNA issued blindly to the app at INV-6, so the server accepts at most one report per new member without learning whose it is (Privacy Pass, RFC 9578).” with:</p>
+<blockquote>
+<p>At INV-6 the issuer gives each eligible account one blindly issued credential. All eligible signups on one UTC date use the same issuance epoch and public parameters. An issuance retry uses the original INV-6 and cannot issue a second redeemable credential. The credential authenticates the UTC signup date and binds the exact INV-6 instant as a hidden attribute. At first receipt the collector fixes one server timestamp for this redemption and its report payload. The app proves against that timestamp whether receipt was at most 14 elapsed days after the hidden INV-6 instant. A proof retry uses the same receipt and payload. The collector learns the signup day and the comparison result. It receives no account or exact signup time.</p>
+</blockquote>
+<p>Use one atomic redemption for the spent check and count updates. Keep spent random credential serials separately, without token, account, payload or address, for as long as their issuance epoch remains redeemable. Holding epochs open for late reports entails retaining that anonymous spent set. The receipt exchange must not allow repeated comparisons at different timestamps against the same hidden instant.</p>
+</li>
+<li>
+<p><strong>§6.3 L673; §14.4 L1256.</strong> Use the counting sentences in finding 4. Replace “The <strong>report lag</strong> is 14 days (6.3).” with “For a join report, first receipt at or before INV-6 plus 14 elapsed days is timely. Later receipt is late. The verified issuance day assigns the report to its UTC signup period regardless of the first-open date, receipt date or weekly processing date.” This preserves Draft 7’s explicit “more than 14 days” boundary. The behavioural day-7 and day-30 windows remain half-open.</p>
+</li>
+<li>
+<p><strong>§12.2 L1118.</strong> Replace “Reports are sent within 7 days of INV-6 and applied weekly, so the server can narrow the sender to the unseeded new members of about two weeks.” with “The credential reveals the UTC day on which the sender reached INV-6. The possible senders are the eligible unseeded members of that day. There may be only one. The ingress observes the source address during delivery, and the receipt time and lag comparison can narrow the group further. Weekly processing does not widen it.” Add the anonymous spent-set retention to the table alongside the pooled rows from finding 4.</p>
+</li>
+<li>
+<p><strong>§2.6 L173.</strong> Replace “The server adds one to that share's count and keeps no record linking the new member to the share.” with “The collector adds a share credit only for an eligible timely report. It keeps no direct member-to-share mapping. The disclosed signup day and the limits on that protection are stated in 12.2.” <strong>§14.4 L1264:</strong> replace “A member whose join was credited cannot be told from an unattributed one, because the report carries no account.” with “The cohort totals hold no member-to-credit mapping. A small signup-day group can permit the inference described in 12.2.”</p>
+</li>
+<li>
+<p><strong>Appendix B L1550.</strong> Replace <code>Privacy Pass token (RFC 9578) with the report fields in 6.3</code> with <code>Single-use blind credential with the signup-day disclosure and hidden-time comparison in 6.3, bound at redemption to the report</code>. This is proposed engineering. RFC 9578 defines two issuance protocols and lists neither token type as supporting private metadata. Its citation alone supplies no proof of the hidden-time comparison. <a href="https://www.rfc-editor.org/rfc/rfc9578.html#section-8.2" class="external" rel="noopener noreferrer">RFC 9578, §§8.2.1–8.2.2</a></p>
+</li>
+<li>
+<p><strong>§14.5, journey 33, L1337.</strong> After “A retried join report counts once, a report without a valid credential is refused, and a declined credit, a seat signup and a staff account send none.” insert “Test first receipt just before, exactly at and just after 14 elapsed days, including two signups on the same UTC date with different deadlines. A signup, first open, receipt and batch in different periods are assigned to their respective periods. A retry cannot obtain a new timestamp or a second credit.” Journey 38 checks the resulting U arithmetic.</p>
+</li>
+<li>
+<p><strong><code>counsel.md</code> L34.</strong> Replace “The report carries a single-use credential issued blindly (Privacy Pass, RFC 9578), so the server accepts one report per new member without learning whose it is.” with the issuance-day and private-comparison description above. Replace “Reports are sent within 7 days of joining and applied weekly. Together, these let the server narrow a sender down to the new members of about two weeks, and while few people join, as during the design-partner sample, that can show which new member came from which member's share.” with “The app schedules the report within seven days or sends it at its next launch. The credential reveals its UTC signup day. Among eligible unseeded signups that day there may be only one possible sender. The ingress address, delivery time and deadline comparison can narrow the group further.” Disclose the spent-set retention in the same item.</p>
+</li>
+<li>
+<p><strong><code>owner-decisions.md</code> L71.</strong> Replace <code>a join report can be narrowed to about two weeks of unseeded new members</code> with <code>a join report discloses its UTC signup day and may identify its sender among that day’s eligible unseeded members</code>. <strong><code>design-partners.md</code> L41:</strong> replace “Second, while few people join, the timing of a join report can show which new member came from which member's share.” with “Second, a join report identifies the day its sender joined. On a day with few eligible signups, that and the delivery timing can show who came from whose share.”</p>
+</li>
+</ul>
+<p><strong>Knock-on effects.</strong> Fixture 44’s app is <strong>next launched</strong> after the lag. Its one valid late report produces the pooled late count and leaves U +1 in the signup period. Fixture 55 is a different, member-authenticated transfer path. On receipt the server can check that the member’s week has closed, increment the pooled receipt counter and discard the member and payload immediately. It must not store a late flag, a per-member deduplication record or a reconstructed first-week result. F1’s lead should demonstrate cross-period subtraction and atomic replay handling. F5 and D4 must describe the one-day exposure. An independent relay remains an explicit owner option.</p>
+<p><strong>Owner decision needed?</strong> <strong>Yes.</strong> The epoch, residual privacy exposure, retention and credential construction are proposals. The construction has not been demonstrated by the material reviewed. G0 should freeze a specified mechanism and fixtures. G2 needs the implemented journey and the applicable written F5 answer before partner collection.</p>
+<h2 id="17-define-the-events-behind-the-remaining-defective-rows">17. Define the events behind the remaining defective rows<a class="h-anchor" href="#17-define-the-events-behind-the-remaining-defective-rows" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> Use a browser-observable cutoff for engagement, define when a guest card is made, count a draft publication through its own open event, and give deletion precedence over subsequent token credit. Run the fixtures against isolated synthetic counters.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li><strong>§6.3 L667.</strong> Replace “After that, the page sends at most one each of <code>save</code>, <code>share-back</code> (once the relay has accepted one), <code>guest-card</code> and <code>engaged</code> (sent with the first of a share-back or a kept guest card with at least one field filled in).” with “The page reports <code>save</code> once when it delivers a vCard or Wallet pass. It reports <code>share-back</code> once after relay acceptance and <code>guest-card</code> once when the guest keeps a card made from this source with at least one field filled in. It sends <code>engaged</code> with the first qualifying share-back or guest card. For each selected card the page records when the guest confirms the hand-off and the browser dispatches it. That instant ends eligibility for new <code>share-back</code>, <code>guest-card</code> and <code>engaged</code> events for that card in that browser. A later share-back can still be delivered.” Use the existing seven-day limit for all four follow-up events. An attempted hand-off can end engagement even if the app never imports. Only a <strong>completed import</strong> can earn join credit.</li>
+<li><strong>§14.4 L1261.</strong> Replace “Within 7 days of the first open, and before that browser carried the card into the app” with “Within 7 days of the first open and before that browser dispatches the confirmed hand-off of that card.” In <strong><code>counsel.md</code> L31</strong>, after “The page reports a first open, and after that at most one each of save, share-back, guest card and engaged, only within 7 days of the first open.” insert “The page keeps a local hand-off flag per selected card. Dispatch ends eligibility for the three engagement-related events on that card. Save retains its seven-day window.”</li>
+<li><strong>§6.3 L665.</strong> Replace “Opens of a guest card are counted apart and never enter the web-card rates in 14.4, but a card a draft published counts toward that member's first-week sharing.” with “A visible qualifying open of a published guest-card copy counts once per browser storage for that copy, under the script and exclusion rules in 6.3. It increments the separate guest-card open count. For a copy the member published during signup, an eligible open in the member’s sharing window can also satisfy first-week sharing.”</li>
+<li><strong>§14.4 L1263.</strong> Replace “an open of one of their tokens was counted (a first open, or a member-open report from another member's app; 6.3)” with “one of their signed cards received a qualifying first open or a member-open from another member’s app, or a guest card they published during signup received a qualifying guest-card open (6.3)”. Require the app to demonstrate control of the draft publication when claiming it. Publishing alone earns no W.</li>
+<li><strong>§12.3 L1122.</strong> Replace “Per-share counters are deleted with the member's account.” with “Deleting a member’s account removes its token mappings and per-share counters. Later opens, actions and join reports cannot earn credit on those tokens or recreate the counters. This takes precedence over the rule for a previously opened, withdrawn or expired token. A valid timely join report still enters the anonymous signup-period tally.” Previously pooled figures stay.</li>
+<li><strong>§2.6 L175.</strong> Replace “Reports cover fixed calendar periods, only after every window in them has ended.” with “Reports cover fixed calendar periods after all their windows and report lags have ended and all timely receipts through the cutoff have been applied.” In journey 35 L1339 replace <code>only closed periods</code> with <code>only periods closed under 2.6</code>. In <strong><code>design-partners.md</code> L58</strong> replace <code>cover only closed periods</code> with <code>cover periods only after their windows and report lags close and timely receipts are applied</code>.</li>
+<li><strong>§14.5, journey 38, L1342.</strong> Replace “Synthetic fixtures never enter the partner sample.” with “The web and cohort fixtures run in an isolated synthetic data set with the production counting rules. No fixture event, counter, credential or aggregate enters partner collection. Cases testing staff, test-device and browser exclusions exercise those exclusions inside the synthetic data set.”</li>
+</ul>
+<p><strong>Knock-on effects</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 4">
+<table>
+<thead>
+<tr>
+<th>Rows</th>
+<th>Change for the fixture reviewer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23, 24, 25</td>
+<td>Opening Studio, abandoning a card or keeping an empty one sends neither <code>guest-card</code> nor <code>engaged</code>. Specify a filled field in 24 and 25. Row 25 adds <code>guest-card +1</code> and E +1 despite the refused share-back.</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Specify dispatch of C1 in B1 and a receiving app that creates no new INV-6 in the case. A later successful delivery changes no engagement counter. The browser need not observe completed import.</td>
+</tr>
+<tr>
+<td>16, 49</td>
+<td>Both add one separate published-guest-card open. Row 49 also adds W once for the draft publisher, with no signed-card first open.</td>
+</tr>
+<tr>
+<td>18, 32, 38, 40</td>
+<td>Put row 18’s save inside seven days. State “with credit” in 32. Expand every inherited delta from 28 in 38 and 40, since blank means zero. In 40 put reinstall after the accepted report.</td>
+</tr>
+<tr>
+<td>57, 60, 61</td>
+<td>Test maturity through lag and application of timely receipts. In 60 attempt a subsequent token event and a join after deletion. In 61 exercise isolation while showing that synthetic positive cases do move the synthetic counters.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Owner decision needed?</strong> Yes for the dispatch cutoff, guest-copy counting unit and deletion precedence. The filled-field requirement, inherited fixture deltas and synthetic isolation otherwise clarify the existing intent.</p>
+<h2 id="18-specify-the-missing-boundary-and-selection-rules">18. Specify the missing boundary and selection rules<a class="h-anchor" href="#18-specify-the-missing-boundary-and-selection-rules" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> Freeze selection from the cards actually imported, the treatment of earlier first opens on retired tokens, clock ownership and exact statistical boundaries. Extend journeys 37 and 38 to cover these rules through the normal counting paths.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li><strong>Selected cards, §6.3 L671.</strong> Replace “That card is the earliest-opened card this browser engaged with or, if it engaged with none, the earliest-opened card that has a token.” with “Choose only among the eligible signed cards selected for this hand-off and successfully imported. Prefer the earliest qualifying first open with a qualifying engagement in this browser. Otherwise choose the earliest qualifying first open with a share token. Use the browser’s recorded first-open order to break equal timestamps. If none qualifies, transfer no credit.” At L673 replace <code>if the only carried card is a guest card</code> with <code>if no successfully imported card qualifies for credit</code>. <strong>Implementation consequence:</strong> if the import is partial, either finish the selected import atomically before redemption or supply enough <strong>locally carried</strong> ordered candidates to apply this rule to its completed subset. Only the winner goes to the collector.</li>
+<li><strong>Token lifecycle, §6.3 L667.</strong> Replace “An event that arrives after its token was withdrawn or expired is not counted; earlier counts stay.” with “Withdrawal or expiry stops new token events. A timely join report may credit an eligible first open the server accepted while the token was live. The same rule applies to expired event editions. Account deletion takes precedence.” <strong>§14.4 L1274:</strong> replace “events that arrive after their token was withdrawn or expired, except a join report whose first-open date is on or before the withdrawal” with “events received at or after withdrawal or expiry, except an eligible timely join based on a qualifying first open accepted before that instant, while the owner’s account still exists”. Preserve sufficient retired-token mapping for the creditable window and lag. A UTC date by itself cannot prove order on the retirement day.</li>
+<li><strong>Existing guest card, §6.3 L665.</strong> After “Carrying it into the app is a separate, private action.” insert “A guest card already held when another source card opens creates no event for the new source. Only making and keeping a qualifying card from that source counts. The existing guest card stays in the collection.” Use the same condition for <code>guest-card</code> and <code>engaged</code>.</li>
+<li><strong>Another member’s linked session, §14.4 L1270.</strong> Replace “opens in any member's app or linked session, except as member-open reports toward the owner's first-week sharing” with “every linked browser session, including another member’s, emits no open report. Only another member’s native app emits a member-open report.” §6.3 L667 and §8.3 L895 already require the browser to count nothing.</li>
+<li><strong>K ages, §14.4 L1264.</strong> Replace “when its first open came less than <em>t</em> days after the owner's INV-6 and its join less than 30 days after that first open” with “when its accepted first open is at or after the owner’s INV-6 and strictly before INV-6 plus <em>t</em> elapsed days, and the join is strictly before first open plus 30 elapsed days”. Replace <code>older than *t* + 30 days plus the report lag</code> with <code>past the last eligible first open and join window for age *t*, with the full report lag elapsed and all timely receipts applied</code>. At first-open receipt compute an authenticated <strong>age band shared by opens of that share in the same band</strong>. Return it with the first-open date, retain it in the browser, and carry it with the credit. The collector can then distinguish opposite sides of an intraday K boundary without receiving an exact per-browser first-open timestamp or a unique first-open receipt. Include the band in §6.3 L667, L671, L673, §12.2 L1114 and <code>counsel.md</code> L31, L34.</li>
+<li><strong>Clock ownership, §14.4 L1256.</strong> Replace “A window measured on a device uses its clock corrected by its offset from server time at its last contact.” with “The server timestamps accepted first opens, member-app opens, relay acceptance, INV-6 and first receipt of join reports. A browser measures a local save, kept card or hand-off from the server time returned at load and elapsed monotonic time. An offline app uses its clock corrected to server time at last contact. Compare the action time with the original anchor. Day 7, day 30 and an owner age exactly <em>t</em> are outside the corresponding action window. Receipt exactly 14 days after INV-6 is timely.” Thus row 19 uses corrected browser time, row 26 the relay’s acceptance time, and row 48 corrected device time.</li>
+<li><strong>Decision boundaries, §14.4 L1289–1291.</strong> After “A web-card rate with fewer than 30 sharing members in its sample is undecided.” insert “Count distinct eligible sharing members contributing to that rate’s denominator. First check sample size, maturity and privacy validity. On a met sample, 29 sharers force an undecided web result and 30 permit the interval decision. Use unrounded bounds. A lower bound equal to the threshold confirms. An upper bound equal to the threshold is undecided unless the lower bound also qualifies. An upper bound strictly below the threshold is a miss.” For an estimable variance ratio use <code>d = max(1, ratio)</code>. An unmet sample goes to the shortfall rule in finding 14 and produces no merits decision.</li>
+<li><strong>Journey coverage, §14.5 L1341–1342.</strong> Replace “The counting fixtures 1–27 in the <span class="xref">growth counting fixtures</span> <code class="xref-target" title="Not published on this site">docs/acceptance/growth-counting-fixtures.md</code> run against the web card and the counting endpoint.” with “Every web-card and counting-endpoint case in the fixture revision named at G0 runs against those components.” Replace “The join, first-week and cohort fixtures 28–61 run against a cohort report loaded with synthetic cases.” with “Every join, first-week, cohort and gate-decision case in the same revision runs against the reporting job on synthetic inputs.” In <strong><code>owner-decisions.md</code> L16</strong> replace “the 61 counting fixtures in <span class="xref">growth-counting-fixtures.md</span> <code class="xref-target" title="Not published on this site">docs/acceptance/growth-counting-fixtures.md</code>, named by commit, which journey 37 (rows 1–27) and journey 38 (rows 28–61) run” with “the complete counting-fixture revision named by commit, with every case assigned to journey 37 or 38”. Update the current-use mapping corresponding to <code>g0-status.md</code> L151 once the other reviewer assigns final row numbers.</li>
+</ul>
+<p><strong>Knock-on effects.</strong> Add cases for ordinary expiry and event-edition expiry, same-day retirement, prior account deletion, earlier engaged card left behind, partial and empty import, existing guest card, another member’s linked browser, each K age immediately before and at the cutoff, and report lag immediately before, at and after 14 days. Test 29/30 sharers, <code>d &lt; 1</code> clamped to one, exact interval equality, one unit below effective sample size, an immature sample, and all retest dispositions from finding 15. Keep the table’s integer examples at §14.4 L1283–1286 as regression cases. In <code>README.md</code> L5, change the link label <code>frozen fixtures</code> to <code>proposed counting fixtures</code> until a dated freeze actually exists.</p>
+<p><strong>Owner decision needed?</strong> Yes for credit after expiry, selection from successfully imported cards, the precedence rules and the new protocol evidence. The existing linked-session exclusion, <code>d</code> floor and strict interval inequalities are corrections or clarifications.</p>
+<h2 id="19-state-retention-and-identifiers-precisely">19. State retention and identifiers precisely<a class="h-anchor" href="#19-state-retention-and-identifiers-precisely" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Resolution.</strong> Give the first-week member record a maximum lifetime, distinguish share-back delivery metadata from handshake-relay records, list the published-guest-card open count, and disclose the 24-hour retry identifier.</p>
+<p><strong>Edits</strong></p>
+<ul>
+<li><strong>§12.2 L1115.</strong> Replace “For each new member, until their membership week's count closes: whether their card reached someone in their first week, and whether their app reported an app-to-app transfer (14.4)” with “For each new member, whether their card reached someone, whether their app reported a qualifying transfer, and the draft publications used for that check. Delete the per-member measurement when the membership week closes, at most 28 days after INV-6 (14.4).” In L1118 replace <code>and keeps this only until the week's count closes</code> with <code>and deletes this per-member measurement at weekly close, at most 28 days after INV-6</code>. The bound is up to seven days to the end of the membership week, seven for its last sharing window and fourteen for reports.</li>
+<li><strong>§12.2 L1113.</strong> Replace “That details were shared back on a token: its size, and the times and endpoints of submission and pickup” with “For a sealed share-back, the relay observes the token, size, times and network endpoints of submission and pickup. Endpoints are used during delivery and are not retained. Queue routing, size and expiry metadata are deleted with the sealed submission at pickup, key-epoch closure or seven days from acceptance, whichever comes first.” Distinguish the pooled and per-share growth counts in finding 4 from this delivery metadata.</li>
+<li><strong>§6.3 L663.</strong> Replace “The relay holds a submission until pickup or for seven days, and discards undelivered ones when their key epoch closes (6.2). It sees the token, the size, and the times and endpoints of submission and pickup, never the contents (12.2).” with the same delivery rule. Add “An unlinked digest of the random submission id may be kept through the seven-day retry lifetime so that a lost response after pickup cannot enqueue the submission again. The digest carries no token, endpoint, account or payload. Per-token admission counters expire at the end of their rate-limit period.” State the digest and counter lifetimes in §12.2 as well. At L1118 replace <code>Relay records reveal relationships</code> with <code>Handshake-relay session records reveal relationships</code> to retain the distinct 24-hour rule in §6.5 L713 and §9.5 L969.</li>
+<li><strong>§12.2 L1112.</strong> After “A guest card the guest chose to publish, in plaintext, until it expires or is withdrawn (6.3)” add a row: “The separate qualifying-open count for a published guest-card copy while the copy is live. For a publication proved to belong to a draft, its eligible open may set the first-week result under 14.4. Delete the copy-level counter on removal or expiry. Only pooled open counts and any still-live first-week result remain.” Keep the backup-copy limit in §6.3 L665.</li>
+<li><strong>§13 L1137.</strong> Replace <code>guest pages keep a first-party counting flag and send no identifier (6.3)</code> with <code>guest pages keep a first-party counting flag and send a share token and a random per-report request id. The id is retained for 24 hours for retries. No persistent identifier of the browser or person is sent (6.3)</code>. Add that 24-hour request-id store to §12.2, since journey 5 L1303 checks the inventory.</li>
+<li><strong><code>counsel.md</code> L21.</strong> Replace “It holds the submission until pickup or for seven days. SPEC.md does not yet say how long the relay keeps that delivery metadata.” with the delivery, endpoint and retry-retention wording above. At L22 replace “Opens of a published guest card are counted, apart from the figures in item 3.” with “A qualifying open is counted once per browser storage for the published copy. Its copy-level count expires with the copy. A draft publisher’s eligible open can also satisfy first-week sharing.” L31 and L35 already give the retry-id lifetime and 28-day maximum.</li>
+<li><strong><code>design-partners.md</code> L41, L70.</strong> Replace “YUNA stores no identifier of a browser or a person.” with “Guest counting sends no persistent browser or visitor identifier. A random id for each counting report is kept for 24 hours for retries.” Replace “We store no identifier of a visitor who has not chosen to share their details.” with “Guest counting keeps no persistent visitor identifier. The request-id lifetime, signup-day disclosure and first-week member record are stated in the measurement description.”</li>
+</ul>
+<p><strong>Knock-on effects.</strong> Journeys 5, 32, 34–36 should inspect the stores after pickup, key closure, seven days, weekly close and guest-copy expiry. Fixture 16 tests the separate open unit, 21 deduplication, 49 the draft exception and 55 the absence of a late member record. F5 remains open pending counsel’s written view on the actual design.</p>
+<p><strong>Owner decision needed?</strong> No for the derived 28-day maximum or the request-id correction. <strong>Yes</strong> for the proposed endpoint, queue, retry-digest and guest-copy counter retention rules.</p>
+<h2 id="additional-inconsistencies-beyond-the-19-findings">Additional inconsistencies beyond the 19 findings<a class="h-anchor" href="#additional-inconsistencies-beyond-the-19-findings" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These are separate defects or missing contracts in the specified sections. I have excluded fixture defects already accounted for above.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 5">
+<table>
+<thead>
+<tr>
+<th>Sections and Draft 7 lines</th>
+<th>Inconsistency and proposed correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>§2.6 L143–147; §14.4 L1291; §16.2 F6 L1426</strong></td>
+<td>The K equation includes joins without engagement, but F6 calls 40 first opens the break-even for K without that qualification. Write “At the hypotheses, the engaged route alone contributes one credited join per 40 first opens, since <code>1 / (0.10 × 0.25) = 40</code>. Total K also includes eligible joins without engagement.” Apply this qualification to <code>owner-decisions.md</code> L42.</td>
+</tr>
+<tr>
+<td><strong>§2.6 L136, L173; §6.3 L661, L667, L669</strong></td>
+<td>“Every share has its own token” contradicts the tokenless signed offline QR. “Carries their saved cards” also understates a collection containing opened cards the guest never saved. Use “Every token-based share has its own token” and “carries the cards the guest selects from that browser’s collection”.</td>
+</tr>
+<tr>
+<td><strong>§2.6 L173; §6.3 L667; §12.2 L1114</strong></td>
+<td>The initial browser report cannot carry the authoritative UTC date that the server assigns on receiving that same report. Have the collector timestamp the first open, return that instant on the original response and its valid retries, and require the returned date only on subsequent browser reports. <code>counsel.md</code> L31 should describe those two messages separately.</td>
+</tr>
+<tr>
+<td><strong>§6.3 L667; §12.2 L1114; §14.4 L1263; §15 L1381</strong></td>
+<td><code>{token, member-open}</code> has no browser first-open date. Also, §6.3 says the event counts only for first-week sharing, while §15 uses it for density. Bucket it by its own receipt date as in finding 4. Say that its only <strong>funnel</strong> use is first-week sharing, with the separate pooled density use disclosed.</td>
+</tr>
+<tr>
+<td><strong>§6.3 L667, L673; §12.2 L1114–1115; §14.4 L1263–1264</strong></td>
+<td>Date-only counters cannot resolve whether an open at 16:00 was before a member’s 15:00 anniversary on the same date. The K age band in finding 18 fixes the join path. For first-week sharing, set the reached flag at qualifying receipt while the exact window is open. For a draft publication, verify control and use its qualifying open in the signup window. A retrospective lookup of daily totals is insufficient.</td>
+</tr>
+<tr>
+<td><strong>§6.3 L673; §14.4 L1262; journey 33 L1337</strong></td>
+<td>“Client-reported until journey 33 demonstrates the credential” makes the credential prove too much. Passing journey 33 establishes eligible issuance, the verified timing fields and single redemption. The app still reports the chosen source, engagement and within-30-days assertion. Keep those fields labelled client-reported unless separately verified.</td>
+</tr>
+<tr>
+<td><strong>§2.6 L173; §12.2 L1114, L1118; journey 33 L1337</strong></td>
+<td>“Cannot tell … which person” is stronger than the admitted small-group inference. Promise no stored direct mapping, state the residual inference, and test the absence of a direct link in records, logs and exports. A successful log inspection cannot establish that an observer cannot infer the sender.</td>
+</tr>
+<tr>
+<td><strong>§2.6 L175; §6.3 L673; §14.4 L1289–1291; journey 35 L1339</strong></td>
+<td>Apart from waiting for the full lag, there is a weekly processing race. An on-time report may be queued when a calendar period closes. Use first receipt for eligibility and require a processing watermark through the cutoff before a report, interval or gate result is released. Otherwise the no-revision promise can freeze a wrong figure.</td>
+</tr>
+<tr>
+<td><strong>§14.3 G2 L1221; §13 L1137, L1141; §16.2 F5 L1425; journey 38 L1342</strong></td>
+<td>G2 starts collection after listing F3 and F4 but omits the written Japanese F5 answer. It also says every rate is computed at the gate where real baseline collection begins. Replace the G2 condition with “Journeys 32–38 demonstrate every rate on isolated synthetic data. Real collection starts after the partner agreements, F3, F4, and counsel’s written F5 conclusion for the collection market are in place and required notices or consent are implemented.” Expand §13’s EU/UK question to the collection, join report, member-app open and first-week result, as <code>counsel.md</code> L52 already does. If counsel requires different counting, adopt and test that rule before collecting under it.</td>
+</tr>
+<tr>
+<td><strong>§14.4 L1256, L1263; §12.2 L1115; §15 L1380</strong></td>
+<td>Reporting periods are described as UTC dates and months, first-week results close by membership week, and §15 requests a monthly first-week rate. Define membership weeks as Monday 00:00 UTC to the following Monday 00:00 UTC. At weekly close retain pooled numerator and denominator subtotals by INV-6 month for a week crossing month-end. A single published weekly total cannot be split afterwards.</td>
+</tr>
+<tr>
+<td><strong>§14.4 L1283–1289; §14.3 G3 L1222</strong></td>
+<td>The widened <code>d = 2</code> illustration at the original raw G3 sizes uses only half the required effective sample. Label those web intervals “unmet at this raw size”. At <code>d = 2</code> the raw web denominators need roughly twice the tabulated counts. First-week sharing uses independent member units in this design, so remove its <code>d = 2</code> example. Also freeze the variance estimator’s treatment of unanimous samples and too few clusters: clamping a ratio to one does not define <code>0/0</code>. Until an estimator or a predeclared conservative fallback yields a valid effective size, record an unmet statistical check.</td>
+</tr>
+<tr>
+<td><strong>§2.6 L175; §12.3 L1122; §14.4 L1289; journeys 35 and 38 L1339, L1342</strong></td>
+<td>Deletion <strong>before an unpublished gate readout</strong> removes the per-share inputs for the sharer-cluster variance while pooled event counts remain. Freeze one consistent population for numerator, denominator, sharer count and variance. One implementable choice is to exclude erased clusters from all four gate calculations, disclose the exclusion count in pooled form, and keep already published pooled reports fixed. The owner should choose this explicitly because it changes the gate sample.</td>
+</tr>
+<tr>
+<td><strong>§2.6 L175; §14.4 L1256, L1291; journey 35 L1339</strong></td>
+<td>The five-sharer publication minimum cannot be tested on an unattributed-signup cell by assigning its signups to sharers. The protocol deliberately lacks that mapping. Keep U available to the internal gate job. Withhold a public U cell unless a frozen, measurable group-level suppression rule and its complementary cells protect it without assigning individual signups to sharers.</td>
+</tr>
+<tr>
+<td><strong>§6.3 L667; journey 32 L1336; §12.2 L1114</strong></td>
+<td>A 24-hour request-id lifetime cannot deduplicate an unrestricted browser retry days later. Freeze a browser retry deadline strictly inside the server retention period, persist the original id across retries, and stop retrying after that deadline. Test a lost response at the boundary. This is separate from the sealed share-back relay’s submission id.</td>
+</tr>
+<tr>
+<td><strong>§16.2 F1 L1421; §6.3 L667, L673; §14.4 L1266–1275</strong></td>
+<td>F1 lists test devices, but the operative exclusions cover browser flags and excluded accounts. A native test device using an ordinary account could emit an anonymous member-open or join report. Apply the test-device exclusion locally before native reporting, or route the device to the isolated synthetic service. Sending a persistent device id would defeat the reporting contract.</td>
+</tr>
+<tr>
+<td><strong>§14.4 L1264; §14.3 L1222–1224</strong></td>
+<td>“With no first-year value before G5” assumes a maximum time to release that the gates do not set. Report annual K when the full 365-day owner-age window, 30-day join window and 14-day lag have matured and the cohort passes suppression. A sufficiently long qualification or retest period can reach that point before G5.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The freeze artifact should name the applied Draft 8 and fixture revisions, the written owner choices, the F2 calendar, and the evidence still outstanding. That gives G0 a checkable protocol while leaving F6 at each met baseline, F7 at the single G3 readout, and release at G5.</p>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#1-n8-is-due-before-release-pricing-and-g3">1. N8 is due before release pricing and G3</a></li><li><a href="#2-give-both-g0-funding-inputs-a-home-in-162">2. Give both G0 funding inputs a home in §16.2</a></li><li><a href="#3-remove-the-obsolete-option-label-from-fixture-31">3. Remove the obsolete option label from fixture 31</a></li><li><a href="#4-distinguish-three-different-meanings-of-late">4. Distinguish three different meanings of “late”</a></li><li><a href="#5-supply-the-missing-owner-age-for-fixture-37">5. Supply the missing owner age for fixture 37</a></li><li><a href="#6-permit-ceiling-based-prices-for-the-two-partner-contracts">6. Permit ceiling-based prices for the two partner contracts</a></li><li><a href="#7-define-the-pre-release-substitute-for-a-direct-store-signup">7. Define the pre-release substitute for a direct store signup</a></li><li><a href="#8-require-both-recruitment-filings-by-g0">8. Require both recruitment filings by G0</a></li><li><a href="#9-require-alias-authority-in-both-signup-modes">9. Require alias authority in both signup modes</a></li><li><a href="#10-limit-the-native-recovery-claim-to-cases-the-ledger-accepts">10. Limit the native recovery claim to cases the ledger accepts</a></li><li><a href="#11-state-exactly-what-the-taga-hosting-observation-establishes">11. State exactly what the Taga hosting observation establishes</a></li><li><a href="#12-update-the-wire-identity-and-retain-the-deployment-distinction">12. Update the wire identity and retain the deployment distinction</a></li><li><a href="#13-apply-unattributed-member-accounting-independently-of-first-week-sharing-and-k">13. Apply unattributed-member accounting independently of first-week sharing and K</a></li><li><a href="#14-start-each-g3-sample-after-f6-and-precommit-the-shortfall-calendar">14. Start each G3 sample after F6 and precommit the shortfall calendar</a></li><li><a href="#15-give-g3-and-later-retests-complete-distinct-decision-rules">15. Give G3 and later retests complete, distinct decision rules</a></li><li><a href="#16-make-lateness-and-signup-period-assignment-verifiable">16. Make lateness and signup-period assignment verifiable</a></li><li><a href="#17-define-the-events-behind-the-remaining-defective-rows">17. Define the events behind the remaining defective rows</a></li><li><a href="#18-specify-the-missing-boundary-and-selection-rules">18. Specify the missing boundary and selection rules</a></li><li><a href="#19-state-retention-and-identifiers-precisely">19. State retention and identifiers precisely</a></li><li><a href="#additional-inconsistencies-beyond-the-19-findings">Additional inconsistencies beyond the 19 findings</a></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

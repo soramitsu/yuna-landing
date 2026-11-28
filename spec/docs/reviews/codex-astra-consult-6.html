@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>codex-astra-consult-6 — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/reviews/codex-astra-consult-6.html">
+<meta property="og:title" content="codex-astra-consult-6 — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/reviews/codex-astra-consult-6.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html" aria-current="page">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html" aria-current="page">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#findings-in-filing-priority">Findings, in filing priority</a><ol><li><a href="#1-sora-nexus-operators-would-be-asked-to-prove-compatibility-in-the-wrong-direction">1. SORA Nexus operators would be asked to prove compatibility in the wrong direction</a></li><li><a href="#2-the-operator-request-needs-separate-deadlines-and-a-stronger-n5-grant">2. The operator request needs separate deadlines and a stronger N5 grant</a></li><li><a href="#3-tagas-g0-agreement-installed-software-and-production-qualification-need-distinct-answers">3. Taga’s G0 agreement, installed software and production qualification need distinct answers</a></li><li><a href="#4-g0-has-no-request-for-its-production-cost-ceilings">4. G0 has no request for its production cost ceilings</a></li><li><a href="#5-the-owner-checklist-loses-f7-in-its-metadata-and-mixes-decisions-with-preparation">5. The owner checklist loses F7 in its metadata and mixes decisions with preparation</a></li><li><a href="#6-tagas-proposed-amendment-has-correct-source-anchors-but-would-adopt-several-incorrect-details">6. Taga’s proposed amendment has correct source anchors but would adopt several incorrect details</a></li><li><a href="#7-the-remaining-recipients-need-precise-questions-and-closure-evidence">7. The remaining recipients need precise questions and closure evidence</a></li></ol></li><li><a href="#input-coverage-and-timing">Input coverage and timing</a></li><li><a href="#g0-pass-conditions">G0 pass conditions</a></li><li><a href="#filing-log">Filing log</a></li><li><a href="#checks-that-held">Checks that held</a></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/reviews/codex-astra-consult-6.md</code></p>
+    <article class="markdown">
+<blockquote>
+<p>Review of the outside-request packet in <code>docs/requests/</code> at <code>7b4b2c1</code> (SPEC.md Draft 7) by Codex <code>gpt-6.2-astra</code> at ultra reasoning, read-only, 2026-11-26, against <code>../taga</code> at <code>02031dd</code> and <code>../iroha</code> at <code>67caea8965</code>. Recorded verbatim; <a href="/spec/docs/requests/g0-status.html">g0-status.md</a> section 4 records what was applied.</p>
+</blockquote>
+<p><strong>Revise the packet before filing.</strong> All 38 numbered inputs in §16.2 are mentioned somewhere in the seven drafts, but several requests would produce the wrong evidence or deliver it too late. Correct the SORA Nexus operator request first, especially the decoder test, alias authority and network-specific deadlines. Send the Taga release-contract request second, with separate G0, G2, G4 and G5 deliverables. The largest unrequested G0 decision is the owner’s production cost ceilings. F7 already has the correct G3 timing in the owner checklist and needs to be added to its coverage line and the index. The supplied packet records no filings, received decisions or measured funnel rates. I made no changes and sent nothing.</p>
+<h2 id="findings-in-filing-priority">Findings, in filing priority<a class="h-anchor" href="#findings-in-filing-priority" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="1-sora-nexus-operators-would-be-asked-to-prove-compatibility-in-the-wrong-direction">1. SORA Nexus operators would be asked to prove compatibility in the wrong direction<a class="h-anchor" href="#1-sora-nexus-operators-would-be-asked-to-prove-compatibility-in-the-wrong-direction" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong><code>docs/requests/sora-nexus-operators.md:18–26,67</code>, <code>taga-release-contract.md:302</code>, <code>SPEC.md:485–497</code> (§4.9), §§14.2–14.3 and §16.2 N2/T7.</strong> The operator request asks whether the network decodes frames produced by YUNA and Taga. The SPEC requires evidence that <strong>each pinned client build decodes the network’s frames</strong>. The Taga request asks which build goes in the manifest and stops there. Both recipients could answer exactly as asked while G0 still lacks its mandatory decoder evidence.</p>
+<p>The November 15 Taira build <code>a34b1e7a60</code>, wire hash <code>072924c3…</code> and ABI <code>7531b45d…</code> are supported. The statement that <code>9d96f872…</code> identifies the <strong>current</strong> release is stale. Iroha records it for the frozen phase-4 build. The current committed test pins <code>6dd75f60…</code>. Neither source hash establishes what a validator runs today. <span class="xref">Phase-4 evidence</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/specs/runtime/ivm_baseline_and_c10_profiles.md:593</code> · <span class="xref">Successor wire identity</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/specs/runtime/ivm_baseline_and_c10_profiles.md:914</code> · <span class="xref">Current test pin</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/snapshot/byte_accounting_tests.rs:268</code></p>
+<p><strong>Replacement for both requests:</strong> “For each network, return the operator-approved manifest, the deployment owner’s identification of each validator binary, and decode results for captured network frames from both the locked YUNA build and the pinned Taga build. Identify the input frames, builds and results. YUNA and Taga supply their respective client evidence. Acceptance-network approval is due at G0. Minamoto approval is due before G4 starts.” Network acceptance of client submissions can be an additional check. An estimated vote or rollout date belongs in correspondence and leaves N2/T7 open.</p>
+<h3 id="2-the-operator-request-needs-separate-deadlines-and-a-stronger-n5-grant">2. The operator request needs separate deadlines and a stronger N5 grant<a class="h-anchor" href="#2-the-operator-request-needs-separate-deadlines-and-a-stronger-n5-grant" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong><code>sora-nexus-operators.md:4–16,28–67</code>, <code>docs/requests/README.md:7</code>, <code>SPEC.md:497–529,1181–1184,1219–1223,1455–1465</code> (§§4.9, 4.11, 14.2, 14.3, 16.2).</strong> “G0 for everything except N1 and N8” conflates two networks, a G2 owner decision, a G1 namespace requirement and an optional capability. The index has no due-date column to correct that reading. Use the per-input schedule below. Four substantive edits also belong in the outgoing message.</p>
+<ul>
+<li><strong>Endpoint and genesis, lines 13–16.</strong> Date the TLS mismatch to November 15 and the separate inspection that identified the certificate name <code>mof2.sora.org</code> to November 16. At current Iroha HEAD, <code>nexus.mof2.sora.org:1337</code> is a configured peer. Torii has a separate local bind address. The profile specifies discriminant 753 and calls for the operator to provision the final genesis. Ask for the authoritative TLS origin and signed genesis, or an authenticated operator reference binding its digest to the production network. The repository supplies no fresh endpoint observation. <span class="xref">Validator configuration</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/configs/soranexus/nexus/config.toml:15</code> · <span class="xref">Torii bind</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/configs/soranexus/nexus/config.toml:27</code></li>
+<li><strong>Activation, lines 30–37.</strong> The observed 404 means the queried account had no current signing key. The current handler returns a key and generation when one exists. A 404 cannot establish activation state. Iroha’s governed-proposer limitation explicitly concerns the <strong>lifecycle addition</strong>. Ask governance whether it also applies to the signing-key addition. Keep both pieces of activation evidence, the operator’s committed-selection read and the funded YUNA account’s applied transaction. <span class="xref">Signing-key handler</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_torii/src/account_signing_keys.rs:59</code> · <span class="xref">Successful read-back</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_torii/src/account_signing_keys.rs:114</code> · <span class="xref">Governance status</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/status.md:14</code></li>
+<li><strong>Namespace, lines 45–55.</strong> The request and N5 at <code>SPEC.md:1459</code> allow alias-manager authority <strong>or</strong> an onboarding token. Follow §4.11 at <code>SPEC.md:529</code>. Renewal and rebinding require a scoped alias manager in either signup mode. Replace the alternative with “Supply the domain registration, any required committee endorsement, and evidence of the operator account’s alias-management scope. Supply the scoped token for the readiness survey and for sponsored onboarding if selected.” The configured token scope really is one domain or one data space. <span class="xref">Alias permission</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_executor_data_model/src/permission.rs:387</code> · <span class="xref">Onboarding scope</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_config/src/parameters/actual.rs:7719</code></li>
+<li><strong>Partner accounts, lines 61–67.</strong> F4 leaves the choice of network and the G5 disposition to the owner with the operators. The letter presupposes the acceptance network and asks only about stability until release. Eight consecutive weeks applies to employer usage. The event criterion is a paid edition, and collection may last substantially longer. Ask which networks the operators can support, how long identity and state will persist, what reset notice they can give, and which account dispositions they can support at G5. Record the owner’s choice by G2. <code>SPEC.md:1249,1291,1424</code>.</li>
+</ul>
+<h3 id="3-tagas-g0-agreement-installed-software-and-production-qualification-need-distinct-answers">3. Taga’s G0 agreement, installed software and production qualification need distinct answers<a class="h-anchor" href="#3-tagas-g0-agreement-installed-software-and-production-qualification-need-distinct-answers" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong><code>taga-release-contract.md:4–6,14–24,184–188,293–311</code>, <code>docs/requests/README.md:9</code>, <code>SPEC.md:1185–1186,1219–1224,1433–1439,1447</code> (§§5, 14.2, 14.3, 16.2).</strong> The blanket G0 deadline followed by “answer the questions when you can” gives the recipient no usable priority. D5 records the YUNA owner’s adoption decision. T1 still requires the change in <strong>Taga’s</strong> approved plan and ledger. A favorable reply to the cover note cannot supply an installation, a mainnet profile or Kasumi’s qualification.</p>
+<p>Replace the cover-note ask with the following schedule.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Written answer or artifact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>G0</strong></td>
+<td><strong>T1</strong> — adopted <code>PLAN.md</code> and <code>goals.json</code> revisions, including the work-profile privacy change. <strong>T2</strong> — final contract text agreed with YUNA Workstream 8, with placeholders resolved. <strong>L3</strong> — Taga’s expected commercial release relative to YUNA G5 and a joint owner decision about the employer as first workspace. <strong>T7</strong> — Taga build and successful acceptance-network decode evidence for the operators’ manifest.</td>
+</tr>
+<tr>
+<td><strong>G2</strong></td>
+<td><strong>T3</strong> — an identified, labeled, linkable Taga-on-Kasumi acceptance installation running the agreed flows, with results. <strong>T5</strong> — installed reviewed acceptance profile, simulation payout and Japanese wage-refusal evidence for journey 9. If operators choose another acceptance network, Taga must identify and qualify the corresponding profile.</td>
+</tr>
+<tr>
+<td><strong>Before and at G4</strong></td>
+<td><strong>T7</strong> — Minamoto build and decode evidence in the approved manifest before G4 starts. <strong>T5</strong> — accepted, tested mainnet profile and successful destination registration for the G4 journey.</td>
+</tr>
+<tr>
+<td><strong>G5</strong></td>
+<td><strong>T4</strong> — qualification of the exact composed production installation, with Taga’s and Kasumi’s evidence and the applicable Kasumi release gates closed. A proposed host or date is an interim answer.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The index lists T1 and T4 as blockers but drops <strong>the mainnet-profile portion of T5</strong>, explicitly labeled at <code>SPEC.md:1437</code>. Section 14.2 also requires the change to be built and qualified in a linkable installation and requires the manifest containing T7. Describe T2, T3 and T7 as parts of those release dependencies. Qualification of a country for <strong>real wages</strong> is a market condition.</p>
+<p>Q7 and the proposed acceptance row at lines 227, 286 and 303 still leave journey 9’s behavior open. Draft 7 settled it. Replace the question with “Confirm the acceptance simulation and refusal of a Japanese wage run even with employee consent. Qualify destination registration on Minamoto. Identify any country and legal entity separately qualified for a real wage payment.” Taga supplies technical qualification, the owner and counsel contribute the jurisdiction decision, and Kasumi supplies its part of T4. Q5’s first-workspace decision and Q12’s expected capture volume also need YUNA input. Q9 should distinguish Taga’s notice-version mechanism from counsel’s judgment about the notice. <code>SPEC.md:612,1204,1307,1436–1437</code>.</p>
+<h3 id="4-g0-has-no-request-for-its-production-cost-ceilings">4. G0 has no request for its production cost ceilings<a class="h-anchor" href="#4-g0-has-no-request-for-its-production-cost-ceilings" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong><code>owner-decisions.md:16–19,33–40</code>, <code>sora-nexus-operators.md:5,59</code>, <code>SPEC.md:1027–1029,1462,1692</code> (§§11.2, 14.3–14.4, 16.2 N8/O1–O3).</strong> Section 11.2 requires <strong>seven production cost ceilings at G0</strong>. O1 covers numeric targets in §14.4, O2 covers workload, O3 covers selling prices and N8 supplies actual network costs. None asks the owner to set these ceilings.</p>
+<p>Add to the G0 checklist and §16.2: “Record the approved production cost ceiling per member, with unit, period and assumptions, for Minamoto alias lease and renewal, Minamoto sponsored identity transactions, AI usage, storage and sync, recovery support, store commission and hardware returns.”</p>
+<p>Correct N8 in both directions. Its §16.2 row says G0, while the operator letter allows G4. <strong>Follow §11.2 and the explicit Draft 7 reconciliation at <code>SPEC.md:1692</code>.</strong> Set ceilings at G0. Obtain actual Minamoto terms as soon as the endpoint serves and <strong>before price/free-tier approval and before G3 margin measurement</strong>. This can make a working N1 endpoint commercially necessary earlier than the formal G4 entrance deadline. Taira’s observed prices cannot approve the production budget.</p>
+<h3 id="5-the-owner-checklist-loses-f7-in-its-metadata-and-mixes-decisions-with-preparation">5. The owner checklist loses F7 in its metadata and mixes decisions with preparation<a class="h-anchor" href="#5-the-owner-checklist-loses-f7-in-its-metadata-and-mixes-decisions-with-preparation" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong><code>owner-decisions.md:4–29,33–54</code>, <code>docs/requests/README.md:13</code>, <code>SPEC.md:1219–1224,1291,1395–1411,1421–1427,1445–1448,1698</code> (§§14.3–14.4, 16.1–16.2).</strong></p>
+<ul>
+<li><strong>F7 is requested at line 28.</strong> Both the file’s “Covers” line and the index omit it. Add <code>F6–F7</code> to both and retain “At the G3 readout.” F6 remains the written decision for each mature baseline, before that rate’s fresh G3 sample. A rate standing as a miss keeps G5 open pending the specified remediation and retest.</li>
+<li>Move <strong>Protocol</strong>, line 29, out of “Later.” Its five proposed values have a request but no dedicated §16.2 row. The line also falls short of adopting the entire protocol frozen by §14.3. Request a dated G0 decision identifying the protocol and fixture revision, definitions and exclusions, sample sizes, cluster unit and interval method, readout dates and decision rule, including the five proposed choices. F1 at line 11 also needs the excluded test/staff accounts and test devices. None of these decisions measures or confirms a funnel rate.</li>
+<li>Add the conditional <strong>N4 acceptance-route assignment</strong> to D2 at line 10. Label D2 as an owner assignment for named blockers. Assigning a person does not supply those blockers. For D8, record the scale assumption and dated recruitment plan at G0. Section 14.3 expressly allows figures dependent on unnamed partners to remain assumptions. Signed, priced and sized partners are required before G2 collection.</li>
+<li>Relabel lines 13–17 so the owner can <strong>initiate</strong> F3/F4 and pricing work now. F3/F4 must be in place by G2, T6 before the design-partner contract, and O3 for contracts and commercial acceptance, subject to §11.2. Add actual Apple and Google pre-release distribution requests to their outgoing messages. The internal checklist alone cannot evidence either platform filing.</li>
+<li>Treasury lines 33–40 put the domain purchase and AI budget inside “four budgets on each network” and label them all blockers. N7 covers three sponsor programs and a separate renewal reserve. Namespace acquisition belongs with N5. D2 assigns the AI budget, and C2 is the AI <strong>contract</strong> blocker. Ask treasury to return actual per-network funding evidence, projected spend, amounts and top-up authority for the three 30-day programs and 60-day renewal reserve. Keep the 14-day sponsor alert. Size the acceptance funding on its own timetable.</li>
+<li>The owner header also says “the open decisions in 16.1,” while the index names D2/D8. State which decisions this dispatch seeks, identify T6 as D5’s open pricing part, and label D1/D3/D4/D6/D7/D9/D10 as defaults under review. Record only choices the owner actually makes.</li>
+</ul>
+<h3 id="6-tagas-proposed-amendment-has-correct-source-anchors-but-would-adopt-several-incorrect-details">6. Taga’s proposed amendment has correct source anchors but would adopt several incorrect details<a class="h-anchor" href="#6-tagas-proposed-amendment-has-correct-source-anchors-but-would-adopt-several-incorrect-details" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong><code>taga-release-contract.md:72–89,111–133,154–182,204,219–228,259–286,297–311</code>; §§5.3–5.5, 14.5, 16.2 T2/T5.</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>Request lines</th>
+<th>Finding and replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>129–133, 220, 298</td>
+<td>The proposal assigns capture acceptance to <code>crm.approve</code>. Draft 7 §5.3 at <code>SPEC.md:572</code> says a CRM editor or owner-set policy accepts. Taga’s <code>edit</code> and <code>approve</code> grants confer different authority. Preserve the editor rule or obtain a joint written T2 change and use it in the acceptance row. <span class="xref">Taga grant semantics</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/authorization.md:9</code></td>
+</tr>
+<tr>
+<td>154–165, 297, 311</td>
+<td>Specify the reviewed <strong>inclusive start and exclusive end UTC instants</strong>, including scheduled boundaries. Q1 needs an outcome when zero or several teams match an employment. The proposed owner-only wording should preserve Taga’s existing narrow approval-directory display-name exception, which Q15 correctly identifies. <span class="xref">Employment boundaries</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/people.md:105</code> · <span class="xref">Directory fields and readers</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/authorization.md:194</code></td>
+</tr>
+<tr>
+<td>259–270</td>
+<td>The alternative allocation skips <strong>row 9</strong>, the snapshot/delta, cursor-reset and full-resynchronization work required for journey 20. It lists seven distinct workstreams and says six. Assign row 9 explicitly and correct the count.</td>
+</tr>
+<tr>
+<td>111–115, 180–182</td>
+<td>“32 writes per command” holds for ordinary record commands. Taga also supports staged bulk commands of up to 4,096. Say “CRM uses ordinary commands capped at 32 writes and continues larger changes idempotently.” Replace “no versioned routes” with “Partner routes use <code>/api/v1</code> and upgrade with the installed contract.” <span class="xref">Record limits</span> <code class="xref-target" title="Not published on this site">~/dev/taga/src/platform/records.rs:45</code> · <span class="xref">API contract</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/PLAN.md:21</code></td>
+</tr>
+<tr>
+<td>204, 300–304, 310</td>
+<td><code>PLAN.md:132–148</code> covers country scope and qualification generally. Cite the payroll rules for the wage restriction. The November 5 hosting evidence establishes a 502 and absent backend on the <strong>observed public origin</strong>. It cannot establish present absence on every public host. Q14’s hold discrepancy is real and source-resolvable. Ask for a documentation correction and installed journey-23 evidence. <span class="xref">Wage rule</span> <code class="xref-target" title="Not published on this site">~/dev/taga/src/platform/payroll/payment_methods.rs:37</code> · <span class="xref">Hosting observation</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/evidence/2026-11-05-ovh-hosting-observation.md:17</code> · <span class="xref">Stale hold text</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/personal-wallets.md:158</code> · <span class="xref">Payout hold implementation</span> <code class="xref-target" title="Not published on this site">~/dev/taga/src/platform/treasury/runs.rs:606</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="7-the-remaining-recipients-need-precise-questions-and-closure-evidence">7. The remaining recipients need precise questions and closure evidence<a class="h-anchor" href="#7-the-remaining-recipients-need-precise-questions-and-closure-evidence" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Iroha maintainers — revise before sending.</strong> <code>iroha-maintainers.md:4,10–21</code>, <code>SPEC.md:364–372,1410,1465</code> (§§4.4, 14.2, 16.1 D10, 16.2 N11). Both recovery paths call the same controller-replacement routine. It refuses an account referenced as authority, source or destination in a retained settlement receipt. The personal-wallet payment builder uses <code>SettleAtomic</code>. The general wallet-controlled opt-out requested is a genuine gap, although Iroha also has narrower asset-specific transfer controls. The conclusion at line 19 and <code>SPEC.md:372</code> overpromises. A future opt-out cannot clear existing receipts, and other retained uses independently constrain rekeying. Rebinding is the open D10 default and has its own preconditions, including a primary-alias conflict. Replace the final ask with “Return a written disposition covering existing receipts, future receipts and remaining restrictions. If implemented, identify the change, release and evidence for the cases it supports.” A preference in principle can answer the filing while N11 stays open and nonblocking. <span class="xref">Shared recovery call</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/account.rs:834</code> · <span class="xref">Receipt guard</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/multisig.rs:1474</code> · <span class="xref">Other rekey restrictions</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/multisig.rs:532</code> · <span class="xref">Rebinding preconditions</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/crates/iroha_core/src/smartcontracts/isi/sns.rs:523</code> · <span class="xref">Taga payment builder</span> <code class="xref-target" title="Not published on this site">~/dev/taga/crates/taga-nexus/src/payment/mod.rs:88</code></p>
+<p><strong>Counsel — revise and add the registrar dispatch.</strong> <code>counsel.md:4–9,22–26,36,42–49</code>, <code>SPEC.md:1132–1147,1190–1204,1425,1449,1474</code> (§§13, 14.2, 16.2). F5 is due in Japan <strong>before collection</strong> and elsewhere before use there. The G0 protocol freeze does not move every legal conclusion or every rejected position to G0. Japan’s L5 conclusion blocks first-market release. Further-market conclusions govern availability there. Request dated written conclusions by jurisdiction, the applicable design/notice and any conditions. Supply Draft 7’s actual report, retention and ingress description for F5. Lines 23 and <code>design-partners.md:27</code> should both say that an employee can register a payout destination and that Taga refuses an actual Japanese XOR wage run even with consent. The claim to cover every §13 counsel cell also needs the submission-time guideline text and wallet precedent, Apple NFC agreement and fees, and Google/Microsoft mailbox qualification questions. Counsel can clear the marks and advise on the domain. C4 also requires a separate owner/registrar action and evidence of registration or control of the selected production domain.</p>
+<p><strong>Commercial counterparts — split and complete the submissions.</strong> <code>commercial-counterparts.md:5–24,28–54</code>, <code>SPEC.md:1187–1189,1198–1202,1224–1226,1309,1471–1475</code> (§§10, 13, 14.2–14.5, 16.2). The sections describe flows but ask variously for descriptions, preliminary review, a quote or the start of verification. Give each processor, store and provider its own addressed submission and reviewable flows. Ask for processor and store agreements and the later store approval record for C1, an executed contract with exact retention terms for C2, and manufacturer terms plus delivered samples and test hardware for C3. For C5, retain the application reference now and the actual NFC entitlement or provider-specific mailbox disposition when received. File C5 on day one. Its absence selects the documented device/provider fallback. Add F3 to the Apple and Google messages.</p>
+<p><strong>Design partners — suitable for recruitment only after tailoring.</strong> <code>design-partners.md:3–6,18–37</code>, <code>SPEC.md:1219–1221,1249,1445–1446</code> (§§14.2–14.4, 16.2). Send separate requests to an actual employer and organiser. A recruitment request can seek names, estimates and dates at G0. A request for signature “at the stated price” needs an actual JPY offer. Ask for the contracting employer’s legal name and organiser’s identity, and include the acceptance and renewal terms for <strong>both</strong>. Only the employer is currently asked for a written renewal commitment. The event requires a paid edition that actually runs. Distinguish a conditional recruitment pledge from later payment, usage and written renewal evidence. Supply the measurement terms the partners are asked to accept and correct the Japan destination wording.</p>
+<p><strong>Recipient access applies to all seven.</strong> <code>sora-nexus-operators.md:4–9</code> and <code>counsel.md:9</code> explicitly identify Draft 6 as the current design. Replace that with <strong>Draft 7, <code>7b4b2c1</code></strong>. Taga line 6 accurately records preparation against <code>ba3cdd4</code>. Preserve it as provenance and identify the outgoing Draft 7 revision separately. <strong>Inference:</strong> access to YUNA’s repository, the review records and another project’s sibling checkout is unestablished. Attach the relevant pinned sections, survey extract, journeys or commercial flows, or provide recipient-accessible immutable links. Use Taga- and Iroha-relative paths for their maintainers. Replace the Taga cover-note placeholders. The owner checklist is an internal decision record, with a separate treasury dispatch.</p>
+<h2 id="input-coverage-and-timing">Input coverage and timing<a class="h-anchor" href="#input-coverage-and-timing" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The following maps every §16.2 input and D2/D8. “Blocker” follows §14.2 and the explicit §16.2 labels. A mandatory gate deliverable can be identified by its gate without inventing a separate release-blocker label.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 3">
+<table>
+<thead>
+<tr>
+<th>Inputs</th>
+<th>Draft asking</th>
+<th>Deadline and blocker reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F1, F2</strong></td>
+<td>Owner for both, design partners for F2</td>
+<td>G0 lead, exclusions and dated collection plan. Partner-dependent quantities may be assumptions. Owner and partner F2 requests are complementary.</td>
+</tr>
+<tr>
+<td><strong>F3, F4</strong></td>
+<td>Owner for both, operators for F4</td>
+<td>File outward requests now. Distribution and the written partner-network/G5 account plan must be in place by G2. F3 lacks its platform-facing ask. F4’s two drafts disagree on whether the network has already been chosen.</td>
+</tr>
+<tr>
+<td><strong>F5, F6, F7</strong></td>
+<td>Counsel for F5, owner for F6/F7</td>
+<td>Japan before collection and other markets before use. F6 after each mature baseline and before its fresh G3 sample. F7 at G3. Hypotheses stay unmeasured until valid observations exist.</td>
+</tr>
+<tr>
+<td><strong>T1, T2, T3, T4, T5</strong></td>
+<td>Taga</td>
+<td>G0 agreement and adoption for T1/T2, G2 installation and acceptance-profile journey for T3/T5, G4 mainnet-profile journey for T5, G5 composed qualification for T4. Blocker distinctions are in finding 3.</td>
+</tr>
+<tr>
+<td><strong>T6, T7</strong></td>
+<td>Owner for T6, operators and Taga for T7</td>
+<td>T6 before the partner contract, priced in JPY against both Taga employee rates. T7 is part of N2 at G0 and before G4. Both T7 requests need the same decode artifact.</td>
+</tr>
+<tr>
+<td><strong>L1, L2</strong></td>
+<td>Design partners, with owner F2/D8 recruitment</td>
+<td>G0 dated recruitment plan. Both paying partners are release blockers and must be signed, priced and sized before G2 collection. Commercial acceptance follows actual use.</td>
+</tr>
+<tr>
+<td><strong>L3, L4, L5</strong></td>
+<td>Taga and owner for L3, owner for L4, counsel for L5</td>
+<td>L3 joint timing/first-workspace answer and L4 internal launch programme at G0. L3’s two requests are compatible once Taga’s “when you can” is corrected. L5 blocks Japan.</td>
+</tr>
+<tr>
+<td><strong>N1, N2, N3, N4</strong></td>
+<td>Operators and governance</td>
+<td>N1 blocks G4 entry. N2 approved manifest and N3 activation evidence on acceptance by G0 and Minamoto before G4. Both block release. N4 is the G0 choice <strong>if</strong> Taira cannot activate and forms part of that blocker.</td>
+</tr>
+<tr>
+<td><strong>N5, N6</strong></td>
+<td>Operators, with endorsement authority for N5</td>
+<td>N5 namespace/authority is a blocker, acceptance by G1 and production at G4. N6 supplies the credentialed pass at G0 on acceptance, with Minamoto equivalents before G4.</td>
+</tr>
+<tr>
+<td><strong>N7, N8</strong></td>
+<td>Owner’s treasury section for N7, operators for N8</td>
+<td>N7 funded sponsors and renewal reserve are blockers for the relevant networks and journeys 6/15. Acceptance signup already needs sponsorship at G1, and G4 needs production funding. N8 actuals precede price/free-tier approval and G3 margins.</td>
+</tr>
+<tr>
+<td><strong>N9, N10, N11</strong></td>
+<td>Operators for N9/N10, Iroha maintainers for N11</td>
+<td>N9 comes from the deployment owner with each manifest. Attempt N10 in the credentialed pass and record the answer or evidence-retention fallback. Positive historical lookup and the N11 upstream change are both nonblocking.</td>
+</tr>
+<tr>
+<td><strong>C1, C2, C3, C4, C5</strong></td>
+<td>Commercial for C1/C2/C3/C5, counsel for C4</td>
+<td>C1–C4 block release. C1 supports journey 11, C3 the device matrix. C4 lacks the registrar dispatch. C5 is a day-one filing and a device/provider condition.</td>
+</tr>
+<tr>
+<td><strong>O1, O2, O3</strong></td>
+<td>Owner</td>
+<td>O1 non-funnel targets and O2 workload inputs at G0. O3 JPY prices by partner contracts and commercial acceptance, after the §11.2 cost prerequisite for approval.</td>
+</tr>
+<tr>
+<td><strong>D2, D8</strong></td>
+<td>Owner</td>
+<td>Assign the named authorities and budget owners under D2. Record the D8 scale decision and recruitment responsibility at G0, with partner agreements before G2 collection. Underlying network deliveries and paying partners carry the release blockers.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Index reconciliation.</strong> The numbered-ID lists in the first six “Covers” lines match <code>docs/requests/README.md:7–12</code>. The owner file and index <strong>both omit F7 from their lists</strong>, despite the body requesting it. Their decision descriptions also differ as noted above. No numbered input is wholly absent from the bodies. Partial coverage remains material, particularly F1, F3, N5, N7, T7 and C4. The shared IDs are F2, F4, T7 and L3. The index should identify the contributor and the person who can accept each joint artifact.</p>
+<h2 id="g0-pass-conditions">G0 pass conditions<a class="h-anchor" href="#g0-pass-conditions" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Every condition in the G0 row is accounted for below. The governing text is <code>SPEC.md:1219</code> (§14.3), with §4.9 defining the network evidence and §14.4 defining the workload and growth protocol.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 4">
+<table>
+<thead>
+<tr>
+<th>G0 condition</th>
+<th>Outside contribution or internal evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fix the acceptance network</td>
+<td>Operators/governance confirm Taira or supply the authorized N4 route. The owner assigns responsibility under D2.</td>
+</tr>
+<tr>
+<td>Approve its compatibility manifest</td>
+<td>Operators approve N2, deployment owner supplies N9, and YUNA/Taga provide locked builds and T7 decode evidence.</td>
+</tr>
+<tr>
+<td>Evidence signing-key activation</td>
+<td>N3 governance and operator selection evidence, plus engineering’s funded YUNA commissioning account and applied transaction identifying account, key and generation.</td>
+</tr>
+<tr>
+<td>Record both survey passes</td>
+<td>Engineering records anonymous and credentialed passes. Operators supply N6 token/runtime facts and help resolve N10. Repeat on Minamoto when it serves. Its manifest, activation evidence and both real passes are required before G4 starts. “Unreachable” cannot satisfy that condition.</td>
+</tr>
+<tr>
+<td>Freeze the workload and decide storage</td>
+<td>Owner supplies O2 and the D8 scale, seats, event-size assumptions and priced hardware budget. Engineering completes the §14.4 workload profile and runs the capacity test that decides D6.</td>
+</tr>
+<tr>
+<td>Decide the shell and close native spikes</td>
+<td>Internal engineering evidence for shell selection, Rust core on iOS and Android, NFC plugins including Android card emulation, optical carriers from camera frames, push, passkey backup per platform and on-device embedding. No outside input row is needed for these tests.</td>
+</tr>
+<tr>
+<td>Close the web counting and carry-over spike</td>
+<td>Engineering measures collection/flag persistence and <strong>Open in the app</strong> on reference browsers and LINE/main-mail in-app browsers, on iOS and Android, covering installed, absent, cold-start and browser-open paths. Record inline size per path and verify signup without carry-over or credit on failures.</td>
+</tr>
+<tr>
+<td>Agree the Taga contract change</td>
+<td>T1 adopted Taga plan and ledger plus T2 agreed contract with Workstream 8. D5’s YUNA-side decision and a filed letter alone are insufficient.</td>
+</tr>
+<tr>
+<td>File every outside request</td>
+<td>Owner records each actual dispatch, including separate recipients within a draft. Record actual owner decisions separately. An unnamed recipient or an unsent template supplies no filing evidence.</td>
+</tr>
+<tr>
+<td>Confirm numeric targets outside the growth funnel</td>
+<td>Owner gives a dated O1 confirmation or changes against the pinned §14.4 table.</td>
+</tr>
+<tr>
+<td>Freeze the growth protocol</td>
+<td>Engineering and the named lead identify definitions, exclusions, fixtures, sample sizes, cluster unit, interval method, readouts and decision rule. Owner records the protocol choices. Journey 37 covers fixtures 1–27 and journey 38 covers 28–61. G0 freezes them and G2 requires the journeys to pass. <code>SPEC.md:1341–1342</code>.</td>
+</tr>
+<tr>
+<td>Name the evidence owner and record the collection plan</td>
+<td>F1 lead and exclusion list. F2 owner/partner plan identifies recruiter and deadline, expected first opens, sharers, new members and event editions per sample, assumed design effect, enrolment, maturity, report lag and decision dates. Label unnamed-partner figures as assumptions.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Two omissions have different fixes. <strong>The seven §11.2 cost ceilings have neither an input row nor an owner ask.</strong> The <strong>full protocol freeze</strong> has no dedicated input row and has only a partial, misplaced owner ask at <code>owner-decisions.md:29</code>. Internal spikes, survey execution, the capacity test and the filing act itself can remain engineering or owner evidence without new outside-input rows.</p>
+<h2 id="filing-log">Filing log<a class="h-anchor" href="#filing-log" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><code>docs/requests/README.md:3,15–21</code> gets the filing-versus-closure rule right. Its six columns cannot reconstruct an actual dispatch. “Sent to (role)” loses the recipient, “Reference” can point to a draft later edited, and one answer cell cannot represent partial or conflicting replies. “One per recipient” also conflicts with the commercial, partner and owner/treasury drafts.</p>
+<p>Use one row per <strong>actual event</strong>, linked by filing ID:</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 5">
+<table>
+<thead>
+<tr>
+<th>Columns</th>
+<th>What to record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filing ID, event ID, related event, input IDs</td>
+<td>Which dispatch, reply, attachment, owner decision or closure the event concerns.</td>
+</tr>
+<tr>
+<td>Event type and actual timestamp with time zone</td>
+<td>Sent, received, owner decision recorded, artifact verified, or SPEC revision published.</td>
+</tr>
+<tr>
+<td>Actual sender, recipient, organisation, role and destination</td>
+<td>Identify the person, address, account or official intake that actually received or issued it.</td>
+</tr>
+<tr>
+<td>Channel/form, subject or title, message/ticket/submission ID</td>
+<td>Distinguish email, issue, portal submission, signed document and internal decision.</td>
+</tr>
+<tr>
+<td>Exact content and attachments</td>
+<td>Immutable copy or versioned reference to the transmitted body, packet revision, attachments and digests, including edits made while sending. Use protected references for restricted artifacts.</td>
+</tr>
+<tr>
+<td>Actual reply, artifact and scoped outcome</td>
+<td>Link each received reply to the dispatch. Record which input, network, market or gate the artifact covers, what remains open, and the later SPEC revision only when published.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Leave the log empty until an event occurs. Record resends, separate recipients, partial replies, refusals and later artifacts as separate events. An acknowledgement or ETA is a received answer. Close an input only when the specific written decision, agreement, grant, installed evidence or qualification it requires has arrived and been checked. A checklist entry cannot stand in for a treasury dispatch, and a default cannot stand in for the owner’s written decision.</p>
+<h2 id="checks-that-held">Checks that held<a class="h-anchor" href="#checks-that-held" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>I read the supplied YUNA directory identified as <code>7b4b2c1</code>. It contains Draft 7 and no <code>.git</code> metadata for independently resolving its commit. The sibling committed HEADs I checked were <strong>Taga <code>02031ddd24129625c3ea4818db159af8f3bb5d8b</code></strong> and <strong>Iroha <code>67caea89654e8537b1557d3013f0d8674f30c056</code></strong>. The network claims above use dated captures and committed source. I did not probe a live network.</li>
+<li>The November 15 survey supports the reported Taira build, wire and ABI values, protected runtime reads and three unregistered <code>yuna</code> names. The Taga fork, upstream base and <code>qualification: false</code> are correctly cited. <span class="xref">Taga SDK lock</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/iroha-sdk.lock.json:17637</code></li>
+<li>Taga’s plan insertion points, quoted existing text, employee pricing, paid provisioning, role bundles, team membership limitation, sealed-field references and generated client languages checked out. All 16 ledger workstreams were <code>in_progress</code>. The proposed G17 dependencies are acyclic, and the cited <code>status.py</code> and <code>test_status.py</code> lines identify the required validator edits. The G17 work remains a proposal.</li>
+<li>The Taga sources support the absent reviewed Taira profile, separate mainnet-profile requirement, all 25 country packages being unqualified, the Japanese wage refusal, the approval-directory exception and Q14’s document/code discrepancy. The fixtures are synthetic and the evidence table records zero observed samples. I checked their gate coverage and timing without duplicating the separate arithmetic and privacy review.</li>
+</ul>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#findings-in-filing-priority">Findings, in filing priority</a><ol><li><a href="#1-sora-nexus-operators-would-be-asked-to-prove-compatibility-in-the-wrong-direction">1. SORA Nexus operators would be asked to prove compatibility in the wrong direction</a></li><li><a href="#2-the-operator-request-needs-separate-deadlines-and-a-stronger-n5-grant">2. The operator request needs separate deadlines and a stronger N5 grant</a></li><li><a href="#3-tagas-g0-agreement-installed-software-and-production-qualification-need-distinct-answers">3. Taga’s G0 agreement, installed software and production qualification need distinct answers</a></li><li><a href="#4-g0-has-no-request-for-its-production-cost-ceilings">4. G0 has no request for its production cost ceilings</a></li><li><a href="#5-the-owner-checklist-loses-f7-in-its-metadata-and-mixes-decisions-with-preparation">5. The owner checklist loses F7 in its metadata and mixes decisions with preparation</a></li><li><a href="#6-tagas-proposed-amendment-has-correct-source-anchors-but-would-adopt-several-incorrect-details">6. Taga’s proposed amendment has correct source anchors but would adopt several incorrect details</a></li><li><a href="#7-the-remaining-recipients-need-precise-questions-and-closure-evidence">7. The remaining recipients need precise questions and closure evidence</a></li></ol></li><li><a href="#input-coverage-and-timing">Input coverage and timing</a></li><li><a href="#g0-pass-conditions">G0 pass conditions</a></li><li><a href="#filing-log">Filing log</a></li><li><a href="#checks-that-held">Checks that held</a></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

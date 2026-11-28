@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>G0 status and closing evidence — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/requests/g0-status.html">
+<meta property="og:title" content="G0 status and closing evidence — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/requests/g0-status.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html" aria-current="page">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html" aria-current="page">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#1-g0-conditions-with-what-remains">1. G0 conditions, with what remains</a><ol><li><a href="#11-the-g0-row-of-143">1.1 The G0 row of 14.3</a></li><li><a href="#12-set-at-g0-by-other-sections">1.2 Set at G0 by other sections</a></li></ol></li><li><a href="#2-what-closes-each-input">2. What closes each input</a><ol><li><a href="#21-network">2.1 Network</a></li><li><a href="#22-taga">2.2 Taga</a></li><li><a href="#23-launch-cohort-d11">2.3 Launch cohort (D11)</a></li><li><a href="#24-privacy-and-counsel">2.4 Privacy and counsel</a></li><li><a href="#25-growth">2.5 Growth</a></li><li><a href="#26-commercial-and-owner">2.6 Commercial and owner</a></li></ol></li><li><a href="#3-check-against-specmd-draft-8">3. Check against SPEC.md Draft 8</a><ol><li><a href="#31-coverage-journeys-37-and-38-and-the-requests">3.1 Coverage, journeys 37 and 38, and the requests</a></li><li><a href="#32-the-counting-fixtures-rechecked">3.2 The counting fixtures, rechecked</a></li><li><a href="#taga-packet-check-2026-11-28">Taga packet check, 2026-11-28</a></li></ol></li><li><a href="#4-the-19-findings-against-draft-7-and-what-draft-8-did">4. The 19 findings against Draft 7, and what Draft 8 did</a></li><li><a href="#5-independent-work">5. Independent work</a><ol><li><a href="#51-review-of-draft-8">5.1 Review of Draft 8</a></li></ol></li><li><a href="#6-findings-for-the-next-draft">6. Findings for the next draft</a></li><li><a href="#7-record-of-the-2026-11-26-check-against-draft-7">7. Record of the 2026-11-26 check against Draft 7</a><ol><li><a href="#71-check-against-specmd-draft-7-143-144-and-162">7.1 Check against SPEC.md Draft 7: 14.3, 14.4 and 16.2</a></li><li><a href="#72-independent-checks-of-the-draft-7-requests">7.2 Independent checks of the Draft 7 requests</a></li><li><a href="#73-the-19-findings-recorded-against-draft-7">7.3 The 19 findings recorded against Draft 7</a></li></ol></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/requests/g0-status.md</code></p>
+    <article class="markdown">
+<h1 id="g0-status-and-closing-evidence">G0 status and closing evidence<a class="h-anchor" href="#g0-status-and-closing-evidence" aria-hidden="true" tabindex="-1">#</a></h1>
+<p><strong>On 2026-11-28 (UTC), G0 is open.</strong> No outside request has been filed, and no reply has been received; the owner stated so in writing that day. The owner decided D2 and confirmed D8's member assumption on 2026-11-28 (<a href="/spec/docs/requests/received/2026-11-28-owner-1.html">record</a>). No other owner decision has been recorded since D5 and D11 on 2026-11-25. G0 stays open until every request in the <a href="/spec/docs/requests/README.html#filing-plan">filing plan</a> is filed, the owner's decisions are recorded, and each condition below is documented by the written evidence named for it.</p>
+<p><strong>Basis.</strong></p>
+<ul>
+<li>
+<p>SPEC.md Draft 8, on branch <code>claude/spec-draft-8</code>, and the <a href="/spec/docs/acceptance/growth-counting-fixtures.html">counting fixtures</a> revised with it. Draft 7 was <code>7b4b2c1</code>; this packet was last reconciled at <code>08f3373</code>.</p>
+</li>
+<li>
+<p>The owner's written decisions and statement of 2026-11-28 (<a href="/spec/docs/requests/received/2026-11-28-owner-1.html">record</a>).</p>
+</li>
+<li>
+<p><code>../taga</code> on 2026-11-28: shared <code>origin/master</code> still at <code>02031dd</code>; integration branches compared in the Taga packet check in section 3.</p>
+</li>
+<li>
+<p><code>../iroha</code> at <code>dc415ed6bb</code> (<code>origin/optimizations</code>), 76 commits after <code>67caea8965</code>, for the rechecks Draft 8 names. <code>status.md</code> changed in 12 lines, none about Taira's governed proposer.</p>
+</li>
+<li>
+<p>A TLS check of <code>https://minamoto.sora.org</code> on 2026-11-28 at 01:35 UTC, run locally with <code>openssl</code> and <code>curl</code>. The relevant output follows.</p>
+<pre tabindex="0"><code class="language-text">$ echo | openssl s_client -connect minamoto.sora.org:443 -servername minamoto.sora.org -verify_hostname minamoto.sora.org
+depth=0 CN=mof2.sora.org
+verify error:num=62:hostname mismatch
+ 0 s:CN=mof2.sora.org
+   i:C=US, O=Let's Encrypt, CN=YR1
+$ curl -sS https://minamoto.sora.org/status
+curl: (60) SSL: no alternative certificate subject name matches target host name 'minamoto.sora.org'
+</code></pre>
+</li>
+<li>
+<p>Independent work for Draft 8, in section 5.</p>
+</li>
+</ul>
+<p><strong>Rules.</strong></p>
+<ul>
+<li>An input closes only on the written artifact named for it below, entered in the <a href="/spec/docs/requests/README.html#replies-and-decisions-received">replies and decisions log</a> with a copy. None of these closes an input on its own: a filing, a promise, a meeting, a plan, or an observation.</li>
+<li>An observation is evidence of the state of a network or repository on its date: a survey pass, a TLS check, a commit. It closes an input only where the input is that observation, such as a survey record.</li>
+<li>The four growth-funnel thresholds are hypotheses, and no observation of them exists. No request, reply, decision or deployment confirms them. They are tested only on samples collected from G2, at readouts fixed at G0, under 14.4: F6 at each met baseline, then F7 at the G3 readout, then, for a rate standing as a miss, a retest that clears it if it is not a miss, with F8 after any retest that is a miss.</li>
+<li>The public site deployed to <code>yuna.soramitsu.co.jp</code> on 2026-11-28 (a landing page, a guest web-card prototype with no server, and these documents) is not evidence for any input. In particular, the prototype is not the G0 web-card spike: it does not measure how long browsers keep a collection, and it has no <strong>Open in the app</strong>.</li>
+</ul>
+<h2 id="1-g0-conditions-with-what-remains">1. G0 conditions, with what remains<a class="h-anchor" href="#1-g0-conditions-with-what-remains" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="11-the-g0-row-of-143">1.1 The G0 row of 14.3<a class="h-anchor" href="#11-the-g0-row-of-143" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Condition</th>
+<th>Remaining owner</th>
+<th>Closes on</th>
+<th>Evidence on 2026-11-28</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The acceptance network is fixed: Taira, or the route chosen under 4.11</td>
+<td>The SORA Nexus operators (R1 item 4). The owner sends R1 (D2).</td>
+<td>The operators' written choice, or their written confirmation that Taira can activate <code>iroha.account.signing_key.v1</code></td>
+<td>Open. R1 is not sent. <code>../iroha/status.md</code> at <code>dc415ed6bb</code> still says activating the lifecycle addition on Taira needs a governed proposer Taira does not have, and says nothing about the signing-key addition.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Its compatibility manifest is approved</td>
+<td>The operators with Taga: N2, T7, N9 (R1 item 2; R2 Q6)</td>
+<td>The approved manifest, with evidence that YUNA's pinned build and Taga's build each decode the network's frames</td>
+<td>Open. No manifest exists. Taga's fork <code>d0f6ad76…</code> is still recorded as unqualified at <code>02031dd</code> and on both current integration branches. At <code>dc415ed6bb</code> <code>../iroha</code> pins wire <code>6dd75f60…</code> for a decoder rollout not yet done.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The addition's activation is evidenced by a funded YUNA commissioning account's applied transaction</td>
+<td>The operators (R1 item 3). The treasury funds the account (R7, budgets the owner approves under D2, once R7 proposes amounts). Engineering keeps the commissioning record.</td>
+<td>An operator's dated read of the committed selection naming the addition, together with YUNA's commissioning record: transaction hash, account, public key and generation</td>
+<td>Open. R1 and R7 are not sent.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Both survey passes are recorded for the acceptance network</td>
+<td>Engineering runs them. The operators supply N6 (R1 item 6).</td>
+<td>The credentialed survey record, plus an anonymous pass against the release the manifest names</td>
+<td>Open. The anonymous pass of 2026-11-15 predates any manifest. There has been no credentialed pass.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The workload profile is frozen, and storage is decided by a capacity test against it</td>
+<td>The owner: O2, which still needs D8's partners for seats and event sizes. Engineering: the test (D6).</td>
+<td>The owner's written O2 inputs, the frozen profile, and the capacity-test record that decides D6</td>
+<td>Open. One input is in: the member assumption of one million, confirmed on 2026-11-28. Partner seats, event sizes and the hardware budget are not supplied.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The shell is decided by spike, and the spikes are closed: the Rust core on iOS and Android; NFC, including Android card emulation; optical carriers; push; passkey backup per platform; on-device embedding; and the web card's counting and carry-over, covering the reference browsers, the in-app browsers of LINE and the main mail apps, each Open in the app path, and the inline sizes</td>
+<td>Engineering</td>
+<td>Each spike's recorded result</td>
+<td>Open. No spike record exists. The guest web-card prototype is not one (rules above).</td>
+</tr>
+<tr>
+<td>7</td>
+<td>The Taga contract change is agreed</td>
+<td>Taga's release-contract owner: T1 and T2 (R2)</td>
+<td>The release-contract owner's written approval, the amendment committed to <code>../taga</code> PLAN.md and <code>goals.json</code> (T1), and the agreed contract text (T2)</td>
+<td>Open. R2 is not sent. Its references are pinned to Taga's shared <code>master</code>, still <code>02031dd</code> on 2026-11-28. Taga's two current integration branches change six and one of the cited files without changing any cited passage; R2's section 5 maps the moved lines (the Taga packet check in section 3). Neither branch mentions YUNA or a CRM record family.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Every outside request is filed</td>
+<td>The owner: R1 and R7 (owner, D2); R2; R3; R4 (needs counsel engaged); R5a (needs a processor chosen); R5b (Apple and Google, one row each); R5c; R5d (needs a manufacturer chosen); R5e–R5g; R6a and R6b, recruitment stage (needs D8's partners); R8 (needs the domain chosen)</td>
+<td>A filing-log row with an archived copy for each message</td>
+<td>Open. Nothing is filed. R1, R2, R3, R5b, R5c and R5e–R5g need nothing more from the owner than sending. R6a and R6b wait on D8's partners, which therefore G0 needs (14.3).</td>
+</tr>
+<tr>
+<td>9</td>
+<td>The numeric targets in 14.4 are confirmed, except the growth funnel</td>
+<td>The owner: O1</td>
+<td>The owner's written confirmation or changes</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>10</td>
+<td>The growth protocol is frozen: the definitions and exclusions, the fixtures for journeys 37 and 38, the sample sizes, the cluster unit and interval method, the enrolment cutoffs, readout and fallback dates, the decision rule and the retest rule</td>
+<td>The owner, with the F1 lead: the Protocol row of the owner checklist</td>
+<td>The owner's written freeze, naming the fixture file by commit, the readout calendar, and each Draft 8 proposal confirmed or changed</td>
+<td>Open. Draft 8 addresses all 19 findings against Draft 7 (section 4), and the fixtures have been rechecked (section 3.2). The review of Draft 8 found protocol defects that the revision after review corrects, and leaves the open items in section 6 (section 5.1). The freeze also waits on the owner confirming Draft 8's proposals, on F2's calendar, and on the open findings in section 6.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>The evidence owner is named (F1)</td>
+<td>The owner</td>
+<td>A written appointment, with the list of excluded accounts and devices</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>12</td>
+<td>The collection plan is recorded (F2)</td>
+<td>The owner, with the partners' estimates (R6a, R6b)</td>
+<td>A written plan in which every figure is marked as observed, committed by a partner, or assumed, with the enrolment cutoffs, readouts and fallback dates</td>
+<td>Open. Every sample is 0.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>A production cost ceiling is recorded for each cost not yet known (O4)</td>
+<td>The owner</td>
+<td>The owner's written ceilings</td>
+<td>Open. Draft 8 added this to the G0 row and to 16.2.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The Minamoto equivalents of conditions 1–4 are required before G4 starts, not at G0. Minamoto is surveyed once its endpoint serves. A record of &quot;unreachable&quot; does not count. On 2026-11-28 the endpoint still presented a certificate for <code>mof2.sora.org</code>.</p>
+<h3 id="12-set-at-g0-by-other-sections">1.2 Set at G0 by other sections<a class="h-anchor" href="#12-set-at-g0-by-other-sections" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Source</th>
+<th>Remaining owner</th>
+<th>Closes on</th>
+<th>Evidence on 2026-11-28</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D8's partners</td>
+<td>14.3, 16.1</td>
+<td>The owner</td>
+<td>The owner's written choice of employer and event community</td>
+<td>Open. The member assumption is decided (one million); the partners are not.</td>
+</tr>
+<tr>
+<td>Dated recruitment plans for L1 and L2</td>
+<td>16.2</td>
+<td>The owner (owner checklist, row &quot;L1, L2 (plan)&quot;)</td>
+<td>A written plan with dates</td>
+<td>Open. No partner is named.</td>
+</tr>
+<tr>
+<td>L3, L4</td>
+<td>16.2</td>
+<td>Taga with the owner (R2 Q5); the owner</td>
+<td>Written answers</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>T2, T7</td>
+<td>16.2</td>
+<td>Taga; the operators</td>
+<td>See section 2.2</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="2-what-closes-each-input">2. What closes each input<a class="h-anchor" href="#2-what-closes-each-input" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The &quot;Request&quot; column refers to the filings in the <a href="/spec/docs/requests/README.html#filing-plan">filing plan</a>.</p>
+<h3 id="21-network">2.1 Network<a class="h-anchor" href="#21-network" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>D2 was decided on 2026-11-28: the owner secures every input in this table and sends R1.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 3">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Needed by</th>
+<th>Release blocker</th>
+<th>Closes on</th>
+<th>Evidence on 2026-11-28</th>
+<th>Request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1</td>
+<td>G4 cannot start without it</td>
+<td>Yes</td>
+<td>The operators' written statement of the authoritative Minamoto Torii origin and genesis (hash, and chain discriminant 753), plus YUNA's record that TLS verifies and that the anonymous survey pass ran against that origin</td>
+<td>Still failing. At 01:35 UTC the certificate's subject was <code>mof2.sora.org</code>, issued by Let's Encrypt YR1. <code>openssl</code> reported a hostname mismatch, and <code>curl</code> refused the name.</td>
+<td>R1 §1</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>The acceptance network by G0; Minamoto before G4</td>
+<td>Yes</td>
+<td>Each network's approved manifest, with decode evidence</td>
+<td>No manifest exists</td>
+<td>R1 §2</td>
+</tr>
+<tr>
+<td>N3</td>
+<td>The acceptance network by G0; Minamoto before G4</td>
+<td>Yes</td>
+<td>The written procedure, then an operator's dated read of the committed selection naming the addition, together with YUNA's applied commissioning transaction</td>
+<td>Activation is not publicly readable. Whether Taira can activate this addition is unconfirmed (condition 1).</td>
+<td>R1 §3</td>
+</tr>
+<tr>
+<td>N4</td>
+<td>G0</td>
+<td>Only if Taira cannot activate the addition</td>
+<td>The operators' written choice of route, or their written confirmation that Taira can activate it</td>
+<td>Open</td>
+<td>R1 §4</td>
+</tr>
+<tr>
+<td>N5</td>
+<td>The acceptance network by G1; Minamoto before G4</td>
+<td>Yes</td>
+<td>The <code>yuna</code> domain read back as registered on each network, any endorsement in writing, and evidence of the operator accounts' alias-management scope, which renewal and rebinding need in either signup mode (4.11). The onboarding token is separate (N6).</td>
+<td>Unregistered on Taira on 2026-11-15. Unknown on Minamoto.</td>
+<td>R1 §5</td>
+</tr>
+<tr>
+<td>N6</td>
+<td>G0</td>
+<td>No</td>
+<td>The token and the runtime facts received, and the credentialed survey record</td>
+<td>Not supplied</td>
+<td>R1 §6</td>
+</tr>
+<tr>
+<td>N7</td>
+<td>The acceptance network: the commissioning account by G0, the domain and sponsors by G1, renewals before journeys 6 and 15. Minamoto: before G4.</td>
+<td>Yes, on Minamoto</td>
+<td>The owner's written approval of the budgets (D2), the treasury's written amounts, then funded programs and budgets read back on each network</td>
+<td>Funding unverified. The approver is named; no amount is.</td>
+<td>R7</td>
+</tr>
+<tr>
+<td>N8</td>
+<td>Before release prices or the free tier are approved, and before G3 measures margins (11.2, 16.2). G0 sets ceilings in its place (O4).</td>
+<td>No</td>
+<td>The operators' written Minamoto prices, endorsement policy and sponsored-fee schedule, confirmed by the Minamoto survey</td>
+<td>Unknown</td>
+<td>R1 §6</td>
+</tr>
+<tr>
+<td>N9</td>
+<td>With the manifest evidence</td>
+<td>No</td>
+<td>The deployment owner's written statement of the binary on each validator</td>
+<td>Awaiting confirmation</td>
+<td>R1 §6</td>
+</tr>
+<tr>
+<td>N10</td>
+<td>Not needed for release</td>
+<td>No</td>
+<td>The credentialed pass, or the operators' written answer</td>
+<td>Open</td>
+<td>R1 §6</td>
+</tr>
+<tr>
+<td>N11</td>
+<td>Not needed for release: rebinding covers it</td>
+<td>No</td>
+<td>A written answer in principle settles the request. The input closes when the native path is active on a network YUNA uses, and then only for the accounts it supports.</td>
+<td>At <code>dc415ed6bb</code>, rekey is still refused for any account named in a settlement receipt (<code>multisig.rs:638</code>, <code>:1474</code>), and for a retained contract subject or retail binding (<code>:518-547</code>)</td>
+<td>R3</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>The acceptance network by G0; Minamoto by G4</td>
+<td>Part of N2</td>
+<td>Taga's written statement of its build, then that build named in each approved manifest, with decode evidence</td>
+<td>Fork <code>d0f6ad76…</code> recorded as unqualified</td>
+<td>R1 §2; R2 Q6</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>G2</td>
+<td>No</td>
+<td>The operators' written statement on keeping the acceptance network's identity and on reset notice, plus the owner's written choice of network and of what happens at G5</td>
+<td>Open. Taira's network id has been reset before.</td>
+<td>R1 §7; owner</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="22-taga">2.2 Taga<a class="h-anchor" href="#22-taga" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 4">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Needed by</th>
+<th>Release blocker</th>
+<th>Closes on</th>
+<th>Evidence on 2026-11-28</th>
+<th>Request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>G0</td>
+<td>Yes</td>
+<td>The release-contract owner's written approval, and the amendment committed to <code>../taga</code> PLAN.md and <code>goals.json</code></td>
+<td>Not made. Shared <code>master</code> is at <code>02031dd</code>. On <code>d2fb85a</code>, PLAN.md gains a payroll paragraph and <code>goals.json</code> a candidate Kasumi pin; neither mentions YUNA or CRM.</td>
+<td>R2 §1–2</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>G0</td>
+<td>No</td>
+<td>The agreed contract text in writing, answering Q1–Q3 and Q9–Q13</td>
+<td>Not started</td>
+<td>R2 §1, §3</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>G2</td>
+<td>No</td>
+<td>The address of a labelled acceptance installation running the agreed flows, with Taga's written statement that it does</td>
+<td>None documented. On 2026-11-05 the one public origin observed answered <code>502</code> for <code>/api/v1/workspace</code>.</td>
+<td>R2 Q4</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>G5</td>
+<td>Yes</td>
+<td>Taga's and Kasumi's qualification records for the composed installation, on the hosts Taga names</td>
+<td>Not qualified. Which hosts Taga qualifies on is not yet recorded. <code>integration/first-release-20261127</code> re-pins Kasumi to master <code>3ae926bf</code> as a candidate; a candidate pin is not a qualification.</td>
+<td>R2 Q8</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>The Taira profile by G2 (journey 9). The mainnet profile before G4.</td>
+<td>The mainnet profile is part of the Taga blocker</td>
+<td>The installed reviewed Taira profile; the accepted and tested Minamoto profile; and Taga's written answer naming any country and legal entity qualified for real XOR wages. &quot;None&quot; is a valid answer.</td>
+<td>No profile exists. No country is qualified, and Japan refuses XOR wages.</td>
+<td>R2 Q6, Q7</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>Before a design-partner contract</td>
+<td>No</td>
+<td>The owner's written JPY price</td>
+<td>Open (D5). The hypothesis is USD 24 per seat per month.</td>
+<td>Owner</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="23-launch-cohort-d11">2.3 Launch cohort (D11)<a class="h-anchor" href="#23-launch-cohort-d11" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 5">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Needed by</th>
+<th>Release blocker</th>
+<th>Closes on</th>
+<th>Evidence on 2026-11-28</th>
+<th>Request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D8</td>
+<td>G0: it feeds F2, O2, L1, L2 and filings R6a and R6b</td>
+<td>No, but it precedes L1 and L2</td>
+<td>The owner's written choice of partners, and the member assumption</td>
+<td>Member assumption decided on 2026-11-28: one million. Partners unassigned.</td>
+<td>Owner</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>G0: D8 names it, a dated recruitment plan, and the recruitment stage of R6a filed. Before G2 collection: signed, priced and sized.</td>
+<td>Yes</td>
+<td>The recruitment plan and filing; then a signed agreement naming the legal entity, price, seats, start date, Taga installation and issuer-account owners</td>
+<td>Unassigned</td>
+<td>Owner (F2); R6a</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>As L1, with R6b</td>
+<td>Yes</td>
+<td>The recruitment plan and filing; then a signed agreement naming the organiser, price, edition dates inside G2 to G3, and expected attendance</td>
+<td>Unassigned</td>
+<td>Owner (F2); R6b</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>G0</td>
+<td>No</td>
+<td>Taga's written expected commercial release relative to YUNA's G5, and the owner's written decision on whether the employer is Taga's first workspace</td>
+<td>Unknown. At <code>02031dd</code> all sixteen Taga workstreams are in progress, and both integration branches keep sixteen workstreams, all in progress.</td>
+<td>R2 Q5; owner</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>G0</td>
+<td>No</td>
+<td>The owner's written programme: who runs it, which staff and teams get cards, which events, where and when</td>
+<td>None recorded</td>
+<td>Owner</td>
+</tr>
+<tr>
+<td>Taga's existing workspaces</td>
+<td>Release day</td>
+<td>No</td>
+<td>Taga's written list of its workspaces at YUNA's release</td>
+<td>Empty until Taga releases (5.1)</td>
+<td>R2 Q5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="24-privacy-and-counsel">2.4 Privacy and counsel<a class="h-anchor" href="#24-privacy-and-counsel" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 6">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Needed by</th>
+<th>Release blocker</th>
+<th>Closes on</th>
+<th>Evidence on 2026-11-28</th>
+<th>Request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F5</td>
+<td>Japan: before collection starts (G2). Other markets: before use there.</td>
+<td>No</td>
+<td>Counsel's written view on notice (Japan) and on consent (EU and UK) for the counting flag, the join report with its membership-week credential, and the first-week result</td>
+<td>Not asked. R4 now describes Draft 8's credential, retention and late counts.</td>
+<td>R4</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>Before YUNA is offered in Japan</td>
+<td>Yes, for Japan</td>
+<td>Counsel's written conclusion for Japan, including the wallet surface</td>
+<td>Not started</td>
+<td>R4</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Release</td>
+<td>Yes</td>
+<td>Counsel's written trademark clearance, and the registration record of the production domain</td>
+<td>Not started. <code>yuna.soramitsu.co.jp</code> is a subdomain SORAMITSU already holds; it serves the public site, and choosing the production card host is still C4's question.</td>
+<td>R4; R8</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Open</td>
+<td>No</td>
+<td>The owner's written decision. Until then, the default stands as a proposal.</td>
+<td>Default: as stated, with Draft 8's exposure: a join credential shows its sender's membership week</td>
+<td>Owner</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="25-growth">2.5 Growth<a class="h-anchor" href="#25-growth" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 7">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Needed by</th>
+<th>Closes on</th>
+<th>Evidence on 2026-11-28</th>
+<th>Request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>G0</td>
+<td>A written appointment, with the list of excluded accounts and devices</td>
+<td>Not named</td>
+<td>Owner</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>G0</td>
+<td>A written collection plan in which every figure is marked as observed, committed or assumed, with the enrolment cutoffs, readouts and fallback dates</td>
+<td>None</td>
+<td>Owner; R6a, R6b</td>
+</tr>
+<tr>
+<td>Protocol freeze</td>
+<td>G0</td>
+<td>The owner's written freeze (section 1.1, condition 10)</td>
+<td>Not frozen</td>
+<td>Owner</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>G2, before collection</td>
+<td>Pre-release distribution approved on both platforms for the length of the collection</td>
+<td>Not requested</td>
+<td>Owner; R5b</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>At each rate's met baseline readout; its G3 sample starts after the decision</td>
+<td>The owner's written confirmation or change of each threshold, with the first opens per member a year at which the engaged route alone gives K = 1</td>
+<td>Pending the baseline</td>
+<td>Owner</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>At the G3 readout</td>
+<td>The owner's written decision on each undecided G3 result, and, for each rate standing as a miss, the change that addresses it and its retest date</td>
+<td>Pending the G3 sample</td>
+<td>Owner</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>After a retest's readout, before the next retest enrols</td>
+<td>After a valid retest that is a miss: the next change and the next readout date. A retest that is not a miss clears the miss without a decision.</td>
+<td>None. No retest exists.</td>
+<td>Owner</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>The funnel rates remain hypotheses.</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 8">
+<table>
+<thead>
+<tr>
+<th>Rate</th>
+<th>Hypothesis</th>
+<th>Observed</th>
+<th>Sample on 2026-11-28</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Save</td>
+<td>≥ 40%</td>
+<td>None</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Engagement</td>
+<td>≥ 10%</td>
+<td>None</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Join after engaging</td>
+<td>≥ 25%</td>
+<td>None</td>
+<td>0</td>
+</tr>
+<tr>
+<td>First-week sharing</td>
+<td>≥ 60%</td>
+<td>None</td>
+<td>0</td>
+</tr>
+<tr>
+<td>K</td>
+<td>None stated; reported, not gated</td>
+<td>None</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>No basis for the four hypotheses exists in this repository. They stand because the owner set them (14.4). Nothing in this directory, in Draft 8 or on the public site changes them, and the site presents them as hypotheses. The sample sizes and the illustrative confirm and miss boundaries in 14.4 were recomputed for Draft 8 and match: 93 and 369 first opens for save (confirmed from 167, a miss up to 129), 139 and 385 for engagement (51, 26), 73 and 289 engaged first opens for join after engaging (87, 57), and 93 and 369 new members for first-week sharing (240, 202).</p>
+<h3 id="26-commercial-and-owner">2.6 Commercial and owner<a class="h-anchor" href="#26-commercial-and-owner" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 9">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Needed by</th>
+<th>Release blocker</th>
+<th>Closes on</th>
+<th>Evidence on 2026-11-28</th>
+<th>Request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>Journey 11</td>
+<td>Yes</td>
+<td>A signed processor agreement; store agreements and guidance on the flows, then store approval</td>
+<td>Not started</td>
+<td>R5a, R5b</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Release</td>
+<td>Yes</td>
+<td>A signed contract stating the retention terms</td>
+<td>Not started</td>
+<td>R5c</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>The device matrix</td>
+<td>Yes</td>
+<td>A signed agreement, with the samples and test hardware received</td>
+<td>Not started</td>
+<td>R5d</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>File on day one</td>
+<td>No: device conditions</td>
+<td>Each entitlement or approval granted, or refused in writing</td>
+<td>Not filed</td>
+<td>R5e, R5f, R5g</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Before R1 and R7 are sent</td>
+<td>No, but it covers four blockers</td>
+<td>The owner's written assignment</td>
+<td><strong>Closed on 2026-11-28.</strong> The owner sends R1, receives its replies, and approves R7's budgets (<a href="/spec/docs/requests/received/2026-11-28-owner-1.html">record</a>).</td>
+<td>Owner</td>
+</tr>
+<tr>
+<td>O1</td>
+<td>G0</td>
+<td>No</td>
+<td>The owner's written confirmation or changes</td>
+<td>Not confirmed</td>
+<td>Owner</td>
+</tr>
+<tr>
+<td>O2</td>
+<td>G0</td>
+<td>No</td>
+<td>The owner's written inputs</td>
+<td>The member assumption only (one million, 2026-11-28)</td>
+<td>Owner</td>
+</tr>
+<tr>
+<td>O3</td>
+<td>Partner offers before each agreement; release prices after N8</td>
+<td>No</td>
+<td>The owner's written JPY offers, and later the approved release prices</td>
+<td>Open</td>
+<td>Owner</td>
+</tr>
+<tr>
+<td>O4</td>
+<td>G0</td>
+<td>No</td>
+<td>The owner's written production cost ceilings</td>
+<td>Open</td>
+<td>Owner</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="3-check-against-specmd-draft-8">3. Check against SPEC.md Draft 8<a class="h-anchor" href="#3-check-against-specmd-draft-8" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="31-coverage-journeys-37-and-38-and-the-requests">3.1 Coverage, journeys 37 and 38, and the requests<a class="h-anchor" href="#31-coverage-journeys-37-and-38-and-the-requests" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Coverage.</strong> Every input in 16.2 (F1–F8, T1–T7, L1–L5, N1–N11, C1–C5, O1–O4) and decisions D2 and D8 are asked for or recorded. Six inputs are split across two of the packet's recipients: F2, F3, F4, L3, T7 and C4. For each, every request asks only for its own contributor's part, and section 2 names both. The index in <a href="/spec/docs/requests/README.html">README.md</a> matches each request's own &quot;Covers&quot; line.</p>
+<p><strong>Journeys 37 and 38 and their fixtures.</strong> No outside party runs or approves the fixtures, and none of them enters a partner sample (fixture 61). The requests depend on them as follows:</p>
+<ul>
+<li>The owner's protocol freeze names the fixture file by commit, with journey 37 running rows 1–27, 62–72, 114 and 115 and journey 38 running rows 28–61, 73–113 and 116–136.</li>
+<li>F1's exclusion list is what fixtures 13, 43 and 88 test, and its test devices, which report only to the synthetic service (6.3), are what fixture 123 tests.</li>
+<li>The design-partner request asks each partner for its programme staff and test devices, who are excluded (14.4).</li>
+<li>F2's enrolment intervals, readouts, fallback dates and report deadlines are what fixtures 57, 96, 104–108, 127 and 131 test.</li>
+<li>Counsel's F5 questions describe the reports that fixtures 7, 28–44, 45–55, 73–94, 97 and 115–129 exercise, with the retention and exposures of 12.2 in Draft 8, including the join credential's membership week.</li>
+<li>The outcome-report definitions in the design-partner request match fixtures 17–19 and the small-cell rule of fixtures 59 and 98.</li>
+</ul>
+<p>F5 is needed before collection, not at G0. G0 may freeze the protocol with explicit consent and no-consent branches and test both; if counsel's answer requires behaviour outside the frozen branches, the affected part of the protocol is revised and frozen again before collection starts. Pre-release installs stand in for store installs in fixtures 33 and 34 until G5, and the evidence record says so (14.4, F3).</p>
+<p><strong>Changes made to the requests for Draft 8.</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 10">
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Change</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>README.md</td>
+<td>Status re-dated; D2 recorded as decided; R1 and R7 marked ready to send by the owner; R2's Taga check recorded; R6a and R6b recruitment due by G0; one row in the replies log for the owner's decisions; the empty filing log tied to the owner's written statement</td>
+<td>The owner's decisions; findings 8 and 2; this check</td>
+</tr>
+<tr>
+<td>owner-decisions.md</td>
+<td>D2 decided; D8's member assumption decided and its partners still open; the cost ceilings became O4; F8 added; F2, F6 and the Protocol row follow Draft 8, and the Protocol row lists every Draft 8 proposal for the owner to confirm; the treasury request says who approves</td>
+<td>The owner's decisions; findings 2, 6, 14, 15</td>
+</tr>
+<tr>
+<td>received/2026-11-28-owner-1.md</td>
+<td>New: the owner's written answers, copied exactly</td>
+<td>README rule 5</td>
+</tr>
+<tr>
+<td>sora-nexus-operators.md</td>
+<td>Sender named by D2; N8's timing; the wire identity at <code>dc415ed6bb</code>; the measurement's length</td>
+<td>Findings 1, 12, 14</td>
+</tr>
+<tr>
+<td>taga-release-contract.md</td>
+<td>The 2026-11-28 check against Taga's shared and integration branches; Q4 no longer says &quot;no backend&quot;</td>
+<td>This check; finding 11</td>
+</tr>
+<tr>
+<td>iroha-maintainers.md</td>
+<td>Re-checked at <code>dc415ed6bb</code>, with current line numbers; &quot;permanently&quot; qualified</td>
+<td>Finding 10</td>
+</tr>
+<tr>
+<td>counsel.md</td>
+<td>The join credential's membership week and its exposure; the spent-credential serials; the share-back relay's retention; published guest-card counts; late reports; the request id's retry limit; the hand-off ending engagement</td>
+<td>Findings 4, 16, 17, 19</td>
+</tr>
+<tr>
+<td>design-partners.md</td>
+<td>D8's state; recruitment due by G0; partner prices against the ceilings as a proposal; privacy rows matched to Draft 8's 12.2</td>
+<td>Findings 6, 8, 16, 19</td>
+</tr>
+<tr>
+<td>commercial-counterparts.md</td>
+<td>The length of pre-release distribution</td>
+<td>Finding 14</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="32-the-counting-fixtures-rechecked">3.2 The counting fixtures, rechecked<a class="h-anchor" href="#32-the-counting-fixtures-rechecked" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Every one of the 61 rows was rechecked against Draft 7 and journeys 37 and 38 by Fable (<a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">record</a>), then against Draft 8's text when it was applied. Of the 61: 32 stood as written; 13 had a wrong or unfilled cell (rows 45–53 and 55 lacked U, row 56 lacked U and Wd, and rows 38 and 40 were left &quot;as 28&quot;); 16 had correct columns but rested on an input, a clock or a record the text did not define (16, 18, 19, 23–27, 29, 31, 32, 37, 44, 57, 60, 61).</p>
+<p>What the owner asked to have resolved:</p>
+<ul>
+<li><strong>Unattributed members in rows 45–53 and 55.</strong> Each new member in the first-week rows signed up directly and sends no join report, as the setup now says, so each row shows U +1 (U +2 in rows 48 and 50). Row 54's member is seeded and shows none. Under Draft 8, U is counted per membership week: the week's unseeded new members less its timely join reports (14.4).</li>
+<li><strong>Row 56.</strong> Z reaches INV-6 in A's month without a seat, signs up directly and shares nothing in its first week: U +1, Wd +1, Kd +1. It is in A's cohort, so K at age 30 for that cohort is 1 ÷ 2 with fixture 28 loaded.</li>
+<li><strong>Late join-report dating.</strong> One join-credential key per membership week, published in advance (6.3). The key tells the collector the sender's week and nothing finer, which assigns the report to its week for U and sets its deadline: the end of the week plus the 14-day report lag. A report first received at or after its deadline adds one to the week's pooled count of late join reports and nothing else (rows 44, 84, 85). A first-week report after its week's close adds one to a pooled count and leaves nothing about the member (rows 55, 92). 12.2's first exposure now says that the credential shows the week, and that in a week with one unseeded new member the server can tell which member a report came from.</li>
+</ul>
+<p>New cases, rows 62–113: expiry (62, 63, 73); another member's linked session (64, 90); member-open once per card (65); UTC dates, weeks and months (66, 97); lost replies (67); stale or unbacked event reports (68); a removed card (69); engagement's inner edge (70); a browser already holding a guest card (71, 72); some, none or only a guest card carried (74–76); a guest card's token opened first (77); selection after a late engagement (78); imports before and after INV-6 (79, 80); two browsers, one person (81); K's channel and a seat member's token (82, 83); the report deadline on both sides (84, 85); a reinstall before the report (86); U as a difference (87); reports credited to nothing (88, 89); first-week edges and leaks (91–94); K's age and maturity boundaries (95, 96); small-cell boundaries (98); and the decision rule: boundaries at the G3 sizes, an interval exactly at the threshold, the 30-sharer floor, d clamped and above 1, short and immature samples, no early readout, a threshold change only at the baseline, G3 units after F6, a failed privacy journey, a deleted sharer, and undecided retests above and below the threshold and below the sharer floor (99–113).</p>
+<p>Where Fable's rows were changed to match Draft 8, apart from wording: row 27's tap became a confirmed, dispatched hand-off; row 39 gained the retired key; rows 45 and 49 have the counting endpoint set the result, with proof of a draft's publication; row 60's deletion removes token mappings; row 63 disables share-back after expiry; row 67's retry limit is 12 hours; row 95 uses the server's elapsed-time owner-age band, not UTC dates; row 104 reads a short sample at the next fallback; row 105 judges maturity by the report deadline; row 108 starts the G3 sample after the F6 decision; row 111 leaves a deleted sharer out of the readout instead of keeping an anonymous cluster; and rows 112 and 113 were added. No count cell differs from Fable's proposal.</p>
+<p><strong>After the review of Draft 8</strong> (section 5.1), rows 13, 28, 31, 32, 37, 44, 49, 57, 60, 61, 67, 74, 77, 79, 83, 88, 95, 96, 100, 102, 104, 105 and 108–113 were corrected, and rows 114–136 added: a withdrawn published guest card (114); a first-open reply that never arrives (115); a removed card carried (116); a failed import of the chosen card (117); a report received in a later week (118); key retirement (119); two imports before INV-6 (120); engagement after INV-6 (121); a join claim beyond the engaged first opens (122); a test device (123); deletion in the first week, after and before a share (124, 125); a draft copy withdrawn before its proof (126); a report awaiting application (127); a week spanning two months (128); unattributed members in reports (129); zero binomial variance (130); four rates read together (131); retests decided by the interval, short or privacy-failed, first-week, and below the sharer floor (132–135); and no decision confirming a miss (136). Rows 109, 112, 113 and 134 follow the persistent-miss rule as written: a valid retest that is not a miss clears the miss. Every number in rows 99–113 and 130–135 was recomputed in exact arithmetic and matches; row 100 holds with its engaged first opens spread evenly, as the row now says.</p>
+<h3 id="taga-packet-check-2026-11-28">Taga packet check, 2026-11-28<a class="h-anchor" href="#taga-packet-check-2026-11-28" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Before R2 is filed, the request's Taga revision and every file it cites were compared with Taga's current shared and integration branches. The <a href="/spec/docs/requests/taga-release-contract.html">Taga request</a> cites 23 files at <code>02031dd</code>: PLAN.md, <code>goals.json</code>, <code>scripts/release/status.py</code> and <code>test_status.py</code>, <code>authorization.md</code>, <code>people_contracts.rs</code>, <code>people_ops_contracts.rs</code>, <code>hosting.md</code>, the 2026-11-05 hosting observation, <code>xor-network.md</code>, <code>iroha-sdk.lock.json</code>, <code>browser-sign-in.md</code>, <code>sales_contracts.rs</code>, <code>records.rs</code>, <code>personal-wallets.md</code>, <code>treasury/runs.rs</code>, <code>treasury/signing.rs</code>, <code>treasury/relay.rs</code>, <code>people.md</code>, <code>payroll/payment_methods.rs</code>, <code>README.md</code>, <code>taga-nexus/src/payment/mod.rs</code> and <code>identity/native.rs</code> (for <code>NativeClient::redirect_uri</code>).</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 11">
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Head</th>
+<th>Relation to <code>02031dd</code></th>
+<th>Cited files changed</th>
+<th>Cited passages changed</th>
+<th>YUNA or CRM mentioned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>origin/master</code> (shared)</td>
+<td><code>02031dd</code></td>
+<td>Same commit; a fresh fetch found nothing newer</td>
+<td>None</td>
+<td>None</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>integration/first-release-20261127</code></td>
+<td><code>d2fb85a</code>, 2026-11-27</td>
+<td>61 commits ahead, none behind; 298 files changed</td>
+<td>Six: PLAN.md, <code>authorization.md</code>, <code>goals.json</code>, <code>personal-wallets.md</code>, <code>records.rs</code>, <code>treasury/relay.rs</code></td>
+<td>None. Seven cited ranges move to other lines</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>integration/first-release-streams-20261126</code></td>
+<td><code>dbca949</code>, 2026-11-27</td>
+<td>35 commits ahead, none behind; 138 files changed</td>
+<td>One: <code>personal-wallets.md</code></td>
+<td>None. One cited range moves</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>integration/final-candidate</code></td>
+<td><code>0d33b85</code>, 2026-11-16</td>
+<td>20 ahead, 20 behind</td>
+<td>Not current</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>integration/release-queue</code></td>
+<td><code>f0b74fb</code>, 2026-11-06</td>
+<td>12 ahead, 39 behind</td>
+<td>Not current</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every passage the request cites is still present, with the same text, on the shared branch and on both current integration branches. On the integration branches some sit at other lines; the request's <a href="/spec/docs/requests/taga-release-contract.html#5-line-references-on-tagas-integration-branches">section 5</a> maps each one, so the request stays pinned to <code>02031dd</code> and stays accurate if either branch is merged first. Its statements that PLAN.md and <code>goals.json</code> mention neither YUNA nor a CRM record family hold on all three. On <code>d2fb85a</code>, PLAN.md gains a 12-line payroll paragraph on fiat settlement and late inputs, and <code>goals.json</code> records a candidate Kasumi pin at master <code>3ae926bf</code>, which bears on T4 only as a candidate; both branches keep sixteen workstreams, all in progress. The premises of Q1 (team membership does not check employment) and Q14 (the stale &quot;no payout currently takes a hold&quot;) are unchanged on both. The two integration branches are local to the checkout and not pushed. R2 is not filed.</p>
+<p>A first pass of this check, earlier the same day, passed the 23 paths to <code>git diff</code> as a single argument, compared nothing, and reported that no cited file had changed. Codex's review of Draft 8 found the error (section 5.1). The table above is the corrected result, with each path passed separately and each cited range located by its text.</p>
+<h2 id="4-the-19-findings-against-draft-7-and-what-draft-8-did">4. The 19 findings against Draft 7, and what Draft 8 did<a class="h-anchor" href="#4-the-19-findings-against-draft-7-and-what-draft-8-did" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Draft 8 addresses all 19 findings recorded in this file at <code>08f3373</code>, and SPEC.md Appendix D gives the change for each. The review of Draft 8 (section 5.1) found that several of the resolutions needed further rules; the revision after review adds them, and section 6 lists what is still open before the freeze. Those marked <em>proposal</em> are rules the owner confirms or changes at the freeze (owner checklist, Protocol row); the rest are corrections.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 12">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Finding</th>
+<th>Draft 8</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>N8's timing</td>
+<td>16.2 follows 11.2</td>
+<td>Correction</td>
+</tr>
+<tr>
+<td>2</td>
+<td>No row for the cost ceilings or commissioning funding</td>
+<td>O4 added; N7 widened; G0 names O4</td>
+<td>Correction</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Fixture 31's stale note</td>
+<td>Cites 6.3's rule</td>
+<td>Correction</td>
+</tr>
+<tr>
+<td>4</td>
+<td>&quot;Late&quot; records not in 12.2</td>
+<td>Three pooled counts per membership week</td>
+<td>Proposal</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Fixture 37's K unverifiable</td>
+<td>Bm's INV-6 in the setup</td>
+<td>Correction</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Pricing waited on Minamoto</td>
+<td>Partner contracts may be priced against the ceilings</td>
+<td>Proposal</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Pre-release installs</td>
+<td>Equivalence stated</td>
+<td>Correction, recorded in the freeze</td>
+</tr>
+<tr>
+<td>8</td>
+<td>R6a and R6b by G0</td>
+<td>D8 and both recruitment filings needed by G0</td>
+<td>Correction</td>
+</tr>
+<tr>
+<td>9</td>
+<td>N5's token alternative</td>
+<td>Alias scope required; token is N6</td>
+<td>Correction</td>
+</tr>
+<tr>
+<td>10</td>
+<td>4.4 overstated the upstream change</td>
+<td>Limited to supported accounts</td>
+<td>Correction</td>
+</tr>
+<tr>
+<td>11</td>
+<td>T3 overstated</td>
+<td>One observation stated</td>
+<td>Correction</td>
+</tr>
+<tr>
+<td>12</td>
+<td>4.9's wire identity</td>
+<td>Three facts stated apart</td>
+<td>Correction</td>
+</tr>
+<tr>
+<td>13</td>
+<td>U missing in the first-week rows</td>
+<td>U per membership week; rows fixed</td>
+<td>Correction</td>
+</tr>
+<tr>
+<td>14</td>
+<td>G3 start and collection length</td>
+<td>G3 after F6; cutoffs and fallback dates; short samples read as short; about 33 weeks at 200 first opens a week</td>
+<td>Proposal</td>
+</tr>
+<tr>
+<td>15</td>
+<td>F7 across 14.3, 14.4, 16.2 and G5</td>
+<td>F7 kept at the G3 readout; a valid retest that is not a miss clears the miss without a decision; F8 for the next change after a retest that is a miss; G5 needs every rate standing as confirmed</td>
+<td>F7's timing and the miss rule kept as instructed. Proposal: 30 sharers as part of a web-card retest's G3 size, and F8</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Late join reports unrecognisable</td>
+<td>One credential key per membership week; deadline at week end + 14 days</td>
+<td>Proposal</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Rows on undefined behaviour</td>
+<td>Rules added in 6.3, 12.3, 14.4; rows corrected</td>
+<td>Mostly corrections; the hand-off cutoff and deletion's effect are proposals</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Unpinned rules</td>
+<td>Carried cards only; expiry as withdrawal; exact interval comparison; d's estimator; rows 62–113</td>
+<td>Proposals for selection and expiry; the rest corrections</td>
+</tr>
+<tr>
+<td>19</td>
+<td>12.2 and 13 imprecise</td>
+<td>Retention and identifiers stated</td>
+<td>Correction, except the relay's retention rules, which are proposals</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>What the owner instructed to keep, kept: F7 is the owner's written decision at the G3 readout, and nothing else is decided at another time under F7. A rate that stands as a miss blocks G5 until a new sample of the G3 size, collected after a recorded change and read out on a date fixed in advance, is not a miss; After review, Draft 8 applies that rule as written: a valid retest that is not a miss, confirmed or undecided, clears the miss with no new decision. It adds only that a web-card retest is of the G3 size when it also has 30 sharing members, so the floor that makes a small sample undecided cannot clear a miss, and F8 for recording the next change after a retest that is a miss. Draft 8 as first committed had a stricter rule for undecided retests; the review found that it narrowed the owner's rule, and it was withdrawn. The thresholds change only at the baseline. The four funnel targets remain hypotheses with no observations.</p>
+<h2 id="5-independent-work">5. Independent work<a class="h-anchor" href="#5-independent-work" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Proposals for Draft 8, in parallel against <code>08f3373</code>.</strong></p>
+<ul>
+<li>Codex <code>gpt-6.2-astra</code> at ultra reasoning (<a href="/spec/docs/reviews/codex-astra-consult-7.html">record</a>): text for each of the 19 findings, and 16 further inconsistencies. Applied as SPEC.md Appendix D describes. Not applied: a one-day credential epoch with a hidden INV-6 time and a proof of the 14-day comparison, which narrows a sender to one day's new members and needs a construction RFC 9578 does not provide; Draft 8 uses a week.</li>
+<li>Claude Fable 5.2 at xhigh effort (<a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">record</a>): the row-by-row recheck and the new rows in section 3.2. Not applied as proposed: K's age by UTC date (Draft 8 uses the server's elapsed-time band), and keeping a deleted sharer as an anonymous cluster (Draft 8 leaves the sharer out of the readout).</li>
+<li>Both reviewers independently recommended a weekly or finer credential epoch and crediting only carried cards; Fable recommended the week.</li>
+</ul>
+<h3 id="51-review-of-draft-8">5.1 Review of Draft 8<a class="h-anchor" href="#51-review-of-draft-8" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>On 2026-11-28 Draft 8 (<code>0cf9f5b</code>) was reviewed in parallel. Codex <code>gpt-6.2-astra</code> at ultra reasoning reviewed the whole draft and this packet (<a href="/spec/docs/reviews/codex-astra-consult-8.html">record</a>); its first run stopped at Codex's usage limit, and the rerun completed. Claude Fable 5.2 had reached its usage limit (it resets on 2 December), so Claude Opus 5.5 reviewed the fixtures in its place (<a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">record</a>). Both reviewers confirmed every sample size, boundary and decision-rule number. The revision after review applied their findings, as SPEC.md Appendix D (&quot;Review of Draft 8&quot;) and section 3 of this file describe. In summary:</p>
+<ul>
+<li><strong>This record was wrong about Taga.</strong> The first Taga check found no changed file; six change on <code>d2fb85a</code> and one on <code>dbca949</code>. It is corrected in the Taga packet check, in SPEC.md, in R2 and in the README, and every cited passage was confirmed to hold.</li>
+<li><strong>The retest rule narrowed the owner's.</strong> It is replaced by the owner's rule as written (section 4).</li>
+<li><strong>Protocol rules added:</strong> the weekly key record in a witnessed log, one credential per membership, credentials valid until their key retires; one close rule per measure and finite enrolment intervals; the band and engagement time in the hand-off, engagement before INV-6, and the first import winning; capping J at E; the terminal flag after a lost reply; draft opens on later proof; first-week deletion; the issuer, pending-credit and cached-reply records in 12.2.</li>
+<li><strong>Packet corrections:</strong> R7 no longer says R1 was sent or that budgets were approved; R1 and R4 attach Draft 8; counsel is told the relay's purge and counters, the dispatch cutoff and the join report's band; the design-partner request applies the sharer floor to web-card rates only, asks both partners for test devices, and marks recruitment dates provisional; C1 includes the store agreements; R2's cover note names Q6's acceptance build and Q15.</li>
+<li><strong>Not applied:</strong> Codex's point-estimate rule for undecided retests, and treating J above E as invalid evidence (SPEC.md Appendix D).</li>
+</ul>
+<h2 id="6-findings-for-the-next-draft">6. Findings for the next draft<a class="h-anchor" href="#6-findings-for-the-next-draft" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These are open after the revision of Draft 8. Under <a href="/spec/docs/requests/README.html">README.md</a>, SPEC.md and the fixtures change only through a new draft. Items marked <em>protocol</em> bear on the growth protocol and must be settled, or accepted by the owner in writing, before the freeze. The resolved items of the earlier list (a withheld cell read from a shown zero, a lost first-open reply, first-week deletion, two imports, one cluster, fixture 61's procedure) are now rules or proposals in Draft 8.</p>
+<ol>
+<li><strong>Which log witnesses the weekly key record</strong> <em>(protocol)</em>. Draft 8 requires the record to be published before each week in a log that parties other than YUNA witness. The log and its witnesses are not named. Engineering proposes them before the freeze; until then the key-consistency promise is a requirement, not a design.</li>
+<li><strong>Consent branches</strong> <em>(protocol, conditional)</em>. If counsel's F5 answer requires consent before a browser may be counted, the fixtures need consent and no-consent branches, and the affected rules are frozen again before collection (section 3.1).</li>
+<li><strong>Rows suggested but not added</strong> <em>(protocol)</em>. A hand-off that carries only C1, after which a share-back on T3 still engages C2; the &quot;or older&quot; owner-age band; a first open exactly at INV-6; and an app that cannot verify the weekly key record and so sends no join report (Opus review, section D).</li>
+<li><strong>Suppression across outputs.</strong> Journey 35 should test complementary suppression across related rates and totals in every published output, not one report at a time (Codex review, item 10).</li>
+<li><strong>R1's &quot;Settled by&quot; lines.</strong> A written answer from the operators settles the request, but N1 also needs verified TLS and the survey, and N3 the committed selection and the commissioning transaction. The per-item table says so; the item texts should say it too (Codex review, section 3).</li>
+<li><strong>13's description of identifiers.</strong> Section 13 describes the guest page's request id; it should also distinguish the two native reporting paths, the member-authenticated first-week report and the anonymous join report (Codex review, item 3).</li>
+</ol>
+<h2 id="7-record-of-the-2026-11-26-check-against-draft-7">7. Record of the 2026-11-26 check against Draft 7<a class="h-anchor" href="#7-record-of-the-2026-11-26-check-against-draft-7" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Kept as it was written at <code>08f3373</code>, except that its headings are renumbered. Its references to &quot;section 5&quot; are to that revision's findings, which section 4 above resolves.</p>
+<h3 id="71-check-against-specmd-draft-7-143-144-and-162">7.1 Check against SPEC.md Draft 7: 14.3, 14.4 and 16.2<a class="h-anchor" href="#71-check-against-specmd-draft-7-143-144-and-162" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Coverage.</strong> Every input in 16.2 (F1–F7, T1–T7, L1–L5, N1–N11, C1–C5, O1–O3) and the open decisions D2 and D8 are now asked for. Six inputs have two contributors: F2, F3, F4, L3, T7 and C4. For each of them, every request asks only for its own contributor's part, and section 2 names both. The index in <a href="/spec/docs/requests/README.html">README.md</a> matches each request's own &quot;Covers&quot; line.</p>
+<p><strong>Journeys 37 and 38 and their fixtures.</strong> No outside party runs or approves the fixtures, and none of them enters a partner sample (fixture 61). The requests depend on them in the following ways:</p>
+<ul>
+<li>The owner's protocol freeze names all 61 rows by commit, with journey 37 running rows 1–27 and journey 38 running rows 28–61.</li>
+<li>F1's exclusion list is what fixtures 13 and 43 test.</li>
+<li>The design-partner request now asks each partner for its programme staff, who are excluded (14.4).</li>
+<li>F2's maturity dates and report lag are what fixture 57 tests.</li>
+<li>Counsel's F5 questions describe the reports that fixtures 7, 28–44 and 45–55 exercise, with the retention and exposures of 12.2.</li>
+<li>The outcome-report definitions in the design-partner request match fixtures 17–19 and the small-cell rule of fixture 59.</li>
+</ul>
+<p>If counsel's F5 answer requires consent before a browser may be counted, the fixtures need rows for that state before the freeze. Pre-release installs stand in for store installs in fixtures 33 and 34 until G5. F3 records this, and the evidence record must say so (16.2).</p>
+<p><strong>Changes made to the requests in this check.</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 13">
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Change</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>owner-decisions.md</td>
+<td>F7 added to the scope, with its G3 timing kept</td>
+<td>14.3, 14.4 and 16.2 assign F7 to the owner at the G3 readout</td>
+</tr>
+<tr>
+<td>owner-decisions.md</td>
+<td>The growth-protocol freeze moved from &quot;Later&quot; to G0 and expanded to every element 14.3 lists, naming the fixtures by rows and journeys</td>
+<td>14.3 freezes it at G0</td>
+</tr>
+<tr>
+<td>owner-decisions.md</td>
+<td>Production cost ceilings added; rows grouped by the gate that needs them; how a row closes stated</td>
+<td>11.2 sets the ceilings at G0. 16.2 gives the gates.</td>
+</tr>
+<tr>
+<td>owner-decisions.md</td>
+<td>Treasury request: the commissioning account added, the gate stated for each budget on each network, and only the Minamoto budgets and the AI budget called release blockers</td>
+<td>14.2, 14.3, 4.9. The draft had called every budget on every network a blocker.</td>
+</tr>
+<tr>
+<td>README.md</td>
+<td>F7 added to the index; T5's mainnet profile added to the Taga blockers; a G0 column; a filing plan with one ID per message, in priority order; separate logs for filings and for replies and decisions, each with the exact text and copy recorded</td>
+<td>The owner's instruction; 14.2</td>
+</tr>
+<tr>
+<td>sora-nexus-operators.md</td>
+<td>Cover note; a per-item table of timing and closing evidence; Minamoto re-checked; Draft 7; repository paths replaced by attachments</td>
+<td>16.2 timing. The draft had said N1 and N8 were needed by G4 and everything else by G0.</td>
+</tr>
+<tr>
+<td>taga-release-contract.md</td>
+<td>Priority, re-verification against <code>02031dd</code>, and a section giving the timing and closing evidence for each input</td>
+<td>16.2 timing. The draft had said G0 for all.</td>
+</tr>
+<tr>
+<td>counsel.md</td>
+<td>F5 needed before Japanese collection (G2), not G0. The first-week result is kept for at most 28 days, not one week. The join report's residual exposures are stated. Share-back endpoints, the hand-off bundle and the page-code exposure are added.</td>
+<td>16.2, 12.2, 6.3. Counsel must be told exactly what is kept.</td>
+</tr>
+<tr>
+<td>design-partners.md</td>
+<td>Prerequisites before sending (D8, price, F4); a statement that the targets are hypotheses; programme staff asked for; the privacy row matched to 12.2; partner accounts before release explained</td>
+<td>14.4, 12.2, 16.2</td>
+</tr>
+<tr>
+<td>iroha-maintainers.md, commercial-counterparts.md</td>
+<td>Cover subjects, IDs, timing and closing evidence; source re-check at <code>67caea8965</code></td>
+<td>16.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="72-independent-checks-of-the-draft-7-requests">7.2 Independent checks of the Draft 7 requests<a class="h-anchor" href="#72-independent-checks-of-the-draft-7-requests" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Both reviewers read the requests as committed at <code>7b4b2c1</code>, not the revisions above. Each finding was checked against SPEC.md or the source before it was applied.</p>
+<p><strong>Codex <code>gpt-6.2-astra</code>, ultra reasoning</strong> (<a href="/spec/docs/reviews/codex-astra-consult-6.html">record</a>): coverage, timing, G0 completeness, source accuracy, fitness to send.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 14">
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The manifest's decode evidence was asked in the wrong direction: 4.9 needs each client build to decode the network's frames</td>
+<td>Operators' item 2, Taga's Q6 and section 4 now ask for that evidence</td>
+</tr>
+<tr>
+<td>N5 offered a token as an alternative to alias scope</td>
+<td>The operators' item 5 requires alias scope, with the token separate (finding 9)</td>
+</tr>
+<tr>
+<td>F4 assumed the network was already chosen</td>
+<td>The operators' item 7 asks which networks, for how long, with what notice, and which dispositions at release</td>
+</tr>
+<tr>
+<td>The Minamoto certificate name dates from 2026-11-16, not 2026-11-15; genesis could come as an authenticated digest</td>
+<td>Item 1 corrected</td>
+</tr>
+<tr>
+<td>The Taga amendment had captures accepted by <code>crm approve</code>, where 5.3 says a CRM editor; it stated employment boundaries less precisely than 5.3; &quot;32 writes per command&quot; ignored staged bulk commands; &quot;no versioned routes&quot; contradicted <code>/api/v1</code>; the alternative allocation dropped row 9 and miscounted</td>
+<td>Each corrected to match 5.3 and the Taga source (<code>records.rs:48</code>, <code>:52</code>; <code>people.md:105-110</code>; <code>authorization.md:9-12</code>); Q2 asks Taga to say if it prefers <code>approve</code></td>
+</tr>
+<tr>
+<td>Q7 reopened journey 9, which Draft 7 settled</td>
+<td>Q7 now asks Taga to confirm the simulation payout and the Japanese refusal, and asks about real wages separately</td>
+</tr>
+<tr>
+<td>The iroha request overpromised: an opt-out cannot clear existing receipts, and other refusals remain</td>
+<td>The request asks for a disposition covering existing receipts, future receipts and the remaining restrictions (finding 10)</td>
+</tr>
+<tr>
+<td>Counsel and the design-partner request said a YUNA account is not offered as a wage destination in Japan</td>
+<td>Both say an employee can register it as a payout destination, and that Taga refuses a Japanese XOR wage run even with consent (5.5, journey 9)</td>
+</tr>
+<tr>
+<td>C4's domain needs SORAMITSU's own registration; F3 had no platform-facing request; counsel's request did not cover every &quot;For counsel&quot; cell in 13</td>
+<td>Filing R8 and the owner row; F3 added to R5b; counsel item 8</td>
+</tr>
+<tr>
+<td>The design-partner request asked for a signature before any price; the event had no renewal commitment; no legal names</td>
+<td>Two stages, recruitment and agreement; event renewal and both legal names added</td>
+</tr>
+<tr>
+<td>The filing log could not reconstruct a dispatch</td>
+<td>Subject, address and attachments recorded; resends, acknowledgements, partial replies and refusals are each a row</td>
+</tr>
+<tr>
+<td>The treasury request mixed budgets and called all of them blockers</td>
+<td>Already corrected in this check; the treasury is also asked for amounts and projected spend</td>
+</tr>
+<tr>
+<td>Cost ceilings had no request; F7 was missing from the scope; the protocol freeze was misplaced</td>
+<td>Already corrected in this check</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Not applied. Codex proposed moving the <code>yuna</code> domain purchase out of the treasury request into N5. 14.2 names the SORAMITSU treasury together with the operators for that blocker, so the treasury request keeps the funding and the operators' item 5 keeps the registration and authority. Codex proposed a single event log in place of separate filing and reply logs. The two logs keep the same information in a form the owner can fill in, linked by ID.</p>
+<p><strong>Claude Fable 5.2, xhigh effort</strong> (<a href="/spec/docs/reviews/fable-requests-growth-check-1.html">record</a>): growth, privacy, the launch cohort and the fixtures.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 15">
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Counsel was told the first-week result is kept one week, that the join report is anonymous, and only size and timing for share-backs; the bundle, page code and Draft 7 were missing</td>
+<td>Already corrected in this check. Fable's further facts were added: the per-share counts and why they can describe one person, their retention until account deletion, member-app opens, collection from G2 on partners' real contacts, guest-card backups and rate limits, and that the share-back relay's metadata retention is unstated. The F5 question now asks who gives any notice, including a partner employer toward its employees.</td>
+</tr>
+<tr>
+<td>The EU question argued its own answer (&quot;covered as strictly necessary because…&quot;)</td>
+<td>Asked neutrally, with the collection itself as a separate question</td>
+</tr>
+<tr>
+<td>No owner row asked for the G0 freeze; F1 lacked the exclusion list; F2 lacked the assumptions rule; no row for the L1 and L2 recruitment plans; Appendix D's independent relay for join reports was undecided</td>
+<td>The freeze, F1 and F2 were already corrected. Added an &quot;L1, L2 (plan)&quot; row and the relay option to the Protocol row.</td>
+</tr>
+<tr>
+<td>F7 was missing from the scope and index; its second clause read as a choice 14.4 does not give</td>
+<td>F7 is in both, and its G3 timing is kept. It now records the remedying change and the retest date for a standing miss, which blocks G5 until a retest is not a miss. Retest readouts after G3 are finding 15.</td>
+</tr>
+<tr>
+<td>F6 timing: 14.4 forbids computing a G3 figure before the decision; 16.2 says before the G3 sample</td>
+<td>F6 uses 14.4's wording and notes 16.2's (finding 14)</td>
+</tr>
+<tr>
+<td>The design-partner request said &quot;no individual is tracked&quot; and &quot;never identify a visitor&quot;, which states D4 as decided; it hid the measurement's length; it asked for the exhibitor list and named employees before any contract</td>
+<td>Privacy row matched to 12.2's two member-facing exposures; the promise worded as the current default; the measurement's length stated; seat groups and start weeks, every edition, sharing staff, test devices and a &quot;what we need back in writing&quot; section added; the exhibitor list and named employees replaced by counts</td>
+</tr>
+<tr>
+<td>D4's default row omitted the three exposures</td>
+<td>D4 now lists them</td>
+</tr>
+<tr>
+<td>The 27-week figure is an illustration, F3 lost 16.2's caveat, and L4's staff are excluded from the sample</td>
+<td>Labelled, restored and stated</td>
+</tr>
+<tr>
+<td>19 of 61 fixtures do not follow from the text, and 8 need tidying</td>
+<td>Recorded as findings 3–5 and 13–18; the fixtures change only through a new draft</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Not applied. Fable proposed a separate decision log; the replies log takes owner decisions, with &quot;Owner&quot; as the sender. Fable proposed retest readouts as a second F7 timing; the owner's instruction of 2026-11-26 keeps F7 at the G3 readout, so the retest case is finding 15 for the next draft.</p>
+<h3 id="73-the-19-findings-recorded-against-draft-7">7.3 The 19 findings recorded against Draft 7<a class="h-anchor" href="#73-the-19-findings-recorded-against-draft-7" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>These are SPEC.md and fixture findings. Under <a href="/spec/docs/requests/README.html">README.md</a>, SPEC.md and the fixtures change only through a new draft, so these are recorded here and not applied. Findings 3–5 and 13–18 must be settled, through a new draft, before the growth protocol is frozen at G0.</p>
+<ol>
+<li><strong>N8's timing disagrees between sections.</strong> 16.2 says N8 is needed by &quot;G0 cost per member&quot;. 11.2 says G0 sets cost ceilings, and that actual Minamoto figures are required before prices and the free tier are approved and before G3. The operators' request follows 11.2.</li>
+<li><strong>Two G0 needs have no row in 16.2:</strong> the production cost ceilings (11.2), and the funding of the commissioning account whose applied transaction G0 requires (14.3). Both are in the owner checklist.</li>
+<li><strong>Fixture 31's annotation is stale.</strong> It says &quot;Needs option A (F-10)&quot;, which is a label from the review of Draft 6. Draft 7 adopted that rule in 6.3, so the cell should say that the credit falls under 6.3's selection rule.</li>
+<li><strong>The &quot;late&quot; records in fixtures 29, 44 and 55 are not in 12.2.</strong> Fixture 29 adds &quot;late carry-over +1&quot;, and fixtures 44 and 55 record a report &quot;as late&quot;. 12.2's list of what the server keeps per share and first-open date has no such count. Draft 8 should either list it or state that it is kept only pooled.</li>
+<li><strong>Fixture 37 cannot be checked for K.</strong> It credits K to Bm's cohort, but the setup gives no INV-6 for Bm, so whether the first open falls inside Bm's K windows is undetermined.</li>
+<li><strong>Pricing and Minamoto costs are coupled on the critical path.</strong> 11.2 requires actual Minamoto costs before prices are approved. Partner contracts need a stated price before G2 collection (14.4, 16.2 L1 and L2). The Minamoto survey needs N1, a release blocker that is still failing. Draft 8 should say whether partner prices may be set against the G0 cost ceiling.</li>
+<li><strong>TestFlight and Play testing installs stand in for store installs.</strong> Fixtures 33 and 34 say &quot;from the store&quot;. Before G5 every install comes through pre-release distribution (14.4). The freeze should state that equivalence.</li>
+<li><strong>&quot;Every outside request filed&quot; includes the design-partner request.</strong> 16.2 needs only a dated recruitment plan for L1 and L2 at G0. But if R6a and R6b must be filed by G0, D8 must be decided by G0. This record reads it that way, with the recruitment stage of R6a and R6b as the filing. Draft 8 should state it.</li>
+<li><strong>16.2's N5 offers alias authority or an onboarding token as alternatives.</strong> 4.11 requires alias scope in either signup mode, for renewal and rebinding. The operators' request follows 4.11 (Codex).</li>
+<li><strong>4.4 overstates what the upstream change would do.</strong> It says that once the requested change exists &quot;the native path covers every account&quot;. A future opt-out cannot clear receipts that already exist, and the same routine refuses rekeying for other retained uses: a contract's retained subject, or a retail identity binding (<code>../iroha</code> <code>multisig.rs:525-545</code> at <code>67caea8965</code>). Rebinding stays necessary for those accounts (Codex).</li>
+<li><strong>16.2's T3 status overstates the hosting evidence.</strong> &quot;Not installed on any public host&quot; rests on one observed origin answering <code>502</code> on 2026-11-05. The record supports only that observation (Codex).</li>
+<li><strong>4.9's wire identity is dated.</strong> <code>../iroha</code> at <code>67caea8965</code> pins wire identity <code>6dd75f60…</code> for a coordinated decoder rollout (<code>crates/iroha_core/src/snapshot/byte_accounting_tests.rs:268</code>). 4.9 still describes <code>9d96f872…</code> as the current source's release wire identity. Neither source value says what a validator runs, which is why the manifest's decode evidence is required (Codex).</li>
+<li><strong>Unattributed new members are missing from the first-week fixtures.</strong> 14.4 counts unattributed new members as &quot;the unseeded new members of a period less the join reports received for it&quot;. Rows 45–53 and 55 add unseeded new members with no join report and no U. By the text they need U +1 (U +2 in rows 48 and 50), as rows 33 and 34 show. Row 56 adds member Z without Wd, or U if Z is unseeded (Fable).</li>
+<li><strong>The G3 sample's start and the collection length are inconsistent.</strong> 14.4 lets G3 units accrue after the baseline's last one and forbids only computing a G3 figure before F6. 16.2 says F6 is needed &quot;before the G3 sample&quot;. The readout dates fixed at G0 depend on which holds. The &quot;at least 27 weeks&quot; omits the 14-day report lag that the &quot;met&quot; rule adds. Fable computes about 24 or 31 weeks at 200 first opens a week, depending on the reading. Neither text says what happens when a fixed readout date arrives with its sample unmet (Fable).</li>
+<li><strong>F7 differs across 14.3, 14.4, 16.2 and G5.</strong> 14.3 and 14.4 cite F7 for undecided results only. 16.2 adds remedy and retest, and dates F7 at G3, although a retest is read out between G3 and G5 and can itself be undecided. G5's &quot;accepted by the owner's written decision&quot; could be read as accepting a miss, which 14.4 does not allow (Fable).</li>
+<li><strong>A late join report cannot be recognised as late.</strong> 6.3 records a report arriving more than 14 days after INV-6 as late (fixture 44), and reports unattributed members by signup period. But the report carries no INV-6 date. If the credential's issuing epoch supplied the date, 12.2's first exposure would narrow to that epoch and would have to say so. Fixture 55's late first-week report must not be kept per member (Fable).</li>
+<li><strong>Further fixture rows rely on undefined behaviour.</strong> Row 27: 6.3 has no carry-over cut-off for <code>share-back</code> and <code>engaged</code>, which only 14.4's window excludes, and the browser cannot observe a completed import. Row 23: 6.3 gives no condition for <code>guest-card</code>. Row 25 needs &quot;with a field filled in&quot; and &quot;guest-card +1&quot;. Row 49: an open of a draft's published card is neither a first open nor a member-open report under 14.4's numerator. Row 60: nothing in the text says later events on a deleted account's tokens are not counted. To tidy: rows 16, 18, 24, 32, 38, 40, 57 and 61 (Fable).</li>
+<li><strong>Rules the fixtures do not yet pin.</strong> An expired token (14.4's exception names withdrawal only, and event editions expire). Carrying some cards with credit, when the selection rule does not say whether the credited card must be carried. A browser that already holds a guest card. Another member's linked session. K's age boundary and the report-lag boundary. The decision rule itself: the 30-sharer floor, d clamped at 1, the boundaries and an unmet sample. Rows 19, 26 and 48 give edge times without saying whose clock (Fable).</li>
+<li><strong>12.2 and 13 are imprecise in three places.</strong> 12.2 gives the first-week retention only as &quot;until the week's count closes&quot; (at most 28 days), states no retention for the share-back relay's metadata, and omits the guest-card open count. 13 says guest pages &quot;send no identifier&quot;, while 6.3 sends a request id kept 24 hours (Fable).</li>
+</ol>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#1-g0-conditions-with-what-remains">1. G0 conditions, with what remains</a><ol><li><a href="#11-the-g0-row-of-143">1.1 The G0 row of 14.3</a></li><li><a href="#12-set-at-g0-by-other-sections">1.2 Set at G0 by other sections</a></li></ol></li><li><a href="#2-what-closes-each-input">2. What closes each input</a><ol><li><a href="#21-network">2.1 Network</a></li><li><a href="#22-taga">2.2 Taga</a></li><li><a href="#23-launch-cohort-d11">2.3 Launch cohort (D11)</a></li><li><a href="#24-privacy-and-counsel">2.4 Privacy and counsel</a></li><li><a href="#25-growth">2.5 Growth</a></li><li><a href="#26-commercial-and-owner">2.6 Commercial and owner</a></li></ol></li><li><a href="#3-check-against-specmd-draft-8">3. Check against SPEC.md Draft 8</a><ol><li><a href="#31-coverage-journeys-37-and-38-and-the-requests">3.1 Coverage, journeys 37 and 38, and the requests</a></li><li><a href="#32-the-counting-fixtures-rechecked">3.2 The counting fixtures, rechecked</a></li><li><a href="#taga-packet-check-2026-11-28">Taga packet check, 2026-11-28</a></li></ol></li><li><a href="#4-the-19-findings-against-draft-7-and-what-draft-8-did">4. The 19 findings against Draft 7, and what Draft 8 did</a></li><li><a href="#5-independent-work">5. Independent work</a><ol><li><a href="#51-review-of-draft-8">5.1 Review of Draft 8</a></li></ol></li><li><a href="#6-findings-for-the-next-draft">6. Findings for the next draft</a></li><li><a href="#7-record-of-the-2026-11-26-check-against-draft-7">7. Record of the 2026-11-26 check against Draft 7</a><ol><li><a href="#71-check-against-specmd-draft-7-143-144-and-162">7.1 Check against SPEC.md Draft 7: 14.3, 14.4 and 16.2</a></li><li><a href="#72-independent-checks-of-the-draft-7-requests">7.2 Independent checks of the Draft 7 requests</a></li><li><a href="#73-the-19-findings-recorded-against-draft-7">7.3 The 19 findings recorded against Draft 7</a></li></ol></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

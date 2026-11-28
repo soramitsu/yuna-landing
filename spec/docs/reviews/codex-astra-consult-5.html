@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Adversarial review of YUNA Draft 6 — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/reviews/codex-astra-consult-5.html">
+<meta property="og:title" content="Adversarial review of YUNA Draft 6 — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/reviews/codex-astra-consult-5.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html" aria-current="page">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html" aria-current="page">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    
+    <p class="doc-source">Source: <code>docs/reviews/codex-astra-consult-5.md</code></p>
+    <article class="markdown">
+<blockquote>
+<p>Review of Draft 6 (<code>ba3cdd4</code>) by Codex <code>gpt-6.2-astra</code> at ultra reasoning, read-only, 2026-11-25. Recorded verbatim; Appendix D of SPEC.md records what Draft 7 applied.</p>
+</blockquote>
+<h1 id="adversarial-review-of-yuna-draft-6">Adversarial review of YUNA Draft 6<a class="h-anchor" href="#adversarial-review-of-yuna-draft-6" aria-hidden="true" tabindex="-1">#</a></h1>
+<p><strong>Verdict. Draft 6 is not ready for G0 sign-off.</strong> D5 settles who owns the CRM, and D11 settles where seeding starts. Both decisions can stand. The four sample-size calculations are correct, but the events specified in §6.3 cannot produce several of the rates G0 would freeze, and the decision rule can admit a privacy-invalid result. The most consequential source finding is in Taga: its pinned code refuses statutory XOR payroll in <strong>every</strong> supported country, so choosing a jurisdiction does not make journey 9 executable. The share-back and app-handoff designs are feasible, provided the specification defines their trust boundaries, failure behavior and evidence. None of these corrections requires a phased release. I reviewed the <code>a956005</code> → <code>ba3cdd4</code> diff and the three Draft 5 reviews. The working <code>SPEC.md</code> matched the Draft 6 blob. No files were edited.</p>
+<h2 id="findings">Findings<a class="h-anchor" href="#findings" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Sections</th>
+<th>Severity</th>
+<th>Replacement wording or acceptance change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Journey 9 has no eligible jurisdiction at the pinned revision.</strong> <code>xor_wage_permission</code> returns <code>NotQualified</code> for every country. Independently, <code>settlement_purpose</code> rejects every statutory run. The Japanese fixture specifies refusal even with consent and records <code>not_executed</code>. Taga also records no reviewed Taira profile and no accepted mainnet profile.</td>
+<td>2.6, 5.1, 5.5, 10, 13, 14.2, 14.5 J9, 16.2 T5, A/D</td>
+<td><strong>must fix before G0</strong></td>
+<td>“At G2, prove ownership of the YUNA destination and reconcile a simulation payout on a Taga-qualified acceptance network. At G4, the positive wage journey requires an implemented statutory settlement path, an accepted Minamoto profile, a reviewed country rule permitting XOR wages, and an eligible participating entity and employee. In Japan, test refusal.” Keep local wage eligibility a <strong>market condition</strong>. List the prerequisites of the mandatory positive ◆ journey as <strong>release blockers</strong>. An ordinary wallet transfer would test a different flow. <span class="xref">Country rules</span> <code class="xref-target" title="Not published on this site">~/dev/taga/src/platform/payroll/payment_methods.rs:37</code> · <span class="xref">Treasury execution</span> <code class="xref-target" title="Not published on this site">~/dev/taga/src/platform/treasury/runs.rs:93</code> · <span class="xref">Taira profile</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/xor-network.md:79</code> · <span class="xref">Japanese fixture</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/payroll/JP.json:435</code></td>
+</tr>
+<tr>
+<td><strong>The share-back key does not “match” the signing key.</strong> The ledger authenticates an Ed25519 signer and generation. The signature authenticates the X25519 destination in the projection. Publishing an X25519 public key does not itself expose the vault. <strong>Inference:</strong> reusing its private half for unsolicited messages, vault-root envelopes, guardian shares and handshake mailboxes creates an unnecessary dependency between protocols whose framing and parsers are unspecified.</td>
+<td>4.3–4.4, 6.2–6.5, 12.1, J17/J32, App. B</td>
+<td><strong>must fix before G0</strong></td>
+<td>“Derive a distinct, versioned X25519 share-back key from the seed under a share-back-specific label. Sign its purpose, public key, epoch and expiry in the projection. Bind the sealed message to the network, recipient, projection digest, share token, key epoch and submission ID. Only the share-back inbox accepts this message type. Its contents are unverified guest input.” A sender can remain anonymous. <span class="xref">Iroha signing-key contract</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/specs/account_signing_keys.md:19</code> · <a href="https://www.rfc-editor.org/rfc/rfc9180.html#section-9" class="external" rel="noopener noreferrer">HPKE application security considerations</a></td>
+</tr>
+<tr>
+<td><strong>“Stops until … republishes” leaves queued ciphertext, replay and spam undefined.</strong> A browser check cannot enforce relay admission. A retry that increments engagement once can still deliver twice. A stolen old key can decrypt copies already obtained. The related J17 assertion “no transaction” is also false after alias rebinding: the old controller still controls assets left at the old address under §4.4.</td>
+<td>4.4, 6.2–6.3, 9.5, 12.2, J17/J32</td>
+<td><strong>must fix before G0</strong></td>
+<td>“At enqueue, check token, expiry, current binding, revision and receiving epoch. Authenticate pickup. On replacement or recovery, close the old epoch and discard undelivered entries for it. The sender is told that relay acceptance does not guarantee receipt. Republish before accepting new submissions.” Bound bytes, queue depth and submissions per token, recipient and service. Deduplicate retries at relay and device. Test rotation <strong>between</strong> enqueue and pickup, expiry, duplicate delivery and a full queue. Qualify J17 to the <em>current YUNA identity</em>.</td>
+</tr>
+<tr>
+<td><strong>A fragment can reach the app. Routing there is conditional.</strong> iOS supplies the URL through <code>NSUserActivity.webpageURL</code>; Android supplies the intent data URI, which exposes its fragment. Same-domain Safari navigation can stay in Safari. An absent app, unverified association, user preference or embedded browser can also leave the URL in a browser. The fragment is omitted from the HTTP request; page code and browser history can still see the cards or drop key. A copied link also has no inherent same-device restriction.</td>
+<td>2.6, 6.3–6.4, 8.3–8.4, 12.2, 14.3 G0, J33</td>
+<td><strong>must fix before G0</strong></td>
+<td>“Use a user-tapped verified HTTPS link on a dedicated associated handoff host. Its isolated fallback has no third-party code, analytics or redirect carrying the fragment. Clear the fragment from history and retain the selection in the originating browser so the guest can retry after installation. No completed import means no credit.” At G0, test installed, absent, browser-selected, cold-start and embedded-browser paths. Measure the <strong>fully encoded URL</strong> limit per supported path. The 800-byte QR target supplies no app-link limit. <a href="https://developer.apple.com/documentation/foundation/nsuseractivity/webpageurl" class="external" rel="noopener noreferrer">Apple URL delivery</a> · <a href="https://developer.apple.com/documentation/technotes/tn3155-debugging-universal-links" class="external" rel="noopener noreferrer">Apple routing guidance</a> · <a href="https://developer.android.com/training/app-links/about" class="external" rel="noopener noreferrer">Android App Links</a> · <a href="https://www.rfc-editor.org/rfc/rfc3986#section-3.5" class="external" rel="noopener noreferrer">URI fragment semantics</a></td>
+</tr>
+<tr>
+<td><strong>The large-selection drop has no delivery contract.</strong> Its key in the fragment is a bearer capability. §§9.5 and 12.2 give lifetimes for sessions, mailboxes and share-backs, but none for this drop. Declining credit still sends every selected card’s attribution history to the app as written.</td>
+<td>6.3, 8.3, 9.5, 12.2, J5/J33/J36</td>
+<td><strong>must fix before G0</strong></td>
+<td>“Above the qualified inline limit, upload an authenticated-encrypted bundle under a fresh random key. Bound encoded and decoded size, specify a short expiry, make interrupted retrieval retryable, and delete on acknowledged import or expiry. Disclose size, timing and upload/fetch endpoints. Import only selected content. When credit is declined, transfer no attribution data. When accepted, isolate one source from the authenticated signup and vault-sync paths.” Never transfer a deletion secret implicitly. Test fallback, copied links, expiry, replay and lost acknowledgement.</td>
+</tr>
+<tr>
+<td><strong>The join path promises more anonymity than nginx or random delay provides.</strong> A no-address-retention path is implementable. The TLS ingress still observes the peer address, time and token-bearing request. Shared connections, cookies, forwarded headers, correlation IDs, drop fetches and sparse signup or public registration times can link records. A random delay of at most 24 hours leaves a bounded search window. §12.2 acknowledges timing alone.</td>
+<td>2.6, 6.3, 9.1, 9.5, 12.2, 13, J5/J33, App. D</td>
+<td><strong>must fix before G0</strong></td>
+<td>“The collector receives the credited token without account credentials, device ID or signup correlation ID. The ingress can observe the source address during delivery. We retain no address or cross-request identifier on this path. Timing and other infrastructure observations can still associate a report with a signup.” Verify access <strong>and error</strong> logs, proxies, tracing, crashes and retries. If the requirement is to prevent one operator seeing both address and token, specify an independently operated relay and its non-collusion assumption. <a href="https://nginx.org/en/docs/http/ngx_http_log_module.html#access_log" class="external" rel="noopener noreferrer">nginx logging defaults</a> · <a href="https://www.rfc-editor.org/rfc/rfc9458.html#section-6" class="external" rel="noopener noreferrer">Oblivious HTTP security model</a></td>
+</tr>
+<tr>
+<td><strong>“Reports it once” establishes neither membership nor uniqueness.</strong> With only a token and a client assertion, the collector cannot distinguish one eligible INV-6 completion from a replay, reinstall, second device or fabricated report. Sending it with ordinary §9.1 account authentication would disclose the very link J33 forbids.</td>
+<td>4.1, 6.3, 9.1, 12.2, 14.4, J33/J38</td>
+<td><strong>must fix before G0</strong></td>
+<td>“Qualification requires evidence of at most one eligible credit per new membership without retaining a membership-to-origin link.” One design to qualify is a single-use unlinkable entitlement issued at INV-6, separately redeemed with atomic duplicate rejection. Specify how seeded memberships are excluded, how retries work, and what temporary spent state is retained. Until demonstrated, call this a client-reported credit. False positives prevent an unconditional “lower bound” claim.</td>
+</tr>
+<tr>
+<td><strong>“First open” means a card in surviving browser storage.</strong> §6.3 alternates between per-token and per-card counting. J37 gives the first token credit when two tokens identify the same card. Private tabs, embedded browsers, storage denial, clearing and eviction can reset that result. WebKit documents a seven-day script-storage limit after Safari use without site interaction. A script-running preview can be visible, and a signed-out owner can look like a guest.</td>
+<td>2.6, 4.4, 6.3, 7.6, 13, 14.3–14.4, J37, 15</td>
+<td><strong>must fix before G0</strong></td>
+<td>“A first open is the first eligible visible render reported for a card ID while its flag survives in this browser storage context. Credit the first eligible token. Exclude identifiable app, linked-session, preview and automated traffic. Anonymous self-opens and browser-like automation can remain.” Test those cases, concurrent tabs, lost acknowledgements and storage refusal. Use a short-lived per-event retry nonce if exact retry counting is required. Say “no persistent opener identifier.” Change §4.4’s unrelated “First open” to “First native app launch.” <a href="https://webkit.org/tracking-prevention/" class="external" rel="noopener noreferrer">WebKit storage and private browsing</a></td>
+</tr>
+<tr>
+<td><strong>The event payload cannot produce the published rates.</strong> Two browsers can first open the same event QR in different months. <code>{token,event}</code> cannot assign their later saves to the correct cohort. Separate share-back and guest-card counters cannot produce the union when one guest does both. The join report omits whether engagement occurred within seven days. J33 expects one source across several cards, but J37 resolves only several tokens of the <em>same</em> card.</td>
+<td>2.6, 6.3, 14.4, J33/J37/J38, 15, App. D</td>
+<td><strong>must fix before G0</strong></td>
+<td>“Keep first-token, first-open time and the first eligible engagement transition locally per card. Report the coarse first-open cohort, event class and qualifying-window result. Count engagement once on relay acceptance or an explicit non-empty guest-card save. For optional join credit, select one eligible source and distinguish engaged from direct joins.” Specify eligibility after share-back without saving a card, half-open boundaries using server INV-6 time, late arrivals and token withdrawal. Test two months on one token and both actions in one browser. In §§7.6/15 label a save as <strong>vCard or pass delivered</strong>.</td>
+</tr>
+<tr>
+<td><strong>First-week reports temporarily identify a member.</strong> The list of the sender’s own tokens resolves to that sender. This is per-member activity during processing. By itself it supplies no named recipient or two-ended exchange edge. Authenticated recipient fetches, shared logs or joining this report to the origin report could supply the other end. A tokenless offline boolean gives no membership week.</td>
+<td>6.3–6.5, 9.5, 12.2, 14.4, J34/J38</td>
+<td><strong>must fix before G0</strong></td>
+<td>“The service transiently resolves the sender’s tokens to their owner and checks qualifying opens by event time. It receives no recipient account and retains only the cohort result and the stated bounded deduplication state.” Define week assignment for tokenless reports. Resolve three direct contradictions: first-week includes another member’s app while the blanket exclusions remove all member apps; draft sharing counts while draft publication uses excluded guest tokens; J34 implies static offline signed QR counts while §14.4 says it leaves no record. Test each carrier alone. A share-sheet handoff records an attempt unless delivery is acknowledged.</td>
+</tr>
+<tr>
+<td><strong>The clustered interval and the G3 count cutoffs answer different questions.</strong> Two samples with 167 saves in 369 opens can have different uncertainty if the saves concentrate in one sharer or one event. First-week sharing uses members as its denominator and includes members with zero tokens. They cannot be clustered by an observed referring token.</td>
+<td>14.3–14.4, 16.2 F1/F2/F6, App. D</td>
+<td><strong>must fix before G0</strong></td>
+<td>“At G0 freeze the population, weighting, cluster unit for each rate, treatment of shared events, minimum independent clusters, precision requirement, analysis date and variance estimator. Preserve the aggregate inputs that estimator needs. Label the independent Wilson cutoffs illustrative.” Two partner organisations alone supply no Japan-wide estimate. <a href="https://www150.statcan.gc.ca/n1/pub/12-001-x/2017002/article/54872/02-eng.htm" class="external" rel="noopener noreferrer">Cluster-adjusted Wilson intervals</a></td>
+</tr>
+<tr>
+<td><strong>The join-miss exception has no computable cohort.</strong> An unattributed signup has a signup time. It has no observed first-open date, engagement, source sharer or slot in an engaged denominator. The same person could be added to several overlapping cohorts under the present wording.</td>
+<td>6.3, 14.4, J38, 15</td>
+<td><strong>must fix before G0</strong></td>
+<td>“Gate credited joins per eligible engaged first open under the same interval rule as the other rates. Report unattributed, unseeded INV-6 completions separately by signup period.” A sensitivity ceiling would need an explicitly closed population, non-overlapping windows and a cap at the number of unfilled eligible slots. It would still lack sharer assignments for a clustered interval.</td>
+</tr>
+<tr>
+<td><strong>The two-stage design works only with a frozen decision and sufficient time.</strong> G3 lists “confirmed, changed … or a miss,” omitting <em>undecided</em>. G5 requires merely “no … miss.” Privacy-invalid or incomplete evidence is described only as “not confirmed.” The opening of §14.4 also says all targets are settled at G0.</td>
+<td>Reading guide, 14.3–14.4, 16.2 F2/F6/O1, App. D</td>
+<td><strong>must fix before G0</strong></td>
+<td>“G0 freezes the growth protocol. After each mature baseline the owner fixes its threshold in writing before fresh enrollment. At G3 record confirmed, miss or undecided. Incomplete, immature or privacy-invalid evidence keeps the gate open. A valid undecided result requires an explicit written owner disposition. A miss requires remediation and a fresh predeclared test.” Specify fixed readouts, treatment of retests and release-build applicability. Repeated sampling until an interval clears a boundary does not retain fixed-sample 95% coverage.</td>
+</tr>
+<tr>
+<td><strong>First opens per week do not establish a feasible calendar or commercial gate.</strong> At the hypotheses, the two stages need about 3,620 opens for the join test, yielding about 91 credited engaged joins. First-week sharing separately requires <strong>462 new members</strong>. Two mature 30-day join windows already exceed eight weeks, before accrual, the owner’s decision and delayed-report grace. Events are sold per event, yet commercial acceptance measures every partner by paid seats.</td>
+<td>11.2, 14.3–14.4, 16.2 F2–F4/L1/L2/T6</td>
+<td><strong>must fix before G0</strong></td>
+<td>“F2 budgets eligible opens, new members, independent sharers and event editions for <strong>each</strong> stage. Set enrollment, maturity, late-report and decision dates. The eight paid weeks may overlap.” Define weekly active employer seats, the event partner’s paid unit, the handoff action, minimum denominator and 14-day runoff. Name the payment evidence and permitted distribution path. Apple bars charging beta testers for TestFlight participation or use of the prerelease app; a TestFlight purchase cannot prove payment. <a href="https://developer.apple.com/support/terms/apple-developer-program-license-agreement/" class="external" rel="noopener noreferrer">Apple Developer Program License Agreement, §7.4</a></td>
+</tr>
+<tr>
+<td><strong>The minimum cell of 20 does not establish J35.</strong> Twenty opens can come from one sharer. Two published totals above 20 can differ by one. At the baseline hypotheses, only about 14 engagements and 18 joins are expected in the respective minimum samples. The owner may need evidence that the public report must suppress.</td>
+<td>2.6, 7.5–7.6, 12.2, 14.4, J35/J38, 15</td>
+<td><strong>must fix before G0</strong></td>
+<td>“Specify the minimum independent contributors, event counts, permitted cuts and complementary suppression. Publish fixed, mature cohorts after checking overlap with previously released totals. Apply the same checks to API, export and date filters.” Separate controlled gate computation from customer-visible reporting. If the owner cannot receive a privacy-valid decision, accrue more evidence. Keep the ban on individual passive counts.</td>
+</tr>
+<tr>
+<td><strong>G0 has inconsistent network and cost deadlines.</strong> §14.3 permits Minamoto to remain unreachable until G4. §11.2 and N8 need its prices at G0, and G3 measures actual margins. Both G0’s acceptance survey and G4’s Minamoto entry survey require an already-applied commissioning transaction. N3 says “both networks … G0 to G1.” N5 makes a signup token sound sufficient for renewal and rebinding.</td>
+<td>4.4–4.6, 4.9, 4.11, 11.2, 14.2–14.3, 16.2 N1–N9/T7</td>
+<td><strong>must fix before G0</strong></td>
+<td>“At G0 require the acceptance manifest, governed activation evidence, a funded YUNA commissioning account, its applied transaction and signed survey reads. Require their Minamoto equivalents before G4 starts. G0 uses explicit production cost ceilings; obtain actual Minamoto costs before binding price/free-tier approval and G3 margin sign-off.” If actual quotes are essential at G0, move Minamoto reachability there explicitly. Require namespace, renewal/rebinding authority and funding in either signup mode. Change N7 “Unfunded” to “Funding unverified.”</td>
+</tr>
+<tr>
+<td><strong>§16.2 needs explicit evidence and due dates.</strong> It mixes filing a request, receiving an answer, and passing qualification. F5 brings EU/UK counsel into Japan’s G0. L1/L2 bundle a G0 recruitment plan with signed partners. T3 can read as requiring only an installation. A spike can be marked “closed” without an acceptable result.</td>
+<td>4.11, 7.2, 14.2–14.3, 16.1–16.2, App. D</td>
+<td><strong>must fix before G0</strong></td>
+<td>Record a named D2 owner, request date/reference, required artifact and gate for each external dependency. Require a dated recruitment plan at G0 and signed, priced, adequately sized partners before G2 collection. Require the Japan/pilot counting determination before collection and other-market determinations before use there. T3 must run the agreed §5.3 flows on Kasumi. Give browser carry-over, storage loss and embedding spikes pass or fallback criteria. Cross-reference internal Petal, face-to-face and passkey qualification without promoting device conditions to external blockers. Separate filed requests from final store approval.</td>
+</tr>
+<tr>
+<td><strong>Taga’s proposed projection lacks the time needed for timely offboarding.</strong> Its last legal employment date is inclusive. Taga records reviewed UTC boundaries, with offsets that can differ at start and end. A bare date cannot determine when a five-minute revocation target starts. “Seals personal data” also conflates a particular protected HR payload with all work-profile fields.</td>
+<td>5.3–5.4, 7.4, J18, 16.2 T2, A/D</td>
+<td><strong>must fix before G0</strong></td>
+<td>“Taga authorizes the approved work-profile projection in its backend. Publish each employment’s reviewed inclusive <code>starts_at</code> and exclusive <code>ends_at</code>, including scheduled changes. Define which legal-entity team may appear for that employment. The projection does not grant access to the sealed HR <code>PersonalData</code> payload.” Test simultaneous employments, midnight and differing offsets. <span class="xref">Taga employment boundaries</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/people.md:103</code> · <span class="xref">Protected personal fields</span> <code class="xref-target" title="Not published on this site">~/dev/taga/src/platform/people/personal.rs:3</code></td>
+</tr>
+<tr>
+<td><strong>Guest publication has a credible impersonation path.</strong> A random token, generic preview and 30-day expiry limit discovery and duration. They do not authenticate a name, employer, copied branding or outbound destination. Clearing storage can also destroy the only deletion secret while the public link remains usable. “Goes nowhere until … Publish” contradicts explicit native import and the relay drop.</td>
+<td>2.3, 4.1, 5.4, 6.3, 7.1, 8.3, 12.1–12.3, J1/J32/J36</td>
+<td><strong>should fix in Draft 7</strong></td>
+<td>“Publishing creates a public copy of selected fields. Import is a separate private action. Show ‘Unverified — supplied by the publisher’ alongside the name, identify outbound destinations, and carry no official badge or inherited corporate endorsement. Allow reporting without an account.” Bound anonymous publication and republication. Give the publisher an independently saveable deletion secret, store its verifier, and specify lost-secret moderation, immediate withdrawal, cache purge and backup expiry from removal. Import or restore must not renew the publication. Guest cards, draft cards and share-backs never imply employer consent or trigger automatic CRM capture.</td>
+</tr>
+<tr>
+<td><strong>The privacy tests are both too broad and too narrow.</strong> J5 bars contact fields from “any … export,” while §12.3 promises vCard, CSV and vault exports. J5 also appears to prohibit the token-bearing intake needed to increment the counter. §12.1 limits malicious page-code exposure to linked sessions, overlooking guest inputs, saved cards and deletion secrets. §12.3 says published content is all YUNA can see despite §12.2 listing other processing.</td>
+<td>6.3, 8.3, 9.5, 12.1–12.3, J5/J33/J35</td>
+<td><strong>should fix in Draft 7</strong></td>
+<td>“No contact field, usable token or reconstructible edge appears on the ledger or in telemetry, referrers, diagnostics or reporting exports. An authorized personal export may contain the fields the user selected. Inspect operational intake and delivery stores against their separate field and lifetime limits.” Distinguish anonymous and linked views of the card page. State that delivered code can read guest-origin storage and typed inputs. Moderators receive published material and content explicitly submitted with a report.</td>
+</tr>
+<tr>
+<td><strong>K and seeding still change units.</strong> “First opens … by new people” conflicts with browser-card counting. “Every member … is also a new SORA Nexus account” excludes the existing-account path in §4.3. Anonymous signup cannot automatically label a future sharer <code>loop</code> versus <code>unattributed</code>. A forwarded URL cannot identify its actual carrier. A first open near day 365 can earn a join nearly 30 days later.</td>
+<td>2.6, 4.1–4.3, 6.3, 14.4, J38, 15</td>
+<td><strong>should fix in Draft 7</strong></td>
+<td>“Attributable K is eligible credited INV-6 completions divided by all members in the mature inviter cohort, including zero-credit members. Close each exposure horizon after its 30-day credit window and reporting grace.” Combine unobservable entry categories or collect a disclosed, token-free category. Label transport as issuance channel or unknown. The 20/40 examples assume the engaged route and comparable browser-open units. Save and first-week thresholds imply no K on their own. Label growth sustainability as a model assumption. Describe employees and attendees as <em>invited</em> until they enroll.</td>
+</tr>
+<tr>
+<td><strong>Several cross-references and evidence labels mislead.</strong> The job-change row points to §5.4, which contains no announcement flow. §16.2 cites only the Opus review for inputs that include growth. §16 says the open decisions both “cannot be defaulted” and have defaults. §4.11 says the P2P name “matches the certificate’s name.” The introduction says the source cannot reconstruct Taira’s selection while §4.9 says it can.</td>
+<td>Reading guide, 2.6, 4.9/4.11, 5.6, 9.2, 16.1–16.2, A/D</td>
+<td><strong>minor</strong></td>
+<td>Point announcements to J34. Cite the growth reviews for F1–F6. Label D5 “CRM adoption decided; Teams pricing open.” Distinguish proposed defaults from signed decisions. The reported SAN <code>mof2.sora.org</code> and P2P name <code>nexus.mof2.sora.org</code> share a DNS suffix. Neither verifies a Torii endpoint. The selection reconstruction passed while release frames remained incompatible. Describe Kasumi’s disk-backed redesign as partially implemented and unqualified. Update Appendix D’s claims of closure accordingly. <a href="/spec/docs/survey/network-survey-2026-11-15.html">Minamoto survey</a> · <span class="xref">Iroha reconstruction evidence</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/specs/runtime/ivm_baseline_and_c10_profiles.md:587</code> · <span class="xref">Kasumi implementation record</span> <code class="xref-target" title="Not published on this site">~/dev/kasumi/docs/first-release-integration-20261118.md:40</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="statistical-recomputation">Statistical recomputation<a class="h-anchor" href="#statistical-recomputation" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Using (n=\lceil1.96^2p(1-p)/e^2\rceil), all eight sample sizes reproduce. Inverting the ordinary two-sided 95% Wilson interval at the original hypotheses gives these exact integer boundaries. The last two columns apply <strong>only to independent observations</strong> and, for joins, precede Draft 6’s additional unattributed-join exception.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>Rate</th>
+<th style="text-align:right">Hypothesis</th>
+<th style="text-align:right">Baseline margin and minimum</th>
+<th style="text-align:right">G3 margin and minimum</th>
+<th style="text-align:right">Minimum successes to confirm at G3</th>
+<th style="text-align:right">Maximum successes for a miss at G3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Save</td>
+<td style="text-align:right">40%</td>
+<td style="text-align:right">±10 points, 93</td>
+<td style="text-align:right">±5 points, 369</td>
+<td style="text-align:right">167/369 = 45.26%</td>
+<td style="text-align:right">129/369 = 34.96%</td>
+</tr>
+<tr>
+<td>Engagement</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:right">±5 points, 139</td>
+<td style="text-align:right">±3 points, 385</td>
+<td style="text-align:right">51/385 = 13.25%</td>
+<td style="text-align:right">26/385 = 6.75%</td>
+</tr>
+<tr>
+<td>Join after engaging</td>
+<td style="text-align:right">25%</td>
+<td style="text-align:right">±10 points, 73 engaged opens</td>
+<td style="text-align:right">±5 points, 289 engaged opens</td>
+<td style="text-align:right">87/289 = 30.10%</td>
+<td style="text-align:right">57/289 = 19.72%</td>
+</tr>
+<tr>
+<td>First-week sharing</td>
+<td style="text-align:right">60%</td>
+<td style="text-align:right">±10 points, 93 members</td>
+<td style="text-align:right">±5 points, 369 members</td>
+<td style="text-align:right">240/369 = 65.04%</td>
+<td style="text-align:right">202/369 = 54.74%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Draft 6’s one-decimal percentages are correct when rounded from the underlying fractions. Comparing an observed percentage to the printed rounded value can nevertheless misclassify a boundary case. The sample sizes target approximate precision at the hypothesized proportions. They do not guarantee enough power to confirm a rate near its threshold. At 10% engagement, 730 and 2,890 opens are expected accruals; the actual mature engaged counts control. K has no numerical hypothesis or gate to recompute. <a href="/spec/SPEC.html">Draft 6 evidence table and decision rule</a></p>
+<h2 id="verified-points">Verified points<a class="h-anchor" href="#verified-points" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>D5 has a decision record and still needs an upstream contract.</strong> At Taga <code>02031dd</code>, <code>PLAN.md</code> was unchanged from <code>56b26d2</code>, the §5.3 CRM families were absent, and all 16 workstreams were <code>in_progress</code>. Paid provisioning is the supported workspace-creation path. The documented public host lacked a backend. <strong>Inference:</strong> D11 has no <em>evidenced production workspace</em> to recruit today. The repository cannot establish a census of private installations. <span class="xref">Taga README</span> <code class="xref-target" title="Not published on this site">~/dev/taga/README.md:53</code> · <span class="xref">Workstream ledger</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/goals.json</code> · <span class="xref">Hosting record</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/hosting.md</code></li>
+<li><strong>The Taga authorization and pricing corrections largely hold.</strong> <code>finance_admin</code> has sales edit; <code>administrator</code> and <code>accountant</code> have sales read. Ordinary employees cannot receive explicit grants. Teams hold people, and the team-membership check does not establish employment in that team’s legal entity. The approval directory exposes eligible principals and qualifying employees’ display names to authorized readers. The prices are $20 per workspace and $10 or $7.50 per active employee-month. The $2.50 referral benefit is credit against employee fees. <span class="xref">Authorization bundles</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/authorization.md:25</code> · <span class="xref">Team membership check</span> <code class="xref-target" title="Not published on this site">~/dev/taga/src/platform/authorization/commands.rs:1117</code> · <span class="xref">Approval directory</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/authorization.md:194</code> · <span class="xref">Billing contract</span> <code class="xref-target" title="Not published on this site">~/dev/taga/docs/first-release/PLAN.md:39</code></li>
+<li><strong>The infrastructure qualifications matter on their own terms.</strong> At Iroha <code>5e36adb904</code>, the Minamoto configuration identifies a P2P peer. The absent-proposer evidence concerns another runtime addition; §4.11 correctly makes its extension to signing-key activation conditional. Kasumi’s resident-memory constraint and absence of a release-qualified revision are documented. Choosing PostgreSQL for YUNA would leave Taga’s Kasumi qualification on the critical path. <span class="xref">Iroha configuration</span> <code class="xref-target" title="Not published on this site">~/dev/iroha/configs/soranexus/nexus/config.toml:15</code> · <span class="xref">Kasumi release ledger</span> <code class="xref-target" title="Not published on this site">~/dev/kasumi/docs/production-release.md:17</code></li>
+<li><strong>One release remains coherent.</strong> Baseline collection, a fresh qualification sample and Minamoto commissioning can all precede one G5 release. Japan-first seeding and qualified device fallbacks do not create a second release. Under §2.3, privacy and scoped consent take precedence over attribution coverage. If a guest declines credit or loses browser state, receiving, importing and joining must still work. That consequence is already present in §6.3 and should remain an acceptance test. <a href="/spec/SPEC.html">Principles</a> · <a href="/spec/SPEC.html">Release gates</a></li>
+</ul>
+<h2 id="what-i-could-not-verify">What I could not verify<a class="h-anchor" href="#what-i-could-not-verify" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>There is no partner sample from which to calculate clustered intervals, attribution loss, scanner contamination, achievable recruitment dates or commercial acceptance. Platform documentation establishes the API behavior, but I found no YUNA device evidence for fragment preservation, a safe byte limit, browser-storage survival, relay-drop recovery or the release build’s telemetry behavior. I did not probe live infrastructure. Current Minamoto reachability, private workspaces, treasury funding, external request delivery, counsel’s conclusions and partner commitments therefore remain unverified. The replacement protocols and gate deadlines above are review proposals, not owner decisions.</p>
+
+    </article>
+  </main>
+  
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

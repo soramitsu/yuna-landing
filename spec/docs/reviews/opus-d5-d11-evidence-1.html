@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>D5 and D11: evidence, limits and outstanding inputs — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/reviews/opus-d5-d11-evidence-1.html">
+<meta property="og:title" content="D5 and D11: evidence, limits and outstanding inputs — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/reviews/opus-d5-d11-evidence-1.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html" aria-current="page">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html" aria-current="page">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#sources-and-labels">Sources and labels</a></li><li><a href="#summary">Summary</a></li><li><a href="#1-d5-taga-is-the-crm-of-record">1. D5: Taga is the CRM of record</a><ol><li><a href="#11-what-the-decision-fixes-spec">1.1 What the decision fixes (Spec)</a></li><li><a href="#12-does-any-part-of-53-exist-or-appear-in-tagas-plan-source-02031dd">1.2 Does any part of 5.3 exist or appear in Taga&#39;s plan? (Source, 02031dd)</a></li><li><a href="#13-taga-facts-specmd-cites-changed-or-not">1.3 Taga facts SPEC.md cites: changed or not</a></li><li><a href="#14-corrections-and-limits-for-the-decision-record-source-vs-spec">1.4 Corrections and limits for the decision record (Source vs Spec)</a></li><li><a href="#15-inputs-still-needed-to-act-on-d5">1.5 Inputs still needed to act on D5</a></li></ol></li><li><a href="#2-tagas-existing-workspaces">2. &quot;Taga&#39;s existing workspaces&quot;</a></li><li><a href="#3-d11-the-launch-cohort">3. D11: the launch cohort</a></li><li><a href="#4-outstanding-inputs-from-outside-the-engineering-team-before-or-at-g0">4. Outstanding inputs from outside the engineering team, before or at G0</a><ol><li><a href="#41-network-operators-governance-and-treasury">4.1 Network operators, governance and treasury</a></li><li><a href="#42-taga-kasumi-and-commercial-counterparts">4.2 Taga, Kasumi and commercial counterparts</a></li><li><a href="#43-owner-decisions-and-confirmations">4.3 Owner decisions and confirmations</a></li><li><a href="#44-is-there-anything-newer-than-the-2026-11-15-survey-about-minamoto">4.4 Is there anything newer than the 2026-11-15 survey about Minamoto?</a></li></ol></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/reviews/opus-d5-d11-evidence-1.md</code></p>
+    <article class="markdown">
+<blockquote>
+<p>Evidence check for decisions D5 and D11 against <code>../taga</code> at <code>02031dd</code>, <code>../iroha</code> at <code>5e36adb904</code> and <code>../kasumi</code> at <code>3ae926bf</code>, with the outstanding inputs, by Claude Opus 5.5 at extra-high effort, read-only, 2026-11-25. Recorded verbatim. The uncommitted <code>SPEC.md</code> edits it mentions were the Draft 6 edits made in parallel in the same session. Appendix D of SPEC.md records what Draft 6 applied.</p>
+</blockquote>
+<h1 id="d5-and-d11-evidence-limits-and-outstanding-inputs">D5 and D11: evidence, limits and outstanding inputs<a class="h-anchor" href="#d5-and-d11-evidence-limits-and-outstanding-inputs" aria-hidden="true" tabindex="-1">#</a></h1>
+<p>Prepared 2026-11-25 for the decision record. Read-only: nothing in <code>yuna</code>, <code>taga</code>, <code>iroha</code> or <code>kasumi</code> was edited, committed or run beyond <code>git</code> reads and file reads. No network request was made.</p>
+<p>The owner has recorded <strong>D5 = adopt</strong> (Taga is the CRM of record and adopts the 5.3 change; YUNA Teams pricing stays open) and <strong>D11 = the default cohort</strong> (Japan; the design partners; Taga's existing workspaces; SORAMITSU's own network and events). This report states what each decision now fixes, what the evidence supports or limits, and what someone still has to supply.</p>
+<h2 id="sources-and-labels">Sources and labels<a class="h-anchor" href="#sources-and-labels" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Commit read</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>yuna</code></td>
+<td><code>a956005</code> (committed Draft 5)</td>
+<td>The working tree has <strong>uncommitted edits to <code>SPEC.md</code> by another session</strong> (growth section, guest cards, and a new sentence in 2.6 recording D11 as decided on 2026-11-25 with a pointer to a &quot;16.2&quot;). All SPEC line numbers below are from the <strong>committed</strong> <code>a956005</code> text.</td>
+</tr>
+<tr>
+<td><code>taga</code></td>
+<td><code>02031dd</code> (2026-11-22), clean</td>
+<td>52 commits after <code>56b26d2</code>, the commit SPEC.md reviewed. <code>git diff --stat 56b26d2..HEAD</code>: 241 files, +18,365 / −3,143.</td>
+</tr>
+<tr>
+<td><code>iroha</code></td>
+<td><code>5e36adb904</code> (2026-11-25 08:21 −1100), clean</td>
+<td>361 commits after <code>a8647cfd91</code>, the commit SPEC.md re-checked.</td>
+</tr>
+<tr>
+<td><code>kasumi</code></td>
+<td><code>3ae926bf</code> (2026-11-24)</td>
+<td>Read only for its release-qualification statement.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Source</strong></td>
+<td>Read in a repository at the commit above.</td>
+</tr>
+<tr>
+<td><strong>Spec</strong></td>
+<td>What <code>yuna/SPEC.md</code> at <code>a956005</code> says.</td>
+</tr>
+<tr>
+<td><strong>Untracked</strong></td>
+<td>A local, git-ignored file in <code>../taga/output/</code> (not part of any commit). Useful as recent evidence, not as a committed record.</td>
+</tr>
+<tr>
+<td><strong>Inference</strong></td>
+<td>My reasoning from the above. Not a decision.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="summary">Summary<a class="h-anchor" href="#summary" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li><strong>Nothing of the 5.3 change exists in Taga, and nothing plans it.</strong> At <code>02031dd</code> there is no <code>crm</code> record family, no <code>crm</code> authorisation module (20 modules, none CRM), no <code>integration.connection</code>, no partner credential class (5 route classes, none for a partner), no work-profile projection, no snapshot-and-delta read and no Rust contract target. <code>docs/first-release/PLAN.md</code> is <strong>byte-identical</strong> to <code>56b26d2</code> and mentions neither CRM nor YUNA. D5 &quot;adopt&quot; is therefore a YUNA-side decision that still has to be written into Taga's release contract and ledger.</li>
+<li><strong>No Taga fact SPEC.md relies on has been invalidated.</strong> Record limits, <code>replay_guarded</code>, <code>SalesCustomer</code>, wallet proofs, payroll <code>TransferAssetBatch</code>, personal-wallet <code>SettleAtomic</code>, treasury keys on mobile signers, pricing, the Iroha fork pin and &quot;not yet release-qualified&quot; are all unchanged. Three things moved: a new approval member directory shows employees' display names to non-owners; personal data is now sealed under an installed key; and invitations now carry legal-entity scope.</li>
+<li><strong>Three corrections the decision record should carry</strong> (Source vs Spec): Taga's price also has a USD 7.50 referred-workspace employee rate that 5.6 omits; Taga's teams hold people, not employments, so &quot;team for each employment&quot; in the 5.3 projection is not Taga's model; and there is no &quot;sales&quot; role, so &quot;the sales-facing role bundles&quot; must be named.</li>
+<li><strong>Taga has no existing workspaces.</strong> Its backend has never been installed on the public host (API returns 502, last observed 5 November on the new OVH host), workspaces can be created only by paid provisioning, and Taga's own commercial gate requires all 16 workstreams to complete (0 of 16 complete). The &quot;Taga's existing workspaces&quot; element of D11 is <strong>empty today</strong>, and stays empty until Taga's whole first release ships, not just the 5.3 change.</li>
+<li><strong>Japan limits the Taga payroll hook.</strong> Taga's own Japan payroll rules reject XOR as real wage settlement (&quot;Employee consent cannot override the virtual-currency restriction&quot;). So in the decided first market, &quot;employees can make their YUNA account their payroll destination&quot; (2.6) and the ◆ payout in journey 9 cannot be real wages. Taga also has no mainnet (Minamoto) XOR profile.</li>
+<li><strong>D11 names a cohort but no members.</strong> Every element except the market itself needs a named external party or a Taga release that has not happened. Opening Japan also waits on counsel's first-market conclusion (13, 14.2).</li>
+<li><strong>Minamoto: nothing newer than the 2026-11-15 survey.</strong> <code>../iroha</code> at <code>5e36adb904</code> has no newer Minamoto observation; the Minamoto skill is unchanged since 2026-10-29 and still names <code>https://minamoto.sora.org</code>. Source config names Minamoto's validator peer at <code>nexus.mof2.sora.org</code>, consistent with the <code>mof2.sora.org</code> certificate the survey saw, but that is a P2P address, not a verified Torii endpoint.</li>
+</ol>
+<hr>
+<h2 id="1-d5-taga-is-the-crm-of-record">1. D5: Taga is the CRM of record<a class="h-anchor" href="#1-d5-taga-is-the-crm-of-record" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="11-what-the-decision-fixes-spec">1.1 What the decision fixes (Spec)<a class="h-anchor" href="#11-what-the-decision-fixes-spec" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li>Taga, not YUNA, holds the company's contacts, leads and activities, in the company's own Kasumi tenant (5.2, SPEC:539-551).</li>
+<li>Taga takes on the one coordinated contract change in 5.3 (SPEC:553-568): <code>crm.contact</code> / <code>crm.lead</code> / <code>crm.activity</code>; explicit commands; a <code>crm</code> module; an employee &quot;submit a capture&quot; path; <code>integration.connection</code>; a delegated grant for YUNA; an owner-approved work-profile publication including employment dates; invitation-based linking; a snapshot-and-delta sync read; a Rust contract target.</li>
+<li>The wider work-profile publication is accepted as a <strong>deliberate widening of Taga's privacy contract</strong>, to be recorded in Taga's plan (SPEC:565).</li>
+<li>Taga owns the qualification of the composed Taga-on-Kasumi installation (SPEC:1157-1158, D5 at SPEC:1330).</li>
+<li>Still open: how YUNA Teams is priced beside Taga (SPEC:606, 992; D5).</li>
+</ul>
+<h3 id="12-does-any-part-of-53-exist-or-appear-in-tagas-plan-source-02031dd">1.2 Does any part of 5.3 exist or appear in Taga's plan? (Source, <code>02031dd</code>)<a class="h-anchor" href="#12-does-any-part-of-53-exist-or-appear-in-tagas-plan-source-02031dd" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Searches over tracked <code>docs</code>, <code>src</code>, <code>contracts</code>, <code>crates</code>, <code>frontend/src</code>, <code>scripts</code>, <code>tests</code>, <code>README.md</code>, <code>AGENTS.md</code>, <code>roadmap.md</code> for <code>crm</code>, <code>yuna</code>, <code>integration.connection</code>, partner grants, work profile, change feed, snapshot-and-delta: <strong>no hits.</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 3">
+<table>
+<thead>
+<tr>
+<th>5.3 element</th>
+<th>Evidence at <code>02031dd</code></th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crm.*</code> record families</td>
+<td>No <code>crm</code> string anywhere in tracked source or docs. Families live in <code>records</code> (<code>docs/first-release/records.md:11</code>).</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td><code>crm</code> authorisation module</td>
+<td><code>Module::ALL</code> has 20 modules: organization, members, billing, people, recruitment, time, leave, expenses, payroll, accounting, consolidation, purchasing, sales, inventory, manufacturing, assets, tax, insights, mailbox, treasury (<code>src/platform/authorization.rs:157-179</code>).</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td><code>integration.connection</code></td>
+<td>No match.</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td>Delegated partner grant / partner credential</td>
+<td>Route auth classes are <code>Public</code>, <code>Browser</code>, <code>Session</code>, <code>Native</code>, <code>Personal</code> only (<code>src/platform/contract_routes.rs:41-51</code>). The new &quot;delegations&quot; (<code>authorization.md</code> §Approval routing) are approval delegations between members, not partner grants.</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td>Work-profile projection</td>
+<td><code>people.administer</code> (owner only) still gates the person directory, profiles and employments (<code>docs/first-release/authorization.md:39-43</code>).</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td>Snapshot-and-delta sync read</td>
+<td>No change feed, cursor-and-tombstone read or partner webhook; webhooks are Stripe/SendGrid/provider only (e.g. <code>docs/first-release/commercial.md:59</code>).</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td>Rust contract target</td>
+<td>Generated targets are TypeScript, Swift, Kotlin (<code>contracts/README.md:18</code>; <code>contracts/</code> holds <code>taga.ts</code>, <code>TagaContracts.swift</code>, <code>TagaContracts.kt</code>).</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td>Mention in PLAN.md</td>
+<td><code>PLAN.md</code> is byte-identical to <code>56b26d2</code> (same MD5); no commit in the range touches it. No <code>crm</code>, <code>yuna</code>, partner or third-party-integration scope. &quot;Approved 2026-09-20&quot; (<code>PLAN.md:3</code>).</td>
+<td>Not adopted</td>
+</tr>
+<tr>
+<td>Mention in the workstream ledger</td>
+<td><code>goals.json</code>: 16 workstreams, all <code>in_progress</code>; none covers CRM. The nearest, G15 &quot;Reporting exports and durable integrations&quot;, lists Gmail, Microsoft, OpenAI, OCR and Stripe only.</td>
+<td>Not planned</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Inference.</strong> D5 binds YUNA's plan. For Taga it is still a request: PLAN.md, <code>goals.json</code> and the code are unchanged. Taga's own rules say a scope change goes into PLAN.md (the &quot;implementation contract&quot;, <code>PLAN.md:3</code>) and is tracked as a workstream in <code>goals.json</code> (<code>PLAN.md:200-205</code>).</p>
+<h3 id="13-taga-facts-specmd-cites-changed-or-not">1.3 Taga facts SPEC.md cites: changed or not<a class="h-anchor" href="#13-taga-facts-specmd-cites-changed-or-not" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Files with <strong>no change</strong> in <code>56b26d2..HEAD</code> (confirmed with <code>git diff --stat</code> on each path): <code>records.md</code>, <code>records.rs</code>, <code>sales_contracts.rs</code>, <code>personal-wallets.md</code>, <code>wallet_proof.rs</code>, <code>crates/taga-nexus/src/builder.rs</code>, <code>crates/taga-nexus/src/payment/mod.rs</code>, <code>src/platform/treasury.rs</code>, <code>iroha-sdk.lock.json</code>, <code>xor-network.md</code>, <code>README.md</code>, <code>PLAN.md</code>, <code>apps/</code>.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 4">
+<table>
+<thead>
+<tr>
+<th>SPEC claim</th>
+<th>Evidence at <code>02031dd</code></th>
+<th>Changed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100,000 records per family and scope (SPEC:560)</td>
+<td><code>records.md:48</code>, <code>:57-58</code>; <code>records.rs:47</code> <code>MAX_RECORDS_PER_SCOPE: u64 = 100_000</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>At most 32 records per command</td>
+<td><code>records.rs:48</code> <code>MAX_WRITES_PER_COMMAND: usize = 32</code>; error text <code>records.rs:1373</code>. (records.md states only the 32-notification limit, <code>:112</code>.)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Lookup values reserved for ever</td>
+<td><code>records.md:76-80</code> (&quot;A reservation is never released&quot;); <code>records.rs:73</code>, <code>:2358</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>replay_guarded</code> refuses a prepared command whose fences fail (SPEC:568)</td>
+<td><code>records.rs:860-870</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>SalesCustomer</code> has no domain field (SPEC:561)</td>
+<td><code>sales_contracts.rs:147-161</code>: id, legal_entity_id, revision, reference, name, currency, payment_terms_days, credit_limit, active, exposure, updated_by</td>
+<td>No (<code>sales.rs</code> changed only to add approval outcome fences, <code>sales.rs:545-560</code>)</td>
+</tr>
+<tr>
+<td>Several employments; dated start/end take effect without a write (SPEC:565)</td>
+<td>Assignment fields: legal entity, work country, job title, employee type, workload, legal start/end dates (<code>people.md:96-98</code>); &quot;Future starts and ends change activity without a counter-maintenance job&quot; (<code>people.md:112-115</code>); bounds 10,000 people, 20,000 assignments, 128 per person (<code>people.md:232-233</code>)</td>
+<td>No. people.md's +100 lines are about browser-saved commands (<code>people.md:133-227</code>).</td>
+</tr>
+<tr>
+<td>People details owner-only (SPEC:565)</td>
+<td><code>authorization.md:39-43</code>; PLAN &quot;person details remain owner-only&quot; (<code>PLAN.md:95-96</code>)</td>
+<td><strong>Narrowed</strong>: see below</td>
+</tr>
+<tr>
+<td>Ordinary employees have no CRM grant and cannot be given explicit grants (SPEC:562)</td>
+<td>Explicit grants go only to &quot;any non-owner, non-employee member&quot; (<code>authorization.md:45-46</code>); employee bundle is own time, leave, expense and payroll read (<code>authorization.md:37</code>)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Single-key Ed25519 wallets; two structured proofs (SPEC:595-599)</td>
+<td><code>personal-wallets.md:72-90</code> (personal registration message), <code>:148-157</code> (payout destination message); <code>wallet_proof.rs:25</code> domain <code>taga.wallet.ownership.v1\0</code>, <code>:231</code> &quot;Only single-key Ed25519 wallet accounts can be registered&quot;, <code>:262</code>, <code>:281</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Payroll builds <code>TransferAssetBatch</code> (SPEC:602)</td>
+<td><code>builder.rs:4</code>, <code>:17</code>, <code>:155</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Personal-wallet payments build <code>SettleAtomic</code> (SPEC:602)</td>
+<td><code>payment/mod.rs:27</code>, <code>:88-102</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Treasury keys on paired mobile signers; backend holds none (SPEC:574)</td>
+<td><code>treasury.rs:16-18</code>; <code>PLAN.md:169-171</code></td>
+<td>No (<code>treasury/runs.rs</code> +10 lines adds approval outcome keys, <code>runs.rs:857-866</code>)</td>
+</tr>
+<tr>
+<td>USD 20 per workspace + USD 10 per active employee per month (SPEC:606)</td>
+<td><code>PLAN.md:42-47</code>; <code>billing.rs:30-34</code> (<code>BASE_FEE_CENTS = 2000</code>, <code>STANDARD_EMPLOYEE_CENTS = 1000</code>, <code>REFERRED_EMPLOYEE_CENTS = 750</code>, <code>REFERRAL_EARNING_CENTS = 250</code>); <code>commercial.md:79-80</code></td>
+<td>No, but SPEC omits the referred rate (1.4)</td>
+</tr>
+<tr>
+<td>Taga's Iroha fork <code>d0f6ad76…</code> on base <code>034c1f95…</code>, unqualified (SPEC:482)</td>
+<td><code>iroha-sdk.lock.json:17637-17644</code>: <code>qualification: false</code>, <code>revision d0f6ad76ee46…</code>, <code>upstream_base_revision 034c1f95e3ff…</code>, <code>source_kind taga-owned-local-fork</code></td>
+<td>No. The superseded <code>iroha-native-source-034c.json</code> was deleted (<code>2e66d06</code>); the lock references <code>iroha-native-source-d0f6ad76.json</code>.</td>
+</tr>
+<tr>
+<td>Taga pins and requires qualification per network (Appendix A)</td>
+<td><code>xor-network.md:57-62</code> (node build differs from the pinned SDK; &quot;neither the SDK pin nor profile has changed&quot;), <code>:79</code> &quot;No reviewed Taira profile file exists yet&quot;</td>
+<td>No</td>
+</tr>
+<tr>
+<td>&quot;Not yet release-qualified&quot; (SPEC:35)</td>
+<td><code>README.md:3</code>; commercial gate requires every workstream complete (<code>README.md:33</code>; <code>PLAN.md:207-210</code>)</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>What moved in the range, and why it matters to 5.3:</strong></p>
+<ul>
+<li><strong>Approval member directory</strong> (new, PR #36, <code>b85d05f</code>, 2026-11-22). <code>GET /api/v1/approvals/members</code> lists member ids and, for employee members, the <strong>display name</strong> of their linked person record, to any member holding organization edit or time, leave, expenses or purchasing approve (<code>authorization.md:194-225</code>; <code>contract_routes.rs:799</code>; <code>authorization.rs:1046-1069</code>). Taga's doc says the display name &quot;is personal HR data that otherwise needs <code>people.administer</code>&quot; (<code>authorization.md:210-212</code>). <em>Inference:</em> SPEC's &quot;directory, profile and employment details are owner-only&quot; (SPEC:565) is still true for profiles and employments, but Taga has now made one narrow, purpose-bound exception for display names. It is a precedent for the 5.3 publication, not a substitute: it carries no employment, legal entity, title, team or dates, and is not readable by a partner.</li>
+<li><strong>Personal data sealed at rest</strong> (PR #14). Personal data and proposed profile changes are sealed with ChaCha20-Poly1305 under <code>people.personal_data_key_file</code>; there is no key rotation, and a wrong key is not refused at startup (<code>people-ops.md:310-332</code>; <code>backend-deployment.md:589-617</code>; <code>config.example.json</code> gains <code>people.personal_data_key_file</code>). <em>Inference:</em> any projection must be served through Taga's backend, which unseals; it cannot read Kasumi rows directly. Whether display name and job title are inside the sealed set should be settled when the projection is specified.</li>
+<li><strong>Invitation legal-entity scope</strong> (PR #22): accountant and tax-adviser invitations carry <code>legal_entity_ids</code> (<code>authorization.md:34-35</code>, <code>:54-60</code>, <code>:77-84</code>). Not material to 5.3.</li>
+</ul>
+<h3 id="14-corrections-and-limits-for-the-decision-record-source-vs-spec">1.4 Corrections and limits for the decision record (Source vs Spec)<a class="h-anchor" href="#14-corrections-and-limits-for-the-decision-record-source-vs-spec" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 5">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Spec says</th>
+<th>Source shows</th>
+<th>Effect on D5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>&quot;Taga charges USD 20 per workspace and USD 10 per active employee per month&quot; (SPEC:606)</td>
+<td>Also <strong>USD 7.50 per employee for referred workspaces</strong>, a USD 2.50 referral earning per settled referred employee-month, and USD 2 of AI credit per settled month (<code>PLAN.md:42-49</code>; <code>billing.rs:30-34</code>)</td>
+<td>The Teams pricing comparison (D5, 11.2's $24/seat at SPEC:992) should use both employee rates</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Projection carries &quot;for each employment … team&quot; (SPEC:565)</td>
+<td>An assignment has no team field (<code>people.md:96-98</code>). Teams belong to a legal entity and hold <em>people</em>; &quot;their employment in the team's legal entity is not checked&quot; (<code>authorization.md:63-65</code>, <code>:254-255</code>)</td>
+<td>The agreed contract must say how team is derived (per person, per legal entity) or drop it from the per-employment record</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>crm</code> grants &quot;added to the sales-facing role bundles&quot; (SPEC:562)</td>
+<td>There is no sales role. Sales edit sits in <code>finance_admin</code>; sales read in <code>administrator</code> and <code>accountant</code> (<code>authorization.md:27-37</code>)</td>
+<td>Taga must name which bundles get <code>crm</code>, or add a role</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Journey 9 ◆: &quot;The YUNA account receives a payout as a Taga destination&quot;, on Minamoto (SPEC:1237); 2.6 says Taga employees &quot;can also make their YUNA account their payroll destination&quot; (SPEC:159)</td>
+<td>Taga's JP rules: &quot;Reject XOR as real Japanese wage settlement under current policy derived from MHLW guidance&quot;; &quot;Employee consent cannot override the virtual-currency restriction&quot; (<code>docs/first-release/payroll/JP.json:436-441</code>, also <code>:2698</code>, <code>:3191</code>, source <code>:3518-3524</code>). Taira settles simulation obligations only; &quot;mainnet requires a separate accepted profile and tests&quot; (<code>PLAN.md:155-156</code>); no reviewed Taira profile exists (<code>xor-network.md:79</code>) and there is no Minamoto profile at all</td>
+<td>With Japan as the first market (D11), real XOR wages to a Japanese employee are refused by Taga's own rules. Journey 9's ◆ payout needs a Taga mainnet profile that does not exist, and a payout type that is lawful in Japan. <em>Inference:</em> if a non-payroll personal-wallet payment were used instead, Taga builds <code>SettleAtomic</code>, which leaves a settlement receipt and pushes that account onto the rebinding path (4.4)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Commissioning manifests cover &quot;Taga's Iroha build&quot; (SPEC:482, 519)</td>
+<td>Taga's fork <code>d0f6ad76…</code> is unqualified and Taga's mobile SDK artifacts are <code>not_built</code> (<code>iroha-sdk.lock.json</code>, <code>mobile_sdk_artifacts.*.status</code>)</td>
+<td>The manifest input from Taga is a build that Taga itself has not qualified</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="15-inputs-still-needed-to-act-on-d5">1.5 Inputs still needed to act on D5<a class="h-anchor" href="#15-inputs-still-needed-to-act-on-d5" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 6">
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Who supplies (role in the spec)</th>
+<th>Needed by</th>
+<th>Status at latest evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An amendment to <code>../taga/docs/first-release/PLAN.md</code> adopting 5.3, including the recorded widening of the privacy contract (work-profile fields with employment dates)</td>
+<td>Taga (release-contract owner)</td>
+<td>G0 &quot;Taga contract change agreed&quot; (SPEC:1190); blocker (SPEC:1157)</td>
+<td>Not made: PLAN.md unchanged since <code>56b26d2</code></td>
+</tr>
+<tr>
+<td>A workstream (or additions to existing ones) in <code>goals.json</code> with acceptance rows for CRM, partner connection, projection, sync and the Rust target</td>
+<td>Taga</td>
+<td>G0</td>
+<td>Not made: 16 workstreams, none CRM</td>
+</tr>
+<tr>
+<td>The agreed contract text: record families and lifecycles; <code>crm.activity</code> scoping that stays under 100,000 per scope; which role bundles get <code>crm</code>; the projection's exact fields (incl. how <em>team</em> is modelled); the sync read (cursor, tombstones, reset); delegated-grant registration and callbacks; the Rust target</td>
+<td>Taga with YUNA engineering</td>
+<td>G0</td>
+<td>Not started in either repo</td>
+</tr>
+<tr>
+<td>Approval of the wider work-profile publication</td>
+<td>Taga and Kasumi owners (SPEC:1181), on the owner's authority</td>
+<td>G0</td>
+<td>Not recorded in Taga</td>
+</tr>
+<tr>
+<td>A Taga acceptance installation on Kasumi that YUNA can link to</td>
+<td>Taga</td>
+<td>G2 (SPEC:1192)</td>
+<td>None installed. Backend not installed on any public host (<code>goals.json:31</code>; <code>hosting.md:3</code>); only local fixtures</td>
+</tr>
+<tr>
+<td>Qualification of the composed Taga and Kasumi installation for production</td>
+<td>Taga and Kasumi</td>
+<td>G5 blocker (SPEC:1158)</td>
+<td>Not qualified. Untracked <code>taga/output/final-candidate-20261115/release-candidate-status.md:5</code> says the composed genuine-Kasumi fixture has not yet passed on <code>02031dd</code>; <code>kasumi/docs/production-release.md:17</code> &quot;No source revision is release-qualified&quot;</td>
+</tr>
+<tr>
+<td>Taga's hosting decision for G16: G16 requires tested artifacts on both Mac and Linux, but the Mac host was found compromised and is untrusted</td>
+<td>Taga owner</td>
+<td>Taga G16, hence SPEC:1158</td>
+<td>Open; stated as needing an owner decision (untracked <code>release-candidate-status.md:53</code>; <code>hosting.md:3</code>; <code>evidence/2026-11-05-ovh-hosting-observation.md:8-14</code>)</td>
+</tr>
+<tr>
+<td>A Taga mainnet (Minamoto) XOR profile, accepted and tested</td>
+<td>Taga, with network operators</td>
+<td>Journey 9 ◆ at G4</td>
+<td>None exists (<code>PLAN.md:155-156</code>; <code>xor-network.md:79</code>)</td>
+</tr>
+<tr>
+<td>What journey 9's &quot;payout&quot; is for a Japanese design partner, given Taga refuses XOR wages in Japan</td>
+<td>Owner, with counsel and Taga</td>
+<td>G2 (acceptance) and G4 (◆)</td>
+<td>Open; not addressed in SPEC</td>
+</tr>
+<tr>
+<td>Teams pricing beside Taga (included, discounted or separate), in JPY for Japan</td>
+<td>Owner</td>
+<td>Before a design-partner contract; commercial acceptance &quot;pays the stated price&quot; (SPEC:1220)</td>
+<td>Open (D5 &quot;pricing open&quot;); hypothesis $24/seat (SPEC:992)</td>
+</tr>
+<tr>
+<td>Taga's Iroha build in each network's compatibility manifest, with decode evidence</td>
+<td>SORA Nexus operators, with Taga (SPEC:1154)</td>
+<td>G0, G4</td>
+<td>Fork unqualified (<code>iroha-sdk.lock.json:17637</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="2-tagas-existing-workspaces">2. &quot;Taga's existing workspaces&quot;<a class="h-anchor" href="#2-tagas-existing-workspaces" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Finding: there are none, and none can exist until Taga's first release is commercially deployed.</strong></p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 7">
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;The agreed product is <strong>not yet release-qualified</strong>.&quot;</td>
+<td><code>taga/README.md:3</code></td>
+</tr>
+<tr>
+<td>&quot;The web preview is published … The backend is not yet installed, so company operations are unavailable there.&quot;</td>
+<td><code>taga/README.md:7</code></td>
+</tr>
+<tr>
+<td>&quot;Paid provisioning creates the workspace … No operator command bypasses that payment flow to create a company.&quot;</td>
+<td><code>taga/README.md:53</code></td>
+</tr>
+<tr>
+<td>Commercial deployment needs <code>status.py --require-complete</code>, which fails until all workstreams are accepted and signed off</td>
+<td><code>taga/README.md:33</code>; <code>PLAN.md:207-210</code></td>
+</tr>
+<tr>
+<td>Ledger: release <code>status: in_progress</code>; all 16 workstreams <code>in_progress</code>; <code>deployment.backend</code>: &quot;Not installed … public /api/v1/workspace returns HTTP 502&quot;</td>
+<td><code>goals.json:31</code>, <code>:42</code></td>
+</tr>
+<tr>
+<td>Current host (5 November 2026): former Mac host compromised and untrusted; on the new OVH host <code>/</code> 200, <code>/api/v1/workspace</code> 502, <code>/api/v1/public/legal</code> 502; &quot;the Taga backend is still not installed&quot;</td>
+<td><code>docs/first-release/hosting.md:3</code>; <code>docs/first-release/evidence/2026-11-05-ovh-hosting-observation.md:8-35</code></td>
+</tr>
+<tr>
+<td>Commercial onboarding is an engineering checkpoint that &quot;does not … authorize commercial deployment&quot;; Stripe and SendGrid acceptance against installed accounts remains open</td>
+<td><code>docs/first-release/commercial.md:3</code></td>
+</tr>
+<tr>
+<td>Untracked: commercial gate exit 1 on 18 November; status listing on master on 23 November reports 0 of 16 complete; &quot;Customer deployment, real payroll, independent wallet recovery and accounting acceptance&quot; not established</td>
+<td><code>taga/output/final-candidate-20261115/release-candidate-status.md:52-56</code></td>
+</tr>
+<tr>
+<td>Fixtures are synthetic, isolated local services (<code>tests/support/*</code>, <code>scripts/release/kasumi_fixture.py</code>); Taga says local permission tests &quot;are not an installed-host acceptance result&quot;</td>
+<td><code>README.md:35-41</code>; <code>hosting.md:82-85</code></td>
+</tr>
+<tr>
+<td>The legacy application (<code>81933c6</code>, PostgreSQL/GraphQL) is historical; PLAN forbids old-data migrations, so no legacy tenant carries over. No document in the repo records a legacy production customer.</td>
+<td><code>docs/first-release/baseline.md:7</code>; <code>roadmap.md:1</code>; <code>PLAN.md:12-17</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Searches for existing customers, pilots, beta users, design partners or production tenants in <code>taga/docs</code>, <code>README.md</code>, <code>roadmap.md</code>, <code>AGENTS.md</code> found nothing (the only hits were Kenyan payroll &quot;pilot&quot; notes).</p>
+<p><strong>Inference.</strong></p>
+<ul>
+<li>On release day, &quot;Taga's existing workspaces&quot; means workspaces created between Taga's commercial launch and YUNA's G5. Today that count is zero, and it cannot become non-zero until Taga passes its own all-workstream gate, which includes 25-country statutory payroll (<code>PLAN.md:7-10</code>, <code>:134-148</code>). The 5.3 change alone does not create a single workspace.</li>
+<li>Unless Taga ships commercially first, YUNA's only Taga-linked customer at launch would be the employer design partner, on a Taga installation set up for it. Taga allows acceptance deployments only if they are labelled as such and never presented as commercial approval (<code>PLAN.md:209-210</code>). Whether the design partner runs on such a deployment is an owner and Taga decision.</li>
+</ul>
+<hr>
+<h2 id="3-d11-the-launch-cohort">3. D11: the launch cohort<a class="h-anchor" href="#3-d11-the-launch-cohort" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>What the decision fixes (Spec, SPEC:165, D11 at SPEC:1336): on release day, seeding concentrates on Japan, the design-partner employer and event community (D8), Taga's existing workspaces, and SORAMITSU's own professional network and events. It does not name any member of the cohort. D8 still reads &quot;partners unassigned&quot; (SPEC:1333), and 14.2 keeps &quot;Paying design partners: one employer, one recurring event community&quot; as a blocker owned by the owner (SPEC:1164).</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 8">
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Evidence class</th>
+<th>What the evidence shows</th>
+<th>Inputs still required</th>
+<th>Who supplies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Market: Japan</strong></td>
+<td>Decided by the owner; opening it still needs an external conclusion</td>
+<td>Consistent with design choices already in the spec: Japan region first (SPEC:946); prices to be set in JPY (SPEC:988); Japanese and English (14.1 workstream 13). Counsel's conclusion for each market is a release blocker for that market (SPEC:1104, 1162). Japan items for counsel: personal information, telecommunications, payment services and crypto-assets, employment security, consumer and platform rules (SPEC:1108-1112). Taga's Japan payroll rules forbid XOR wages (<code>JP.json:436-441</code>)</td>
+<td>Counsel's Japan conclusion on every row of SPEC:1108-1112; <em>add for counsel</em>: the wallet and payroll-destination surface given that virtual-currency wages are not permitted; JPY prices for every paid line; Japanese trademark clearance for YUNA and 己結 and the production domain (SPEC:1119, 1163)</td>
+<td>Counsel; registrar; owner (prices)</td>
+</tr>
+<tr>
+<td><strong>One paying employer design partner</strong></td>
+<td>Needs a named external party</td>
+<td>No partner is named in either repo. D8 &quot;partners unassigned&quot;. Commercial acceptance requires paying &quot;the stated price&quot;, weekly use for eight consecutive weeks with ≥ 60% of paid seats active, and a written renewal commitment (SPEC:1220)</td>
+<td>Legal name; signed contract; price (blocked on D5 Teams pricing); seat count; start date that leaves eight weeks of use before G5; whether it is, or will become, a Taga customer, and on which installation (section 2); which of its legal entities and employees are in scope; the owners who will control its credential issuer account (SPEC:802); a contact for the Taga workspace link (journey 9); consent to the growth measurement (handled elsewhere)</td>
+<td>Owner (selection, contract, price); the employer</td>
+</tr>
+<tr>
+<td><strong>One recurring event community</strong></td>
+<td>Needs a named external party</td>
+<td>None named. Events revenue line depends on &quot;a recurring event community&quot; (SPEC:994)</td>
+<td>Organiser name; signed agreement and price (hypothesis $1,000–5,000 per event, SPEC:994); edition dates inside the G2–G3 window; expected attendance; exhibitor list; the organiser's agreement to the opt-in attendee directory and attendance credentials (7.6)</td>
+<td>Owner; the organiser</td>
+</tr>
+<tr>
+<td><strong>Taga's existing workspaces</strong></td>
+<td>Contradicted by current evidence</td>
+<td>None exist (section 2). The release blocker on Taga's 5.3 change (SPEC:1157) does not create any</td>
+<td>When Taga expects its commercial launch relative to YUNA's G5; whether the employer partner is to be Taga's first workspace; the owner's statement of what this element means if Taga has not launched by G5</td>
+<td>Taga; owner</td>
+</tr>
+<tr>
+<td><strong>SORAMITSU's own professional network</strong></td>
+<td>Owner-decidable now (internal)</td>
+<td>No list, owner or programme in the repo. 14.1 workstream 15 includes &quot;the launch programme with design partners&quot;</td>
+<td>Who runs it; which SORAMITSU staff and teams get corporate cards; whether SORAMITSU itself is a Teams workspace (and on Taga). <em>Inference:</em> SORAMITSU paying itself would not meet &quot;each paying design partner pays the stated price&quot; as independent evidence, so it should not stand in for the employer partner unless the owner says so</td>
+<td>Owner</td>
+</tr>
+<tr>
+<td><strong>SORAMITSU's own events</strong></td>
+<td>Owner-decidable now (internal)</td>
+<td>No event list or dates in the repo</td>
+<td>Event names, dates and places in Japan within the launch window; who organises each; whether each is run as an event workspace with editions</td>
+<td>Owner</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Dependencies.</strong></p>
+<ul>
+<li><strong>Counsel (13, 14.2).</strong> D11 fixes Japan as the first market, but YUNA cannot be offered there without counsel's Japan conclusion (SPEC:1104, 1162). &quot;Counsel's conclusion for a further market&quot; is a market condition (SPEC:1175); the first market's is a blocker.</li>
+<li><strong>D8.</strong> D11's &quot;design partners&quot; are D8's partners, and D8 leaves them unassigned. D11 cannot name its core until D8 does. The one-million-member capacity assumption (SPEC:1215) is not changed by D11, but a Japan-only seeding plan is an input to the workload profile frozen at G0 (SPEC:1214).</li>
+<li><strong>D5.</strong> Pricing for the employer partner is D5's open half. The Taga-workspace element depends on Taga's release, not on D5 alone.</li>
+</ul>
+<hr>
+<h2 id="4-outstanding-inputs-from-outside-the-engineering-team-before-or-at-g0">4. Outstanding inputs from outside the engineering team, before or at G0<a class="h-anchor" href="#4-outstanding-inputs-from-outside-the-engineering-team-before-or-at-g0" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Status is the latest evidence in <code>yuna</code> at <code>a956005</code>, <code>taga</code> at <code>02031dd</code> and <code>iroha</code> at <code>5e36adb904</code>. Unless stated otherwise, <strong>neither repo records that the request was filed</strong> (SPEC:1177-1182 lists them as &quot;requests to file now&quot;). Growth-funnel inputs are excluded (handled elsewhere).</p>
+<h3 id="41-network-operators-governance-and-treasury">4.1 Network operators, governance and treasury<a class="h-anchor" href="#41-network-operators-governance-and-treasury" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 9">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Input</th>
+<th>Who supplies</th>
+<th>Gate / journey</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1</td>
+<td>A Minamoto Torii endpoint that passes TLS verification, with the authoritative genesis</td>
+<td>SORA Nexus operators (SPEC:1153, 1179)</td>
+<td>Blocker; Minamoto survey; G4 cannot start (SPEC:1190, 1194)</td>
+<td>Unreachable on 2026-11-15: <code>minamoto.sora.org</code> presents a <code>mof2.sora.org</code> certificate (survey §4, §5.4). No newer observation (4.4 below)</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>An approved compatibility manifest for each network, covering YUNA's and Taga's Iroha builds, with decode evidence</td>
+<td>Operators, with Taga (SPEC:1154)</td>
+<td>Blocker; G0 (Taira or chosen acceptance network); G4 (Minamoto)</td>
+<td>None exists. Taira runs <code>a34b1e7a60</code> (survey §3 row 1; <code>iroha/status.md:272</code>); Taga's fork unqualified</td>
+</tr>
+<tr>
+<td>N3</td>
+<td>Activation of <code>iroha.account.signing_key.v1</code> on both networks, evidenced by an operator read of the committed selection plus an applied <code>SetAccountSigningKeyV1</code></td>
+<td>SORA Nexus governance and operators (SPEC:1155)</td>
+<td>Blocker; G0–G1</td>
+<td>Not publicly readable on Taira (survey §5.1). <code>iroha/status.md:14</code> still says activating a release addition on Taira &quot;needs a governed proposer Taira does not have&quot;</td>
+</tr>
+<tr>
+<td>N4</td>
+<td>If Taira cannot activate additions: the chosen acceptance route (repair governance, recommission under an authorised procedure, or another acceptance network)</td>
+<td>Operators (SPEC:520)</td>
+<td>G0 &quot;acceptance network is fixed&quot;</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>N5</td>
+<td>The <code>yuna</code> domain and its endorsement, operator accounts with alias scope, or an onboarding token scoped to <code>yuna.universal</code></td>
+<td>Operators; endorsement committee where policy requires (SPEC:521, 1156)</td>
+<td>Blocker; G1 signup; G4</td>
+<td><code>yuna.universal</code> unregistered on Taira on 2026-11-15 (survey §3 row 5); endorsement policy unreadable without a signed plan (survey §6); Minamoto unknown</td>
+</tr>
+<tr>
+<td>N6</td>
+<td>Credentialed-survey inputs: an onboarding token, and runtime facts (committed selection, activation)</td>
+<td>Operators (SPEC:506, 522)</td>
+<td>G0 (both survey passes recorded)</td>
+<td>Not supplied; anonymous pass only (survey §6)</td>
+</tr>
+<tr>
+<td>N7</td>
+<td>Sponsor-program funding (≥ 30 days of projected spend) and the alias-renewal budget (≥ 60 days) on each network</td>
+<td>SORAMITSU treasury and operators (SPEC:1156, 1217)</td>
+<td>Blocker; journeys 6 and 15</td>
+<td>Unfunded; Taira program state needs signed reads (survey §6)</td>
+</tr>
+<tr>
+<td>N8</td>
+<td>Minamoto alias prices, endorsement policy and sponsored fees, for cost per member</td>
+<td>Operators (via the Minamoto survey)</td>
+<td>G0 cost inputs; pricing approval (11.2)</td>
+<td>Unknown (Minamoto unreachable)</td>
+</tr>
+<tr>
+<td>N9</td>
+<td>Which binary each validator runs</td>
+<td>Deployment owner (survey §6)</td>
+<td>Manifest evidence</td>
+<td>Open; <code>iroha/status.md:274-275</code> &quot;awaits the deployment owner's confirmation&quot;</td>
+</tr>
+<tr>
+<td>N10</td>
+<td>Confirmation that historical signing-key generations can be looked up</td>
+<td>Operators, via the credentialed pass (SPEC:524)</td>
+<td>Not a blocker; affects 6.2</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>N11</td>
+<td>Recovery that survives retained settlement receipts, or a way to refuse incoming settlements</td>
+<td><code>../iroha</code> maintainers (SPEC:523, 1180)</td>
+<td>Not a blocker; rebinding covers the release</td>
+<td>Requested in the spec only</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="42-taga-kasumi-and-commercial-counterparts">4.2 Taga, Kasumi and commercial counterparts<a class="h-anchor" href="#42-taga-kasumi-and-commercial-counterparts" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 10">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Input</th>
+<th>Who supplies</th>
+<th>Gate / journey</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>5.3 adopted into Taga's PLAN.md and ledger, contract agreed</td>
+<td>Taga (SPEC:1157, 1181)</td>
+<td>G0; blocker</td>
+<td>Not adopted (1.2)</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Taga acceptance installation on Kasumi</td>
+<td>Taga</td>
+<td>G2</td>
+<td>None (1.5)</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Composed Taga and Kasumi production qualification</td>
+<td>Taga and Kasumi (SPEC:1158)</td>
+<td>G5 blocker</td>
+<td>Not qualified (1.5)</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Taga mainnet XOR profile; Japan-lawful payout for journey 9</td>
+<td>Taga; owner and counsel</td>
+<td>G2, G4 (◆ 9)</td>
+<td>Absent (1.4 row 4)</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Payment-processor and store agreements</td>
+<td>Processor, Apple, Google (SPEC:1159)</td>
+<td>Blocker; journey 11</td>
+<td>Not started in repo</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>AI provider contract with stated retention terms</td>
+<td>Provider (SPEC:1160); D7</td>
+<td>Blocker; 9.4</td>
+<td>Not started; default Claude</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Manufacturing partner, samples and NFC test hardware</td>
+<td>Manufacturer (SPEC:1161)</td>
+<td>Blocker; device matrix (14.6)</td>
+<td>Not started</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Counsel's first-market (Japan) conclusion</td>
+<td>Counsel (SPEC:1162)</td>
+<td>Blocker for Japan</td>
+<td>Not started</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Trademark clearance for YUNA and 己結; production domain</td>
+<td>Counsel, registrar (SPEC:1163)</td>
+<td>Blocker</td>
+<td>Not started</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Paying design partners: one employer, one recurring event community</td>
+<td>Owner (SPEC:1164)</td>
+<td>Blocker; workload profile at G0; commercial acceptance at G5</td>
+<td>Unassigned (D8)</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>Apple NFC &amp; SE Platform entitlement</td>
+<td>Apple (SPEC:1170)</td>
+<td>Device condition, request on day one</td>
+<td>Not filed</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>Google restricted-scope verification; Microsoft consent qualification</td>
+<td>Google, Microsoft (SPEC:1118, 1174)</td>
+<td>Device condition</td>
+<td>Not filed</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>The design partner's issuer-account controllers (organisation owners)</td>
+<td>The employer (SPEC:802)</td>
+<td>G2 (credentials, journey 9)</td>
+<td>No partner</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="43-owner-decisions-and-confirmations">4.3 Owner decisions and confirmations<a class="h-anchor" href="#43-owner-decisions-and-confirmations" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 11">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Input</th>
+<th>Gate</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Naming: <code>yuna</code> domain in <code>universal</code>, or a YUNA data space</td>
+<td>G0 (namespace request)</td>
+<td>Open; default domain</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Authority and budget: who secures N1–N7 and the sponsor, renewal and AI budgets</td>
+<td>G0; four blockers</td>
+<td><strong>Unassigned</strong></td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Financial boundary</td>
+<td>Counsel brief</td>
+<td>Open; default identity wallet, fiat commerce</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Privacy promise</td>
+<td>Counsel brief</td>
+<td>Open; default as stated</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Taga</td>
+<td>G0</td>
+<td><strong>Decided 2026-11-25: adopt</strong>; Teams pricing open</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Database</td>
+<td>G0 capacity test</td>
+<td>Decided by test; needs the workload profile (D8, C6)</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>AI provider</td>
+<td>C2</td>
+<td>Open; default Claude</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>Scale and partners</td>
+<td>G0 workload profile; C6</td>
+<td>Open; one million; partners unassigned</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>Keys only in native apps</td>
+<td>Design</td>
+<td>Open; default as stated</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>Handle rebinding</td>
+<td>Design; 4.4</td>
+<td>Open; default use it</td>
+</tr>
+<tr>
+<td>D11</td>
+<td>Launch focus</td>
+<td>Seeding plan</td>
+<td><strong>Decided 2026-11-25: default cohort</strong>; members not named (section 3)</td>
+</tr>
+<tr>
+<td>O1</td>
+<td>Confirm the numeric targets in 14.4</td>
+<td>G0 (SPEC:1190, 1201)</td>
+<td>Not confirmed</td>
+</tr>
+<tr>
+<td>O2</td>
+<td>Supply the inputs to the frozen workload profile: partner seat counts, event sizes, member assumption, priced hardware budget</td>
+<td>G0 (SPEC:1214)</td>
+<td>Not supplied</td>
+</tr>
+<tr>
+<td>O3</td>
+<td>Teams price and the other paid prices in JPY</td>
+<td>Design-partner contracts; commercial acceptance</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="44-is-there-anything-newer-than-the-2026-11-15-survey-about-minamoto">4.4 Is there anything newer than the 2026-11-15 survey about Minamoto?<a class="h-anchor" href="#44-is-there-anything-newer-than-the-2026-11-15-survey-about-minamoto" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>No.</strong> What I read, without making any network request:</p>
+<ul>
+<li><code>../iroha</code> HEAD <code>5e36adb904</code> (2026-11-25), clean.</li>
+<li><code>iroha/status.md</code> (last changed <code>28b29eb495</code>, 2026-11-22) has no Minamoto section. Its deployment state covers Taira only, observed 2026-11-14 at build <code>a34b1e7a60</code> (<code>status.md:270-277</code>), which is older than the survey. Line 3 still reads &quot;Iroha 3 remains under implementation and qualification.&quot; The governed-proposer statement is still at line 14. &quot;Binding-governance mainnet launch is no-go&quot; (line 623) is about Parliament ballots, not the endpoint.</li>
+<li><code>iroha/skills/sora-minamoto-mainnet/SKILL.md</code> was last changed in <code>28df67a3bd</code> (2026-10-29), before the survey. It still names <code>https://minamoto.sora.org</code> as the primary Torii origin and <code>/v1/mcp</code> as its MCP endpoint (<code>SKILL.md:13-14</code>, <code>:33-39</code>).</li>
+<li>No file whose path mentions Minamoto or mainnet has changed in <code>../iroha</code> since 2026-11-15.</li>
+<li><code>iroha/configs/soranexus/nexus/config.toml</code> (last changed <code>bf7defad2b</code>, 2026-10-25) is the &quot;Sora Nexus / Minamoto mainnet validator configuration&quot;: <code>chain_discriminant = 753</code>; one trusted peer at <code>nexus.mof2.sora.org:1337</code>; public P2P address <code>nexus.mof2.sora.org:1337</code>; &quot;Operators must provision … expected genesis hash, trusted-peer roster, and final signed genesis/topology before starting a validator&quot; (lines 1-25). <em>Inference:</em> the <code>mof2.sora.org</code> name on the certificate served at <code>minamoto.sora.org</code> matches the host name Minamoto's own source config uses for its validator, but this is a P2P address in source, not an observed or verified Torii endpoint. It is a lead for the operators, not evidence that Minamoto serves. It also matches SPEC's prefix of 753 for Minamoto (SPEC:241), still unverified on the network.</li>
+<li><code>yuna</code> has no survey record newer than <code>docs/survey/network-survey-2026-11-15.md</code>. Its captures folder holds only the 2026-11-15 <code>taira</code> and <code>minamoto</code> captures. SPEC:518 records one later read (<code>openssl s_client</code>, 2026-11-16) that named the <code>mof2.sora.org</code> certificate.</li>
+</ul>
+<p>Minamoto's status stays as the survey left it: unreachable at its documented endpoint, every value unverified.</p>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#sources-and-labels">Sources and labels</a></li><li><a href="#summary">Summary</a></li><li><a href="#1-d5-taga-is-the-crm-of-record">1. D5: Taga is the CRM of record</a><ol><li><a href="#11-what-the-decision-fixes-spec">1.1 What the decision fixes (Spec)</a></li><li><a href="#12-does-any-part-of-53-exist-or-appear-in-tagas-plan-source-02031dd">1.2 Does any part of 5.3 exist or appear in Taga&#39;s plan? (Source, 02031dd)</a></li><li><a href="#13-taga-facts-specmd-cites-changed-or-not">1.3 Taga facts SPEC.md cites: changed or not</a></li><li><a href="#14-corrections-and-limits-for-the-decision-record-source-vs-spec">1.4 Corrections and limits for the decision record (Source vs Spec)</a></li><li><a href="#15-inputs-still-needed-to-act-on-d5">1.5 Inputs still needed to act on D5</a></li></ol></li><li><a href="#2-tagas-existing-workspaces">2. &quot;Taga&#39;s existing workspaces&quot;</a></li><li><a href="#3-d11-the-launch-cohort">3. D11: the launch cohort</a></li><li><a href="#4-outstanding-inputs-from-outside-the-engineering-team-before-or-at-g0">4. Outstanding inputs from outside the engineering team, before or at G0</a><ol><li><a href="#41-network-operators-governance-and-treasury">4.1 Network operators, governance and treasury</a></li><li><a href="#42-taga-kasumi-and-commercial-counterparts">4.2 Taga, Kasumi and commercial counterparts</a></li><li><a href="#43-owner-decisions-and-confirmations">4.3 Owner decisions and confirmations</a></li><li><a href="#44-is-there-anything-newer-than-the-2026-11-15-survey-about-minamoto">4.4 Is there anything newer than the 2026-11-15 survey about Minamoto?</a></li></ol></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

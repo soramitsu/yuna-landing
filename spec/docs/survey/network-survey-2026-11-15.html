@@ -1,0 +1,2240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>SORA Nexus network survey, 2026-11-15 — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/survey/network-survey-2026-11-15.html">
+<meta property="og:title" content="SORA Nexus network survey, 2026-11-15 — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/survey/network-survey-2026-11-15.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html" aria-current="page">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html" aria-current="page">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#1-findings-in-brief">1. Findings in brief</a></li><li><a href="#2-method-and-limits">2. Method and limits</a></li><li><a href="#3-taira-summary">3. Taira summary</a></li><li><a href="#4-minamoto-summary">4. Minamoto summary</a></li><li><a href="#5-notes-on-the-findings">5. Notes on the findings</a><ol><li><a href="#51-the-signing-key-served-activation-unknown">5.1 The signing key: served, activation unknown</a></li><li><a href="#52-naming-and-what-it-costs-on-taira">5.2 Naming, and what it costs on Taira</a></li><li><a href="#53-tairas-build-and-the-specifications-source">5.3 Taira&#39;s build and the specification&#39;s source</a></li><li><a href="#54-the-minamoto-endpoint">5.4 The Minamoto endpoint</a></li><li><a href="#55-onboarding-fees-and-sponsor-programs-on-taira">5.5 Onboarding, fees and sponsor programs on Taira</a></li></ol></li><li><a href="#6-what-could-not-be-determined-without-credentials-or-operator-access">6. What could not be determined without credentials or operator access</a></li><li><a href="#7-proposed-edits-to-specmd">7. Proposed edits to SPEC.md</a></li><li><a href="#appendix-a-raw-responses">Appendix A. Raw responses</a><ol><li><a href="#a1-taira">A.1 Taira</a></li><li><a href="#a2-minamoto">A.2 Minamoto</a></li></ol></li><li><a href="#appendix-b-request-log">Appendix B. Request log</a><ol><li><a href="#b1-taira">B.1 Taira</a></li><li><a href="#b2-minamoto">B.2 Minamoto</a></li></ol></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/survey/network-survey-2026-11-15.md</code></p>
+    <article class="markdown">
+<h1 id="sora-nexus-network-survey-2026-11-15">SORA Nexus network survey, 2026-11-15<a class="h-anchor" href="#sora-nexus-network-survey-2026-11-15" aria-hidden="true" tabindex="-1">#</a></h1>
+<p>This is the read-only &quot;live survey&quot; that <code>SPEC.md</code> sections 4.9 and 14.3 name as evidence for gate G0. It records what the public endpoints of the Taira testnet and the Minamoto mainnet served on the day, and what that implies for the specification. It gathers facts only. Every decision stays with the owner.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Survey window</td>
+<td>2026-11-15, 18:43 to 18:56 UTC. The file is dated by the UTC day; on the machine that ran it (UTC+7) it was already 2026-11-16.</td>
+</tr>
+<tr>
+<td>Taira</td>
+<td><code>https://taira.sora.org</code>: surveyed. 64 requests, all answered.</td>
+</tr>
+<tr>
+<td>Minamoto</td>
+<td><code>https://minamoto.sora.org</code>: <strong>not surveyed.</strong> The endpoint fails TLS verification, so no request could be sent. 26 attempts, none answered (section 5.4).</td>
+</tr>
+<tr>
+<td>Specification</td>
+<td><code>SPEC.md</code> Draft 2, dated 2026-11-15, as committed at <code>79f4e91</code></td>
+</tr>
+<tr>
+<td>Iroha source used to read the results</td>
+<td><code>../iroha</code> at <code>f06c6ea1f8</code>, the commit <code>SPEC.md</code> names</td>
+</tr>
+<tr>
+<td>Changes made to either network</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Raw evidence</td>
+<td><a href="/spec/docs/survey/network-survey-2026-11-15/README.html"><code>network-survey-2026-11-15/</code></a>, next to this file: the probe script, the probe lists and every complete response, with SHA-256 sums</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>How to read the evidence labels in this file:</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Observed</strong></td>
+<td>A response received in this survey. The request is in Appendix B and the response in Appendix A.</td>
+</tr>
+<tr>
+<td><strong>Source</strong></td>
+<td>Read from <code>../iroha</code>. Says what the code does, not what a network runs.</td>
+</tr>
+<tr>
+<td><strong>Inferred</strong></td>
+<td>Reasoned from the two. The basis is stated each time.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="1-findings-in-brief">1. Findings in brief<a class="h-anchor" href="#1-findings-in-brief" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li><strong>Minamoto could not be surveyed.</strong> <code>minamoto.sora.org</code> resolves to the same address as <code>taira.sora.org</code> and presents a certificate issued for <code>mof2.sora.org</code>. Every Minamoto row below is &quot;unreachable&quot;, and every statement <code>SPEC.md</code> makes about Minamoto remains unverified.</li>
+<li><strong>Taira is up and its read path is healthy.</strong> Build <code>a34b1e7a60</code>, block height 16,055, empty queue, last block committed about ten minutes before the survey began. An idle chain makes no empty blocks, so the unchanged height is normal.</li>
+<li><strong>Taira's identity matches the specification.</strong> Address prefix 369, and Ed25519 is among the admitted signing algorithms.</li>
+<li><strong>The signing-key route is served on Taira, but whether the feature is active cannot be read publicly.</strong> The route answers <code>404 account_signing_key_not_found</code> for registered accounts. It gives the same answer whether the release addition <code>iroha.account.signing_key.v1</code> is inactive or the account simply has no key, and the reads that would tell them apart require an operator signature.</li>
+<li><strong>Taira does not run the source the specification was written against.</strong> Its build is 46 commits behind <code>f06c6ea1f8</code>, and <code>../iroha/status.md</code> records that the newer source computes a different ABI hash from the one Taira reports.</li>
+<li><strong>Naming on Taira is as the specification assumes, and now has prices.</strong> The shared public data space is <code>universal</code>. <code>yuna.universal</code> is not registered. A domain, an account alias and a data-space alias each cost 0.5 XOR per year, for terms of one to five years.</li>
+<li><strong>Every route this survey was asked to check is mounted on Taira:</strong> sponsored onboarding, alias setup planning, fee quotes, the event stream, Iroha Connect and native MCP. Fee sponsor programs are in live use there.</li>
+<li><strong>Account addresses are not ASCII.</strong> Taira's I105 addresses contain katakana, mostly half-width, which affects URLs, headers and QR capacity.</li>
+</ol>
+<h2 id="2-method-and-limits">2. Method and limits<a class="h-anchor" href="#2-method-and-limits" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>Requests.</strong> Unsigned HTTP <code>GET</code>, plus JSON-RPC <code>POST</code> to the public MCP endpoint <code>/v1/mcp</code>. On Taira: 56 <code>GET</code> and 8 MCP calls. The MCP calls were <code>server/discover</code>, <code>tools/list</code>, <code>resources/list</code> and three tools the server itself marks read-only: <code>iroha.health</code>, <code>iroha.aliases.by_account</code> and <code>iroha.aliases.resolve</code>.</li>
+<li><strong>Nothing was mutated.</strong> No key, token, signature, cookie or credential was sent. No faucet claim, onboarding call, Connect session or transaction was made, and no account was created or funded. Routes that only accept <code>POST</code> were probed with <code>GET</code>, which they reject with <code>405</code>.</li>
+<li><strong>TLS was always verified.</strong> No request was made with certificate verification disabled. An unverified read of the Minamoto address, to see what answers there, was not run because this session's permission policy does not allow it.</li>
+<li><strong>One vantage point.</strong> Each result is the view of one client through one public endpoint. It says nothing about validator-set health. <code>/status.peers</code> is that node's peer count, not the size of the validator set.</li>
+<li><strong>Responses are data.</strong> Text inside responses, including the MCP server's <code>instructions</code> field, was recorded and not acted on.</li>
+<li><strong>Rate limits were respected.</strong> Requests were sequential, about one a second. One query shape was refused with <code>429</code>; it was retried with a smaller page and the waits the node asked for, then abandoned after five refusals in all (section 5.1).</li>
+<li><strong>Routed reads were complete.</strong> Five responses carried <code>x-iroha-fanout-routes-*</code> headers. Each reported every route succeeded, with none failed, denied, unavailable or not found.</li>
+<li><strong>Reproducing it.</strong> Appendix B lists every request in order. The probe script, the probe lists and the complete, uncut response bodies are in <a href="/spec/docs/survey/network-survey-2026-11-15/README.html"><code>network-survey-2026-11-15/</code></a>, next to this file. Its README says which version of the script sent which request, since the script gained cursor following and <code>429</code> back-off during the run, and how to check every file against <code>SHA256SUMS</code>.</li>
+</ul>
+<h2 id="3-taira-summary">3. Taira summary<a class="h-anchor" href="#3-taira-summary" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Network <code>https://taira.sora.org</code>, address 51.161.218.175, certificate for <code>taira.sora.org</code> (Let's Encrypt, valid to 2027-01-07, SHA-256 <code>2f92d413543202a5c32545ddf1431b494b5815bcb2c04151e13aea6612caac4b</code>). All times are 2026-11-15 UTC. <code>T</code> numbers refer to the appendices.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 3">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Request</th>
+<th>Time (UTC)</th>
+<th>HTTP</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Build and height</td>
+<td><code>GET /status</code> (T001)</td>
+<td>18:43:21.629</td>
+<td>200</td>
+<td>Version <code>2.0.0-rc.2.0</code>. Commit <code>a34b1e7a60554da271927e9f5ae16ef2e283e151</code>. Wire schema hash <code>072924c3239057c3d6134405483512c98cf4e63cca5f6a109b45bf7578b82e8f</code>. Block height 16,055. Queue 0, not saturated. Last block committed 18:33:21. A closing sample (T063, 18:54:56.199) shows the same height.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Network id, prefix, algorithms</td>
+<td><code>GET /v1/accounts/capabilities</code> (T007)</td>
+<td>18:46:16.619</td>
+<td>200</td>
+<td><code>network_id</code> <code>hash:4978D0BD15FC32B834672B27BBD8A03653B1DF060A1EEE7E9374D29AF3886D91#6774</code>. <code>network_prefix</code> 369. <code>allowed_signing</code> <code>ed25519</code>, <code>secp256k1</code>, <code>bls_normal</code>. <code>schema_version</code> 1.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Signing-key route, account 1</td>
+<td><code>GET /v1/accounts/{account 1}/signing-key</code> (T027)</td>
+<td>18:48:12.765</td>
+<td>404</td>
+<td><code>account_signing_key_not_found</code>. The account exists (T026, 200).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Signing-key route, account 2</td>
+<td><code>GET /v1/accounts/{account 2}/signing-key</code> (T029)</td>
+<td>18:48:14.988</td>
+<td>404</td>
+<td><code>account_signing_key_not_found</code>. The account exists (T028, 200).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Same route, malformed account id</td>
+<td><code>GET /v1/accounts/not-an-account/signing-key</code> (T017)</td>
+<td>18:46:26.316</td>
+<td>400</td>
+<td><code>query_validation_failed</code>: the route parsed its argument, so it is mounted.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Control: a sub-route that does not exist</td>
+<td><code>GET /v1/accounts/{account 1}/survey-control</code> (T030)</td>
+<td>18:48:15.943</td>
+<td>404</td>
+<td><code>route_not_found</code>. This is what an unmounted route looks like.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Activation state of <code>iroha.account.signing_key.v1</code></td>
+<td><code>GET /v1/runtime/release</code> (T011), <code>/v1/runtime/upgrades</code> (T012), <code>/v1/runtime/abi/active</code> (T010)</td>
+<td>18:46:20.777, 18:46:21.715, 18:46:19.810</td>
+<td>401</td>
+<td><strong>Not publicly readable.</strong> The first two answer <code>operator_signature_missing</code>, the third <code>canonical_authentication_required</code>. See section 5.1.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Faucet policy</td>
+<td><code>GET /v1/accounts/faucet/policy</code> (T013)</td>
+<td>18:46:22.717</td>
+<td>200</td>
+<td>Enabled. Asset <code>6TEAJqbb8oEPmLncoNiMRbLEK6tw</code>, which is XOR, alias <code>xor#universal</code>, scale 9 (T052). Amount <code>25000</code>. The authority is account 1, whose alias is <code>operator@taira.universal</code> (T056). Same network id and prefix as row 2.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Account-alias policy</td>
+<td><code>GET /v1/sns/policies/4097</code> (T014)</td>
+<td>18:46:23.608</td>
+<td>200</td>
+<td>Active. 0.5 XOR per year. Terms 1 to 5 years. Details in section 5.2.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Domain policy</td>
+<td><code>GET /v1/sns/policies/4098</code> (T015)</td>
+<td>18:46:24.490</td>
+<td>200</td>
+<td>Active. 0.5 XOR per year. Terms 1 to 5 years. Reserved label <code>treasury</code>.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Data-space policy</td>
+<td><code>GET /v1/sns/policies/4099</code> (T016)</td>
+<td>18:46:25.399</td>
+<td>200</td>
+<td>Active. 0.5 XOR per year. Terms 1 to 5 years. Reserved label <code>universal</code>.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Public data space alias</td>
+<td><code>GET /v1/sns/names/dataspace/universal</code> (T031), and <code>dataspace_catalog</code> in T001</td>
+<td>18:48:16.956</td>
+<td>200</td>
+<td><code>universal</code>, data space id 0, public, lanes <code>core</code>, <code>governance</code> and <code>zk</code>. Registered, active, never expires. A second public data space, <code>bpng</code>, belongs to another project.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Does a <code>yuna</code> domain exist?</td>
+<td><code>GET /v1/sns/names/domain/yuna.universal</code> (T032)</td>
+<td>18:48:17.923</td>
+<td>404</td>
+<td><strong>No.</strong> <code>sns_registration_not_found</code>, <code>suffix_id</code> 4098, <code>label</code> <code>yuna.universal</code>. The domain list (T036, 16 domains, complete) has no <code>yuna</code> either.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Does a <code>yuna</code> data-space alias exist?</td>
+<td><code>GET /v1/sns/names/dataspace/yuna</code> (T033)</td>
+<td>18:48:18.938</td>
+<td>404</td>
+<td>No. <code>sns_registration_not_found</code>, <code>suffix_id</code> 4099, <code>label</code> <code>yuna</code>.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Does the root alias <code>yuna@universal</code> exist?</td>
+<td><code>GET /v1/sns/names/account-alias/yuna@universal</code> (T034)</td>
+<td>18:48:19.899</td>
+<td>404</td>
+<td>No. <code>sns_registration_not_found</code>, <code>suffix_id</code> 4097, <code>label</code> <code>yuna@universal</code>. MCP <code>iroha.aliases.resolve</code> agrees (T057).</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/v1/accounts/onboard/plan</code></td>
+<td><code>GET</code> (T018)</td>
+<td>18:46:27.185</td>
+<td>405</td>
+<td>Mounted. <code>Allow: POST</code>.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/v1/accounts/onboarding/readiness</code></td>
+<td><code>GET</code> (T019)</td>
+<td>18:46:28.075</td>
+<td>401</td>
+<td>Mounted. <code>onboarding_auth_required</code>.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/v1/aliases/setup/plan</code></td>
+<td><code>GET</code> (T020)</td>
+<td>18:46:29.028</td>
+<td>405</td>
+<td>Mounted. <code>Allow: POST</code>.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/v1/fees/quote</code></td>
+<td><code>GET</code> (T021)</td>
+<td>18:46:29.923</td>
+<td>405</td>
+<td>Mounted. <code>Allow: POST</code>.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/v1/events/sse</code></td>
+<td><code>GET</code> (T022)</td>
+<td>18:46:30.885</td>
+<td>200</td>
+<td>Mounted. <code>text/event-stream</code> opened; no event in six seconds; closed by the client.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/v1/connect/session</code></td>
+<td><code>GET</code> (T023)</td>
+<td>18:46:37.290</td>
+<td>405</td>
+<td>Mounted. <code>Allow: POST</code>. Not called with <code>POST</code>, which would create a session.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/v1/mcp</code></td>
+<td><code>GET</code> (T024), then <code>POST</code> <code>server/discover</code> (T006)</td>
+<td>18:46:38.652, 18:43:26.813</td>
+<td>405, 200</td>
+<td>Native MCP is enabled. Protocol version <code>2026-07-28</code>. 160 tools, 139 of them read-only (T040).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The node's own OpenAPI document (T025, 625 paths) agrees with every presence row, and gives each route's authentication class.</p>
+<p>The two known public accounts used for row 3, exactly as the network returned them:</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 4">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Account id</th>
+<th>How it is known</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account 1</td>
+<td><code>testuﾛ1PpﾜｲﾇLikｦdMxLﾖ8QﾜXRbﾈTｴｷｵg9juｲCｴS9Cyﾎ3ﾐUXHFVF</code></td>
+<td>The faucet authority in T013</td>
+</tr>
+<tr>
+<td>Account 2</td>
+<td><code>testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX</code></td>
+<td>The SNS steward in T014, and the owner of the <code>universal</code> data-space record</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Health at the time: <code>GET /health</code> and MCP <code>iroha.health</code> answered <code>Healthy</code> (T002, T042, T064). The queue was empty and not saturated in both <code>/status</code> samples. The view-change counter rose from 23 to 46 between them while the chain was idle. No write was attempted, so nothing is claimed here about finality.</p>
+<h2 id="4-minamoto-summary">4. Minamoto summary<a class="h-anchor" href="#4-minamoto-summary" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Network <code>https://minamoto.sora.org</code>. Every attempt ended in the TLS handshake with &quot;certificate is not valid for 'minamoto.sora.org'&quot;. No HTTP request left the client, so there is no HTTP status and no body for any row. <code>M</code> numbers refer to Appendix B.2. All times are 2026-11-15 UTC.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 5">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Request attempted</th>
+<th>Time (UTC)</th>
+<th>HTTP</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Build and height</td>
+<td><code>GET /status</code> (M001, M007, M025)</td>
+<td>18:43:34.861, 18:54:12.522, 18:54:59.849</td>
+<td>none</td>
+<td>Unreachable: TLS verification failed, three times across the window</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Network id, prefix, algorithms</td>
+<td><code>GET /v1/accounts/capabilities</code> (M008)</td>
+<td>18:54:13.482</td>
+<td>none</td>
+<td>Unreachable</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Signing-key route</td>
+<td><code>GET /v1/accounts/not-an-account/signing-key</code> (M009)</td>
+<td>18:54:14.132</td>
+<td>none</td>
+<td>Unreachable. No Minamoto account id could be discovered either.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Faucet policy (not required for Minamoto)</td>
+<td><code>GET /v1/accounts/faucet/policy</code> (M010)</td>
+<td>18:54:14.745</td>
+<td>none</td>
+<td>Unreachable. &quot;No faucet&quot; in <code>SPEC.md</code> 4.2 stays unverified.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Account-alias policy</td>
+<td><code>GET /v1/sns/policies/4097</code> (M011)</td>
+<td>18:54:15.364</td>
+<td>none</td>
+<td>Unreachable</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Domain policy</td>
+<td><code>GET /v1/sns/policies/4098</code> (M012)</td>
+<td>18:54:16.216</td>
+<td>none</td>
+<td>Unreachable</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Data-space policy</td>
+<td><code>GET /v1/sns/policies/4099</code> (M013)</td>
+<td>18:54:16.849</td>
+<td>none</td>
+<td>Unreachable</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Public data space alias</td>
+<td><code>GET /v1/sns/names/dataspace/universal</code> (M014)</td>
+<td>18:54:17.470</td>
+<td>none</td>
+<td>Unreachable. <strong>Source</strong> only: the code reserves the alias <code>universal</code> for data space 0 on every network built from it. Not observed on Minamoto.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Does a <code>yuna</code> domain exist?</td>
+<td><code>GET /v1/sns/names/domain/yuna.universal</code> (M015)</td>
+<td>18:54:18.205</td>
+<td>none</td>
+<td><strong>Unknown.</strong> Unreachable.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Does a <code>yuna</code> data-space alias exist?</td>
+<td><code>GET /v1/sns/names/dataspace/yuna</code> (M016)</td>
+<td>18:54:19.079</td>
+<td>none</td>
+<td>Unknown. Unreachable.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/v1/accounts/onboard/plan</code></td>
+<td><code>GET</code> (M017)</td>
+<td>18:54:20.007</td>
+<td>none</td>
+<td>Unreachable</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/v1/accounts/onboarding/readiness</code></td>
+<td><code>GET</code> (M018)</td>
+<td>18:54:20.620</td>
+<td>none</td>
+<td>Unreachable</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/v1/aliases/setup/plan</code></td>
+<td><code>GET</code> (M019)</td>
+<td>18:54:21.248</td>
+<td>none</td>
+<td>Unreachable</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/v1/fees/quote</code></td>
+<td><code>GET</code> (M020)</td>
+<td>18:54:22.073</td>
+<td>none</td>
+<td>Unreachable</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/v1/events/sse</code></td>
+<td><code>GET</code> (M021)</td>
+<td>18:54:22.696</td>
+<td>none</td>
+<td>Unreachable</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/v1/connect/session</code></td>
+<td><code>GET</code> (M022)</td>
+<td>18:54:23.330</td>
+<td>none</td>
+<td>Unreachable</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>/v1/mcp</code></td>
+<td><code>GET</code> (M023), <code>POST</code> <code>server/discover</code> (M024)</td>
+<td>18:54:23.992, 18:54:24.626</td>
+<td>none</td>
+<td>Unreachable. This is not the <code>404</code> that would mean &quot;MCP not enabled&quot;; the endpoint itself could not be authenticated.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="5-notes-on-the-findings">5. Notes on the findings<a class="h-anchor" href="#5-notes-on-the-findings" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="51-the-signing-key-served-activation-unknown">5.1 The signing key: served, activation unknown<a class="h-anchor" href="#51-the-signing-key-served-activation-unknown" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Observed.</strong> On Taira the route <code>GET /v1/accounts/{account_id}/signing-key</code> distinguishes three cases cleanly:</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 6">
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registered account with no active signing key</td>
+<td><code>404</code>, code <code>account_signing_key_not_found</code> (T027, T029)</td>
+</tr>
+<tr>
+<td>Malformed account id</td>
+<td><code>400</code>, code <code>query_validation_failed</code> (T017)</td>
+</tr>
+<tr>
+<td>Route not mounted</td>
+<td><code>404</code>, code <code>route_not_found</code> (controls T004, T030)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Neither sampled account has a key, so the <code>200</code> shape was not observed.</p>
+<p><strong>Source.</strong> The build Taira runs, <code>a34b1e7a60</code>, contains both the route and the release addition in its catalog (<code>crates/iroha_core/src/runtime/catalog/additions.rs</code> at that commit). The lookup behind the route returns &quot;not found&quot; both when an account has no key and when the addition is inactive and its table is empty (<code>crates/iroha_core/src/smartcontracts/isi/account_signing_key.rs</code>, the comment on <code>account_signing_key</code>). The route is mounted in either case.</p>
+<p><strong>Inferred.</strong> A <code>404 account_signing_key_not_found</code> therefore cannot tell &quot;inactive&quot; from &quot;nobody has set a key&quot;. The activation state of <code>iroha.account.signing_key.v1</code> on Taira is not publicly readable. Three public paths were tried:</p>
+<ol>
+<li>The reads that expose the installed runtime selection, <code>GET /v1/runtime/release</code> and <code>GET /v1/runtime/upgrades</code>, answered <code>401 operator_signature_missing</code>.</li>
+<li><code>GET /v1/runtime/abi/active</code> answered <code>401 canonical_authentication_required</code>: it needs a registered account's signature.</li>
+<li>The public instruction history was searched for the instruction's wire id, <code>iroha.account.signing_key.set.v1</code>. One committed instance would prove activation. With two rows a page the feed returned an empty first page and a continuation cursor (T044). With 100 rows a page (T058) and with 25 (T059 to T062) it was refused each time with <code>429</code>, &quot;Query execution exceeded the configured gas/materialization budget&quot;. The history was not exhausted, so this is no evidence either way.</li>
+</ol>
+<p>One related statement in <strong>source</strong> deserves the owner's attention: <code>../iroha/status.md</code> says that activating another release addition on Taira &quot;needs a governed proposer Taira does not have&quot;. If that holds for release additions in general, there is currently no route to activate the signing key on Taira. This survey cannot confirm or refute it.</p>
+<h3 id="52-naming-and-what-it-costs-on-taira">5.2 Naming, and what it costs on Taira<a class="h-anchor" href="#52-naming-and-what-it-costs-on-taira" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Observed.</strong> The three policies are identical in shape:</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 7">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Account alias (4097)</th>
+<th>Domain (4098)</th>
+<th>Data space (4099)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status</td>
+<td>Active</td>
+<td>Active</td>
+<td>Active</td>
+</tr>
+<tr>
+<td>Label pattern</td>
+<td><code>^[a-z0-9_@.-]{3,255}$</code></td>
+<td><code>^[a-z0-9-]{1,63}\.[a-z0-9-]{1,63}$</code></td>
+<td><code>^[a-z0-9-]{1,63}$</code></td>
+</tr>
+<tr>
+<td>Price tiers</td>
+<td>One. <code>base_price</code> 0.5</td>
+<td>One. <code>base_price</code> 0.5</td>
+<td>One. <code>base_price</code> 0.5</td>
+</tr>
+<tr>
+<td>Payment asset</td>
+<td><code>6TEAJqbb8oEPmLncoNiMRbLEK6tw</code> (XOR)</td>
+<td>same</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Term</td>
+<td>1 to 5 years</td>
+<td>1 to 5 years</td>
+<td>1 to 5 years</td>
+</tr>
+<tr>
+<td>Grace, then redemption</td>
+<td>30 days, then 60 days</td>
+<td>same</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Reserved labels</td>
+<td>none</td>
+<td><code>treasury</code></td>
+<td><code>universal</code></td>
+</tr>
+<tr>
+<td>Fee split</td>
+<td>70% treasury, 30% steward</td>
+<td>same</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Policy version</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Tier <code>auction_kind</code></td>
+<td><code>VickreyCommitReveal</code></td>
+<td>same</td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Source.</strong> <code>base_price</code> is the one-year price, and the charge is <code>base_price × term_years</code> (<code>crates/iroha_data_model/src/sns/pricing.rs</code>, <code>required_payment_amount</code>). That file is unchanged between Taira's build and <code>f06c6ea1f8</code>.</p>
+<p><strong>Observed, consistent with it.</strong> The live lease of <code>soracars.universal</code> (T053) runs from 2026-10-28T03:03:41Z to 2027-10-28T03:03:41Z, exactly one lease year, followed by 30 days of grace and 60 days of redemption. Its <code>auction</code> field is <code>null</code>.</p>
+<p>What this means for YUNA on Taira:</p>
+<ul>
+<li>The domain literal is <code>yuna.universal</code>. A member alias is <code>handle@yuna.universal</code>, the same shape as the live alias <code>operator@taira.universal</code>.</li>
+<li><code>yuna.universal</code>, the data-space alias <code>yuna</code> and the root alias <code>yuna@universal</code> are all unregistered as of the survey. Unregistered is not the same as obtainable: whether a committee endorsement is required to create a new domain is not publicly readable (section 6).</li>
+<li>The domain costs 0.5 XOR a year. Each member alias costs 0.5 XOR a year. At the one-million-member assumption in decision D8 that is 500,000 XOR a year of alias rent at Taira's price. Minamoto's price is unknown.</li>
+<li>An on-ledger handle can only use lowercase <code>a</code> to <code>z</code>, digits, <code>_</code>, <code>-</code> and <code>.</code>. No capitals and no kana or kanji.</li>
+<li>The effect of <code>auction_kind</code> on an ordinary acquisition is not visible in a policy read. The authority is the planner's quote, which needs a signed request.</li>
+</ul>
+<p>Sixteen domains exist on Taira (T036): fifteen under <code>universal</code> and one under <code>bpng</code>.</p>
+<h3 id="53-tairas-build-and-the-specifications-source">5.3 Taira's build and the specification's source<a class="h-anchor" href="#53-tairas-build-and-the-specifications-source" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Observed.</strong> <code>/status</code> reports commit <code>a34b1e7a60554da271927e9f5ae16ef2e283e151</code>. <code>GET /v1/runtime/abi/hash</code> reports <code>7531b45dd9d79aabc3a0f64ab30a053af847dfe248078cff839ab2e14e3261a7</code> (T009). <code>GET /v1/node/capabilities</code> reports <code>abi_version</code> 1, <code>data_model_version</code> 4 and <code>signed_transaction_schema_hash_hex</code> <code>7ab5ff9c572efb316deac478f19209c5</code> (T008).</p>
+<p><strong>Source.</strong> In <code>../iroha</code>, <code>a34b1e7a60</code> is dated 2026-11-12 and is an ancestor of <code>f06c6ea1f8</code>, which is 46 commits ahead. <code>../iroha/status.md</code> at <code>f06c6ea1f8</code> states that the newer source changes the ABI identity, that Taira reports ABI hash <code>7531b45d…</code> while &quot;this source computes <code>bdd5188f…</code>&quot;, and that the change &quot;is incompatible with Taira's running selection&quot;. The first half matches what Taira served today. The second half was not recomputed here.</p>
+<p>For the code this survey relied on, the two commits agree: the signing-key route and lookup, the account-capabilities document, the SNS read routes and pricing, and the onboarding-token check are byte-identical. The route catalog gained 138 lines after <code>a34b1e7a60</code>, all for routes YUNA does not use.</p>
+<h3 id="54-the-minamoto-endpoint">5.4 The Minamoto endpoint<a class="h-anchor" href="#54-the-minamoto-endpoint" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><strong>Observed</strong>, at 18:44 and again at 18:55 UTC:</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 8">
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>taira.sora.org</code></th>
+<th><code>minamoto.sora.org</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IPv4 address</td>
+<td>51.161.218.175</td>
+<td>51.161.218.175</td>
+</tr>
+<tr>
+<td>IPv6 address</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Certificate presented</td>
+<td>Subject and SAN <code>taira.sora.org</code></td>
+<td>Subject and SAN <code>mof2.sora.org</code></td>
+</tr>
+<tr>
+<td>Issuer</td>
+<td>Let's Encrypt YE2</td>
+<td>Let's Encrypt YR1</td>
+</tr>
+<tr>
+<td>Valid</td>
+<td>2026-10-09 to 2027-01-07</td>
+<td>2026-10-17 to 2027-01-15</td>
+</tr>
+<tr>
+<td>Certificate SHA-256</td>
+<td><code>2f92d413543202a5c32545ddf1431b494b5815bcb2c04151e13aea6612caac4b</code></td>
+<td><code>d64180dbde4d1a622ac4ad6783e60a35b3d78e2ce65f03469ba7381b9179fb7e</code></td>
+</tr>
+<tr>
+<td>Port 80</td>
+<td>not probed</td>
+<td><code>301</code> to <code>https://minamoto.sora.org/status</code>, server <code>nginx/1.28.3</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Two independent clients, Python and curl, refused the connection for the same reason.</p>
+<p><strong>Inferred.</strong> The server at that address has no certificate for the name <code>minamoto.sora.org</code> and falls back to another site's. Either Minamoto's public endpoint is not deployed at this name, or its ingress is misconfigured. Which one is a question for the operators.</p>
+<p>What this does <strong>not</strong> show: that Minamoto mainnet is down, or that it does not exist. One hostname failed from one vantage point. <code>https://minamoto.sora.org</code> is the only Minamoto endpoint the Iroha repository documents, and no other hostname was guessed. <code>../iroha/status.md</code> describes a deployment state for Taira only and does not mention Minamoto.</p>
+<h3 id="55-onboarding-fees-and-sponsor-programs-on-taira">5.5 Onboarding, fees and sponsor programs on Taira<a class="h-anchor" href="#55-onboarding-fees-and-sponsor-programs-on-taira" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul>
+<li><strong>Sponsored onboarding appears to be configured.</strong> <strong>Observed:</strong> the readiness route answered <code>401 onboarding_auth_required</code> (T019). <strong>Source</strong>, identical in Taira's build: a node with no onboarding signer or no token digests answers <code>503 onboarding_auth_unavailable</code> instead, and tokens are scoped to one domain or one data space. <strong>Inferred:</strong> Taira has an onboarding signer and at least one scoped token, and YUNA would need a token scoped to its own domain. What the readiness report says cannot be read without a token.</li>
+<li><strong>Root fee schedule.</strong> <strong>Observed</strong> in <code>GET /v1/parameters</code>, <code>custom.root_fees_v1</code> (T038): <code>per_instruction_fee</code> 0.001, <code>per_gas_unit_fee</code> 0.00005, <code>base_fee</code> 0, <code>per_byte_fee</code> 0, all in XOR.</li>
+<li><strong>Sponsor programs are in use.</strong> <strong>Observed:</strong> the newest committed transaction on Taira, in block 16,055 and created at 18:33:07.703 UTC, staged and activated a fee sponsor program revision (<code>nexus::StageFeeSponsorProgramRevision</code>, <code>nexus::ActivateFeeSponsorProgramRevision</code>, T043). Reading a program's state needs a signed request.</li>
+<li><strong>Event stream.</strong> <strong>Observed</strong> in the node's OpenAPI document: no replay, a 15-second heartbeat, and a lagging client's stream ends with an error. This matches <code>SPEC.md</code> 4.8.</li>
+<li><strong>Anonymous queries have a small budget.</strong> A filtered search of instruction history was refused at the default page size (section 5.1). Exact lookups were unaffected.</li>
+<li><strong><code>/v1/sumeragi/status</code> is operator-only</strong> on this build (T003, <code>401</code>), although the Minamoto agent guide lists it as a public health read. <code>/status</code> carries the queue and saturation fields.</li>
+</ul>
+<h2 id="6-what-could-not-be-determined-without-credentials-or-operator-access">6. What could not be determined without credentials or operator access<a class="h-anchor" href="#6-what-could-not-be-determined-without-credentials-or-operator-access" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 9">
+<table>
+<thead>
+<tr>
+<th>Unknown</th>
+<th>Why</th>
+<th>What would settle it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Everything about Minamoto</td>
+<td>The public endpoint fails TLS verification</td>
+<td>A working endpoint, then a repeat of this survey</td>
+</tr>
+<tr>
+<td>Whether <code>iroha.account.signing_key.v1</code> is active on Taira</td>
+<td>Section 5.1</td>
+<td>An operator read of <code>GET /v1/runtime/release</code> or <code>/v1/runtime/upgrades</code>, or one signed <code>SetAccountSigningKeyV1</code> from a test account</td>
+</tr>
+<tr>
+<td>The <code>200</code> shape of the signing-key route, and whether past generations can be looked up</td>
+<td>No account with a key was found</td>
+<td>The same test account</td>
+</tr>
+<tr>
+<td>Whether a new <code>yuna</code> domain needs a committee endorsement</td>
+<td>By source, the default comes from node configuration, and per-domain policy is not on a public route</td>
+<td>An account-signed <code>POST /v1/aliases/setup/plan</code>, which reports <code>alias.domain.endorsement_required</code> if it applies</td>
+</tr>
+<tr>
+<td>The exact quote for the domain and for one alias, and the effect of <code>auction_kind</code></td>
+<td>The planner needs a signed request</td>
+<td>The same plan request</td>
+</tr>
+<tr>
+<td>Onboarding readiness, and which domains or data spaces have onboarding tokens</td>
+<td>Needs the onboarding token</td>
+<td><code>GET /v1/accounts/onboarding/readiness</code> with a token from the operator</td>
+</tr>
+<tr>
+<td>Sponsor program state: balance, budgets, allowlist, paused or not</td>
+<td>Program reads and fee quotes need an account signature</td>
+<td>Account-signed <code>POST /v1/fee-sponsor-programs/by-id</code> and <code>POST /v1/fees/quote</code></td>
+</tr>
+<tr>
+<td>Whether Taira can activate a release addition at all today</td>
+<td>Stated only in <code>../iroha/status.md</code></td>
+<td>The operators</td>
+</tr>
+<tr>
+<td>Which binary each Taira validator runs</td>
+<td><code>/status</code> is one node's report</td>
+<td>The deployment owner</td>
+</tr>
+<tr>
+<td>Whether the reviewed source really computes a different ABI hash</td>
+<td>Not recomputed here</td>
+<td>Building <code>f06c6ea1f8</code> and comparing with T009</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="7-proposed-edits-to-specmd">7. Proposed edits to <code>SPEC.md</code><a class="h-anchor" href="#7-proposed-edits-to-specmd" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Each proposal follows from a finding above. None has been applied.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 10">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Section</th>
+<th>Finding</th>
+<th>Proposed edit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>4.2, 4.11, 14.2</td>
+<td>Minamoto's endpoint does not serve (5.4)</td>
+<td>Mark every Minamoto cell in the 4.2 table as unverified as of 2026-11-15. Add a blocker to 4.11 and 14.2: a Minamoto Torii endpoint that serves a valid certificate, owned by the SORA Nexus operators. No Minamoto check in 4.9, G0 or G4 can run without it.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>14.3, gate G0</td>
+<td>&quot;Network survey recorded for Taira and Minamoto&quot; is met for Taira only</td>
+<td>Say whether a record of &quot;unreachable&quot; satisfies G0 for Minamoto. If not, word it as: Taira surveyed, and Minamoto surveyed once its endpoint serves.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4.9, &quot;Live survey&quot;</td>
+<td>Of the six things the survey is meant to record, an anonymous read reaches two: routes, and SNS policy and prices. Activation state, sponsor program state, onboarding readiness and endorsement policy all need credentials (6)</td>
+<td>Split the survey in two: the anonymous pass recorded here, and a credentialed pass that needs a funded Taira test account, an onboarding token and operator-supplied runtime facts. Name who provides each.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4.9, &quot;Checks at startup&quot;</td>
+<td>The signing-key route is mounted whether or not the addition is active (5.1)</td>
+<td>Route absence cannot be the fatal check for this capability. Propose instead that a YUNA-owned account registers a signing key at commissioning and that startup requires <code>200</code> with the expected generation when reading it back. Keep route absence as a second fatal condition.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4.3, 4.8, 4.11, 14.2</td>
+<td>Activation on Taira is unknown, and <code>../iroha/status.md</code> suggests Taira may lack a way to activate additions (5.1)</td>
+<td>Where the specification says &quot;in source; gated&quot;, add the Taira observation: served by build <code>a34b1e7a60</code>, answers <code>404 account_signing_key_not_found</code>, activation unreadable. In the blocker rows, name the evidence required (an operator read, or an applied <code>SetAccountSigningKeyV1</code>) and ask the operators whether Taira has a governed proposer.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Header &quot;Sources reviewed&quot;, 4.9 &quot;Pinned source&quot;, 4.11</td>
+<td>Taira runs <code>a34b1e7a60</code>, 46 commits behind the reviewed <code>f06c6ea1f8</code>, with a different ABI hash according to <code>../iroha/status.md</code> (5.3)</td>
+<td>State the pin as &quot;the release the target network reports&quot;, today <code>a34b1e7a60</code> for Taira, rather than the newest reviewed commit. Add four values to the pinned identity compared at startup: <code>/status.build.git_commit_sha</code> or the wire schema hash, the ABI hash, <code>data_model_version</code> and the signed-transaction schema hash.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>4.2, Taira column</td>
+<td>Confirmed, with one refinement (rows 1, 2 and 4 of section 3)</td>
+<td>Record the observed values and the date: prefix 369; network id <code>hash:4978D0BD…6D91#6774</code>; XOR is <code>6TEAJqbb8oEPmLncoNiMRbLEK6tw</code>, <code>xor#universal</code>, scale 9; faucet 25,000 XOR per claim. Change &quot;addresses start <code>test</code>&quot; to &quot;addresses start <code>testu</code> and contain katakana&quot;. Every address seen starts <code>testuﾛ1</code>; most of the katakana is half-width, with full-width <code>ヰ</code> and <code>ヱ</code> in some.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>4.3, 4.10, 6</td>
+<td>I105 addresses are not ASCII</td>
+<td>State the encoding rules: UTF-8 percent-encoding in URL paths, where the 52-character faucet address is 82 bytes and becomes 172 characters; the <code>0x…</code> hex address or an ASCII alias, not I105, in canonical-request headers, as the node's own tool schema says; and count bytes, not characters, wherever an address goes into a QR code, NFC record or link.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>4.3, 4.5</td>
+<td>Label patterns in the live policies (5.2)</td>
+<td>Define the handle grammar as a subset of the account-alias pattern: lowercase <code>a</code> to <code>z</code>, digits, <code>_</code>, <code>-</code>, <code>.</code>; whole literal 3 to 255 characters. Say plainly that a handle cannot contain capitals, kana or kanji, and that the display name carries those.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>4.5</td>
+<td><code>universal</code> confirmed; the <code>yuna</code> names are unregistered on Taira (rows 5 of section 3)</td>
+<td>Replace &quot;on Taira that data space's alias is <code>universal</code>&quot; with the confirmed facts: <code>universal</code>, data space id 0, public. Give the full literals <code>yuna.universal</code> and <code>handle@yuna.universal</code>. Record that <code>yuna.universal</code>, the data-space alias <code>yuna</code> and <code>yuna@universal</code> were unregistered on Taira on 2026-11-15. The last two bear on decision D1.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>4.5, 11</td>
+<td>Prices on Taira (5.2)</td>
+<td>Replace &quot;unverified&quot; for Taira with the policy: 0.5 XOR per name per year for domain and alias, terms of 1 to 5 years, 30 days of grace and 60 of redemption, paid in XOR, policy version 1. Add the consequence for the cost model: 500,000 XOR a year at one million members at Taira's price. Keep Minamoto unverified.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>4.4, &quot;Sponsored onboarding&quot;</td>
+<td>Mounted and apparently configured on Taira; tokens are scoped (5.5)</td>
+<td>Add that the onboarding token is scoped to one domain or one data space, so YUNA needs one scoped to <code>yuna.universal</code>, and that readiness can only be read with it.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>4.6</td>
+<td>Fee schedule and live sponsor use on Taira (5.5)</td>
+<td>Add the observed root fees, 0.001 XOR per instruction and 0.00005 XOR per gas unit, as the basis for sizing sponsor budgets on Taira, and note that sponsor programs are already in use there.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>4.8, 9.3</td>
+<td>Anonymous query budget; replay confirmed absent (5.5)</td>
+<td>In 9.3, state that reconciliation uses exact lookups (transaction by hash, account by id), not filtered scans of history, and treats <code>429</code> with <code>retry_after_seconds</code> as a normal answer. In 4.8, the &quot;no replay&quot; claim can cite the node's OpenAPI document.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Appendix A</td>
+<td>This file exists</td>
+<td>Add a row for the live survey pointing to <code>docs/survey/network-survey-2026-11-15.md</code> and its evidence folder <code>docs/survey/network-survey-2026-11-15/</code>, and note the date of the next repeat.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="appendix-a-raw-responses">Appendix A. Raw responses<a class="h-anchor" href="#appendix-a-raw-responses" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Each entry is the response exactly as received, cut to a bounded length. Everything inside a fence is data returned by the network, not text written for this report. The SHA-256 is of the complete body; the complete bodies are in <code>network-survey-2026-11-15/captures/</code>, next to this file (see section 2).</p>
+<h3 id="a1-taira">A.1 Taira<a class="h-anchor" href="#a1-taira" aria-hidden="true" tabindex="-1">#</a></h3>
+<h4 id="t001--get-status">T001 · GET <code>/status</code><a class="h-anchor" href="#t001--get-status" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:43:21.629Z · HTTP 200 · 42898 bytes · SHA-256 <code>37ba0dbcf0aedafc0889e2ecef7012ff7896e7eeee552e2dd1af8f3a2d2df986</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{
+  &quot;build&quot;: {
+    &quot;version&quot;: &quot;2.0.0-rc.2.0&quot;,
+    &quot;git_commit_sha&quot;: &quot;a34b1e7a60554da271927e9f5ae16ef2e283e151&quot;,
+    &quot;dpn_validator_release_commit&quot;: &quot;unknown&quot;,
+    &quot;cargo_features&quot;: &quot;daemon,dag-recovery-verify,default,expensive-telemetry,gost,schema-endpoint,sm,telemetry&quot;,
+    &quot;target_triple&quot;: &quot;x86_64-unknown-linux-gnu&quot;,
+    &quot;wire_schema_hash&quot;: &quot;072924c3239057c3d6134405483512c98cf4e63cca5f6a109b45bf7578b82e8f&quot;
+  },
+  &quot;observed_at_ms&quot;: 1794768202191,
+  &quot;peers&quot;: 3,
+  &quot;blocks&quot;: 16055,
+  &quot;blocks_non_empty&quot;: 16055,
+  &quot;commit_time_ms&quot;: 1290,
+  &quot;txs_approved&quot;: 17433,
+  &quot;txs_rejected&quot;: 95,
+  &quot;last_rejection_at_ms&quot;: 1794742611151,
+  &quot;txs_rejected_recent_5m&quot;: 0,
+  &quot;uptime&quot;: {
+    &quot;secs&quot;: 2103193,
+    &quot;nanos&quot;: 376000000
+  },
+  &quot;view_changes&quot;: 23,
+  &quot;queue_size&quot;: 0,
+  &quot;queue_queued&quot;: 0,
+  &quot;queue_inflight&quot;: 0,
+  &quot;last_block_committed_at_ms&quot;: 1794767601151,
+  &quot;last_non_empty_block_committed_at_ms&quot;: 1794767601151,
+  &quot;time_since_last_block_ms&quot;: 601040,
+  &quot;time_since_last_non_empty_block_ms&quot;: 601040,
+  &quot;crypto&quot;: {
+    &quot;sm_helpers_available&quot;: true,
+    &quot;sm_openssl_preview_enabled&quot;: false,
+    &quot;trace&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;max_batch&quot;: 16,
+      &quot;worker_threads&quot;: 3,
+      &quot;queue_cap&quot;: 128
+    }
+  },
+  &quot;stack&quot;: {
+    &quot;requested_scheduler_bytes&quot;: 33554432,
+    &quot;requested_prover_bytes&quot;: 33554432,
+    &quot;requested_guest_bytes&quot;: 4194304,
+    &quot;scheduler_bytes&quot;: 33554432,
+    &quot;prover_bytes&quot;: 3355
+</code></pre>
+<p><em>Copy cut at 1400 characters of 41698.</em></p>
+<h4 id="t002--get-health">T002 · GET <code>/health</code><a class="h-anchor" href="#t002--get-health" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:43:23.058Z · HTTP 200 · 7 bytes · SHA-256 <code>7f1e323b6272c6209a590fe8684bc64142a226cc9f73783bc027befede0ea0ee</code></li>
+<li>Response headers kept: <code>content-type: text/plain; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">Healthy
+</code></pre>
+<h4 id="t003--get-v1sumeragistatus">T003 · GET <code>/v1/sumeragi/status</code><a class="h-anchor" href="#t003--get-v1sumeragistatus" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:43:24.027Z · HTTP 401 · 122 bytes · SHA-256 <code>8c42db244e3542037fffa4ea46c04389dbd3d8b2f83634494578b905367282eb</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code>; <code>www-authenticate: IrohaOperatorSignature realm=&quot;torii&quot;</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;code&quot;:&quot;operator_signature_missing&quot;,&quot;message&quot;:&quot;missing required operator signature header `x-iroha-operator-public-key`&quot;}
+</code></pre>
+<h4 id="t004--get-v1survey-control-route-not-found">T004 · GET <code>/v1/survey-control-route-not-found</code><a class="h-anchor" href="#t004--get-v1survey-control-route-not-found" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:43:24.971Z · HTTP 404 · 74 bytes · SHA-256 <code>355bc6609afa136b901837a88f66c52ff90724fcd488f22e6066a37103fee14e</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;code&quot;:&quot;route_not_found&quot;,&quot;message&quot;:&quot;The requested route does not exist.&quot;}
+</code></pre>
+<h4 id="t005--get-v1mcp">T005 · GET <code>/v1/mcp</code><a class="h-anchor" href="#t005--get-v1mcp" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:43:25.855Z · HTTP 405 · 98 bytes · SHA-256 <code>b01525c15663cb49c78467a1e6eb3e021e212d198b0d5e1f5d99622f506a0cf0</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code>; <code>allow: POST</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;code&quot;:&quot;method_not_allowed&quot;,&quot;message&quot;:&quot;The requested HTTP method is not allowed for this route.&quot;}
+</code></pre>
+<h4 id="t006--post-v1mcp--json-rpc-serverdiscover">T006 · POST <code>/v1/mcp</code> · JSON-RPC server/discover<a class="h-anchor" href="#t006--post-v1mcp--json-rpc-serverdiscover" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:43:26.813Z · HTTP 200 · 795 bytes · SHA-256 <code>b9eb2fa97315146b92c7663186dd4587fb3abcd22389141caa65b84187418646</code></li>
+<li>Request body: <code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:6,&quot;method&quot;:&quot;server/discover&quot;,&quot;params&quot;:{&quot;_meta&quot;:{&quot;io.modelcontextprotocol/protocolVersion&quot;:&quot;2026-07-28&quot;,&quot;io.modelcontextprotocol/clientCapabilities&quot;:{},&quot;io.modelcontextprotocol/clientInfo&quot;:{&quot;name&quot;:&quot;nexus-readonly-survey&quot;,&quot;version&quot;:&quot;1.0&quot;}}}}</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;id&quot;:6,&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;result&quot;:{&quot;_meta&quot;:{&quot;io.modelcontextprotocol/serverInfo&quot;:{&quot;name&quot;:&quot;iroha-torii-mcp&quot;,&quot;version&quot;:&quot;2.0.0-rc.2.0&quot;}},&quot;cacheScope&quot;:&quot;private&quot;,&quot;capabilities&quot;:{&quot;extensions&quot;:{&quot;org.hyperledger.iroha/tools&quot;:{&quot;callBatch&quot;:{&quot;maxDispatches&quot;:64,&quot;method&quot;:&quot;tools/call_batch&quot;},&quot;toolsetVersion&quot;:&quot;499fb8dc6af1f5c17f7f8561d29a17faf7cde0c32f47cde2fcdc0533feefbf2c&quot;}},&quot;resources&quot;:{&quot;listChanged&quot;:false},&quot;tools&quot;:{&quot;listChanged&quot;:false}},&quot;instructions&quot;:&quot;Prefer curated iroha.* capabilities and rediscover schemas before each workflow. Keep signing keys and authentication secrets outside MCP. Prepare and inspect unsigned operations, sign with an external wallet or deployment-owned signer, then submit only the signed envelope.&quot;,&quot;resultType&quot;:&quot;complete&quot;,&quot;supportedVersions&quot;:[&quot;2026-07-28&quot;],&quot;ttlMs&quot;:30000}}
+</code></pre>
+<h4 id="t007--get-v1accountscapabilities">T007 · GET <code>/v1/accounts/capabilities</code><a class="h-anchor" href="#t007--get-v1accountscapabilities" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:16.619Z · HTTP 200 · 186 bytes · SHA-256 <code>09b6a1de6377ffcc165ce394e34ae2ea08563302ceae0f19554857c42c7f36d3</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;schema_version&quot;:1,&quot;network_id&quot;:&quot;hash:4978D0BD15FC32B834672B27BBD8A03653B1DF060A1EEE7E9374D29AF3886D91#6774&quot;,&quot;network_prefix&quot;:369,&quot;allowed_signing&quot;:[&quot;ed25519&quot;,&quot;secp256k1&quot;,&quot;bls_normal&quot;]}
+</code></pre>
+<h4 id="t008--get-v1nodecapabilities">T008 · GET <code>/v1/node/capabilities</code><a class="h-anchor" href="#t008--get-v1nodecapabilities" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:17.798Z · HTTP 200 · 1670 bytes · SHA-256 <code>186cb4bbf91f293459d64d1ebd780355a99c286c4700bc0506999dd2f3688d1f</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;abi_version&quot;:1,&quot;data_model_version&quot;:4,&quot;signed_transaction_schema_hash_hex&quot;:&quot;7ab5ff9c572efb316deac478f19209c5&quot;,&quot;crypto&quot;:{&quot;sm&quot;:{&quot;enabled&quot;:true,&quot;default_hash&quot;:&quot;blake2b-256&quot;,&quot;allowed_signing&quot;:[&quot;ed25519&quot;,&quot;secp256k1&quot;,&quot;bls_normal&quot;],&quot;sm2_distid_default&quot;:&quot;1234567812345678&quot;,&quot;openssl_preview&quot;:false,&quot;acceleration&quot;:{&quot;scalar&quot;:true,&quot;neon_sm3&quot;:false,&quot;neon_sm4&quot;:false,&quot;policy&quot;:&quot;scalar-only&quot;}},&quot;curves&quot;:{&quot;registry_version&quot;:1,&quot;allowed_curve_ids&quot;:[1,4,3],&quot;allowed_curve_bitmap&quot;:[26]}},&quot;query&quot;:{&quot;aggregate&quot;:{&quot;v1&quot;:true,&quot;exact_results&quot;:true,&quot;supported_resources&quot;:[&quot;domains&quot;,&quot;accounts&quot;,&quot;asset_definitions&quot;,&quot;nfts&quot;,&quot;rwas&quot;,&quot;account_assets&quot;,&quot;asset_holders&quot;,&quot;repo_agreements&quot;,&quot;account_permissions&quot;,&quot;subscription_plans&quot;,&quot;subscriptions&quot;,&quot;uaid_manifests&quot;,&quot;bonds&quot;,&quot;bond_entitlements&quot;,&quot;roles&quot;,&quot;account_roles&quot;]},&quot;projection&quot;:{&quot;checkpoint_contract_v1&quot;:true,&quot;da_v1_enabled&quot;:false,&quot;shard_catalog_v1&quot;:true,&quot;archive_export_v1&quot;:true,&quot;archive_version&quot;:1,&quot;schema_version&quot;:1,&quot;blob_class_custom_id&quot;:1001,&quot;codec&quot;:&quot;application/x-iroha-query-shard+norito+zstd&quot;,&quot;rowset_codec&quot;:&quot;application/x-iroha-query-shard-rowset+norito&quot;,&quot;compression&quot;:&quot;zstd&quot;,&quot;default_partition_count&quot;:4096,&quot;metadata_keys&quot;:[&quot;query_projection.locator&quot;,&quot;query_projection.resource&quot;,&quot;query_projection.partition_id&quot;,&quot;query_projection.asset_definition_id&quot;,&quot;query_projection.indexed_height&quot;,&quot;query_projection.indexed_block_hash_hex&quot;,&quot;query_projection.row_count&quot;,&quot;query_projection.ro
+</code></pre>
+<p><em>Copy cut at 1400 characters of 1670.</em></p>
+<h4 id="t009--get-v1runtimeabihash">T009 · GET <code>/v1/runtime/abi/hash</code><a class="h-anchor" href="#t009--get-v1runtimeabihash" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:18.836Z · HTTP 200 · 97 bytes · SHA-256 <code>d64092fe4625a8158c867172a2821462b76ddc9c51b4d0b3511f1650e77e48ad</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;policy&quot;:&quot;V1&quot;,&quot;abi_hash_hex&quot;:&quot;7531b45dd9d79aabc3a0f64ab30a053af847dfe248078cff839ab2e14e3261a7&quot;}
+</code></pre>
+<h4 id="t010--get-v1runtimeabiactive">T010 · GET <code>/v1/runtime/abi/active</code><a class="h-anchor" href="#t010--get-v1runtimeabiactive" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:19.810Z · HTTP 401 · 109 bytes · SHA-256 <code>bee5fdd29b185f49924346fe0152b48b3d9e59885aead07aa992673253d31ae7</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code>; <code>www-authenticate: Signature</code>; <code>x-iroha-reject-code: canonical_authentication_required</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;code&quot;:&quot;canonical_authentication_required&quot;,&quot;message&quot;:&quot;canonical account request authentication is required&quot;}
+</code></pre>
+<h4 id="t011--get-v1runtimerelease">T011 · GET <code>/v1/runtime/release</code><a class="h-anchor" href="#t011--get-v1runtimerelease" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:20.777Z · HTTP 401 · 122 bytes · body identical to T003</li>
+</ul>
+<h4 id="t012--get-v1runtimeupgrades">T012 · GET <code>/v1/runtime/upgrades</code><a class="h-anchor" href="#t012--get-v1runtimeupgrades" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:21.715Z · HTTP 401 · 122 bytes · body identical to T003</li>
+</ul>
+<h4 id="t013--get-v1accountsfaucetpolicy">T013 · GET <code>/v1/accounts/faucet/policy</code><a class="h-anchor" href="#t013--get-v1accountsfaucetpolicy" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:22.717Z · HTTP 200 · 298 bytes · SHA-256 <code>217475d0fafe9ed541aad5e52c285e28240517fdc077abc51d42484ec28401b7</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;schema_version&quot;:1,&quot;network_id&quot;:&quot;hash:4978D0BD15FC32B834672B27BBD8A03653B1DF060A1EEE7E9374D29AF3886D91#6774&quot;,&quot;network_prefix&quot;:369,&quot;authority&quot;:&quot;testuﾛ1PpﾜｲﾇLikｦdMxLﾖ8QﾜXRbﾈTｴｷｵg9juｲCｴS9Cyﾎ3ﾐUXHFVF&quot;,&quot;asset_definition_id&quot;:&quot;6TEAJqbb8oEPmLncoNiMRbLEK6tw&quot;,&quot;amount&quot;:&quot;25000&quot;}
+</code></pre>
+<h4 id="t014--get-v1snspolicies4097">T014 · GET <code>/v1/sns/policies/4097</code><a class="h-anchor" href="#t014--get-v1snspolicies4097" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:23.608Z · HTTP 200 · 882 bytes · SHA-256 <code>1473eb55b2f9807270a211e32cb04d84f06dac0035ef6cd525c983daa640dedc</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;suffix_id&quot;:4097,&quot;suffix&quot;:&quot;account-alias&quot;,&quot;steward&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;,&quot;status&quot;:{&quot;status&quot;:&quot;Active&quot;,&quot;detail&quot;:null},&quot;min_term_years&quot;:1,&quot;max_term_years&quot;:5,&quot;grace_period_days&quot;:30,&quot;redemption_period_days&quot;:60,&quot;referral_cap_bps&quot;:0,&quot;reserved_labels&quot;:[],&quot;payment_asset_id&quot;:&quot;6TEAJqbb8oEPmLncoNiMRbLEK6tw&quot;,&quot;pricing&quot;:[{&quot;tier_id&quot;:0,&quot;label_regex&quot;:&quot;^[a-z0-9_@.-]{3,255}$&quot;,&quot;base_price&quot;:{&quot;asset_id&quot;:&quot;6TEAJqbb8oEPmLncoNiMRbLEK6tw&quot;,&quot;amount&quot;:&quot;0.5&quot;},&quot;auction_kind&quot;:{&quot;kind&quot;:&quot;VickreyCommitReveal&quot;,&quot;detail&quot;:null},&quot;dutch_floor&quot;:null,&quot;min_duration_years&quot;:1,&quot;max_duration_years&quot;:5}],&quot;fee_split&quot;:{&quot;treasury_bps&quot;:7000,&quot;steward_bps&quot;:3000,&quot;referral_max_bps&quot;:0,&quot;escrow_bps&quot;:0},&quot;fund_splitter_account&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;,&quot;policy_version&quot;:1,&quot;metadata&quot;:{}}
+</code></pre>
+<h4 id="t015--get-v1snspolicies4098">T015 · GET <code>/v1/sns/policies/4098</code><a class="h-anchor" href="#t015--get-v1snspolicies4098" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:24.490Z · HTTP 200 · 1094 bytes · SHA-256 <code>f44bb23fda51e119161a504cfe2afd11b5a8a0795524ad9bf8e99ffa0cda43b6</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;suffix_id&quot;:4098,&quot;suffix&quot;:&quot;domain&quot;,&quot;steward&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;,&quot;status&quot;:{&quot;status&quot;:&quot;Active&quot;,&quot;detail&quot;:null},&quot;min_term_years&quot;:1,&quot;max_term_years&quot;:5,&quot;grace_period_days&quot;:30,&quot;redemption_period_days&quot;:60,&quot;referral_cap_bps&quot;:0,&quot;reserved_labels&quot;:[{&quot;normalized_label&quot;:&quot;treasury&quot;,&quot;assigned_to&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;,&quot;release_at_ms&quot;:null,&quot;note&quot;:&quot;Protocol reserved domain label&quot;}],&quot;payment_asset_id&quot;:&quot;6TEAJqbb8oEPmLncoNiMRbLEK6tw&quot;,&quot;pricing&quot;:[{&quot;tier_id&quot;:0,&quot;label_regex&quot;:&quot;^[a-z0-9-]{1,63}\\.[a-z0-9-]{1,63}$&quot;,&quot;base_price&quot;:{&quot;asset_id&quot;:&quot;6TEAJqbb8oEPmLncoNiMRbLEK6tw&quot;,&quot;amount&quot;:&quot;0.5&quot;},&quot;auction_kind&quot;:{&quot;kind&quot;:&quot;VickreyCommitReveal&quot;,&quot;detail&quot;:null},&quot;dutch_floor&quot;:null,&quot;min_duration_years&quot;:1,&quot;max_duration_years&quot;:5}],&quot;fee_split&quot;:{&quot;treasury_bps&quot;:7000,&quot;steward_bps&quot;:3000,&quot;referral_max_bps&quot;:0,&quot;escrow_bps&quot;:0},&quot;fund_splitter_account&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;,&quot;policy_version&quot;:1,&quot;metadata&quot;:{}}
+</code></pre>
+<h4 id="t016--get-v1snspolicies4099">T016 · GET <code>/v1/sns/policies/4099</code><a class="h-anchor" href="#t016--get-v1snspolicies4099" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:25.399Z · HTTP 200 · 1083 bytes · SHA-256 <code>4fec5d98133c4e052f132f4f26538fecf375e1f92cfaf1a8dbe9eca265b27b12</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;suffix_id&quot;:4099,&quot;suffix&quot;:&quot;dataspace&quot;,&quot;steward&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;,&quot;status&quot;:{&quot;status&quot;:&quot;Active&quot;,&quot;detail&quot;:null},&quot;min_term_years&quot;:1,&quot;max_term_years&quot;:5,&quot;grace_period_days&quot;:30,&quot;redemption_period_days&quot;:60,&quot;referral_cap_bps&quot;:0,&quot;reserved_labels&quot;:[{&quot;normalized_label&quot;:&quot;universal&quot;,&quot;assigned_to&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;,&quot;release_at_ms&quot;:null,&quot;note&quot;:&quot;Protocol reserved dataspace alias&quot;}],&quot;payment_asset_id&quot;:&quot;6TEAJqbb8oEPmLncoNiMRbLEK6tw&quot;,&quot;pricing&quot;:[{&quot;tier_id&quot;:0,&quot;label_regex&quot;:&quot;^[a-z0-9-]{1,63}$&quot;,&quot;base_price&quot;:{&quot;asset_id&quot;:&quot;6TEAJqbb8oEPmLncoNiMRbLEK6tw&quot;,&quot;amount&quot;:&quot;0.5&quot;},&quot;auction_kind&quot;:{&quot;kind&quot;:&quot;VickreyCommitReveal&quot;,&quot;detail&quot;:null},&quot;dutch_floor&quot;:null,&quot;min_duration_years&quot;:1,&quot;max_duration_years&quot;:5}],&quot;fee_split&quot;:{&quot;treasury_bps&quot;:7000,&quot;steward_bps&quot;:3000,&quot;referral_max_bps&quot;:0,&quot;escrow_bps&quot;:0},&quot;fund_splitter_account&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;,&quot;policy_version&quot;:1,&quot;metadata&quot;:{}}
+</code></pre>
+<h4 id="t017--get-v1accountsnot-an-accountsigning-key">T017 · GET <code>/v1/accounts/not-an-account/signing-key</code><a class="h-anchor" href="#t017--get-v1accountsnot-an-accountsigning-key" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:26.316Z · HTTP 400 · 127 bytes · SHA-256 <code>b6a903197985479fc6539c0650bed915c508a0440093a2448a11029eab3571e0</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;code&quot;:&quot;query_validation_failed&quot;,&quot;message&quot;:&quot;invalid account_id `not-an-account`: AccountId must use a canonical I105 literal&quot;}
+</code></pre>
+<h4 id="t018--get-v1accountsonboardplan">T018 · GET <code>/v1/accounts/onboard/plan</code><a class="h-anchor" href="#t018--get-v1accountsonboardplan" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:27.185Z · HTTP 405 · 98 bytes · body identical to T005</li>
+<li>Response headers kept: <code>allow: POST</code></li>
+</ul>
+<h4 id="t019--get-v1accountsonboardingreadiness">T019 · GET <code>/v1/accounts/onboarding/readiness</code><a class="h-anchor" href="#t019--get-v1accountsonboardingreadiness" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:28.075Z · HTTP 401 · 95 bytes · SHA-256 <code>2b59a503d9e8273643b71ad0a0883b9e981e76f27c6ec990b2df20e0ae39f6bc</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code>; <code>www-authenticate: IrohaOnboardingToken</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;code&quot;:&quot;onboarding_auth_required&quot;,&quot;message&quot;:&quot;A valid dedicated onboarding token is required.&quot;}
+</code></pre>
+<h4 id="t020--get-v1aliasessetupplan">T020 · GET <code>/v1/aliases/setup/plan</code><a class="h-anchor" href="#t020--get-v1aliasessetupplan" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:29.028Z · HTTP 405 · 98 bytes · body identical to T005</li>
+<li>Response headers kept: <code>allow: POST</code></li>
+</ul>
+<h4 id="t021--get-v1feesquote">T021 · GET <code>/v1/fees/quote</code><a class="h-anchor" href="#t021--get-v1feesquote" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:29.923Z · HTTP 405 · 98 bytes · body identical to T005</li>
+<li>Response headers kept: <code>allow: POST</code></li>
+</ul>
+<h4 id="t022--get-v1eventssse">T022 · GET <code>/v1/events/sse</code><a class="h-anchor" href="#t022--get-v1eventssse" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:30.885Z · HTTP 200 · 0 bytes · SHA-256 <code>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></li>
+<li>Response headers kept: <code>content-type: text/event-stream</code></li>
+<li>Stream: closed by <code>client_timeout</code> after 6001 ms</li>
+<li>Body: empty</li>
+</ul>
+<h4 id="t023--get-v1connectsession">T023 · GET <code>/v1/connect/session</code><a class="h-anchor" href="#t023--get-v1connectsession" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:37.290Z · HTTP 405 · 98 bytes · body identical to T005</li>
+<li>Response headers kept: <code>allow: POST</code></li>
+</ul>
+<h4 id="t024--get-v1mcp">T024 · GET <code>/v1/mcp</code><a class="h-anchor" href="#t024--get-v1mcp" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:38.652Z · HTTP 405 · 98 bytes · body identical to T005</li>
+<li>Response headers kept: <code>allow: POST</code></li>
+</ul>
+<h4 id="t025--get-openapijson">T025 · GET <code>/openapi.json</code><a class="h-anchor" href="#t025--get-openapijson" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:46:39.540Z · HTTP 200 · 4418471 bytes · SHA-256 <code>c9767eac6c30cd861d33208e5f4a5f0d6320f877b99f233ae9e7932312e9487f</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{
+  &quot;components&quot;: {
+    &quot;headers&quot;: {
+      &quot;IsoOutboundSignatureDomainV2&quot;: {
+        &quot;description&quot;: &quot;Domain separator used for the detached signature over the exact ISO XML response body.&quot;,
+        &quot;required&quot;: true,
+        &quot;schema&quot;: {
+          &quot;const&quot;: &quot;iroha.iso20022.outbound.v2&quot;,
+          &quot;type&quot;: &quot;string&quot;
+        
+</code></pre>
+<p><em>Copy cut at 320 characters of 4418427.</em></p>
+<h4 id="t026--get-v1accountstestuﾛ1ppﾜｲﾇlikｦdmxlﾖ8qﾜxrbﾈtｴｷｵg9juｲcｴs9cyﾎ3ﾐuxhfvf">T026 · GET <code>/v1/accounts/testuﾛ1PpﾜｲﾇLikｦdMxLﾖ8QﾜXRbﾈTｴｷｵg9juｲCｴS9Cyﾎ3ﾐUXHFVF</code><a class="h-anchor" href="#t026--get-v1accountstestuﾛ1ppﾜｲﾇlikｦdmxlﾖ8qﾜxrbﾈtｴｷｵg9juｲcｴs9cyﾎ3ﾐuxhfvf" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:11.766Z · HTTP 200 · 99 bytes · SHA-256 <code>709665ec4a8a85d7a1e7c6165427df5a9e67606ba00c33de87d6a4ea738a0986</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code>; <code>x-iroha-routed-by: local</code>; <code>x-iroha-fanout-routes-attempted: 2</code>; <code>x-iroha-fanout-routes-succeeded: 2</code>; <code>x-iroha-fanout-routes-failed: 0</code>; <code>x-iroha-fanout-routes-denied: 0</code>; <code>x-iroha-fanout-routes-unavailable: 0</code>; <code>x-iroha-fanout-routes-not-found: 0</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;account_id&quot;:&quot;testuﾛ1PpﾜｲﾇLikｦdMxLﾖ8QﾜXRbﾈTｴｷｵg9juｲCｴS9Cyﾎ3ﾐUXHFVF&quot;}
+</code></pre>
+<h4 id="t027--get-v1accountstestuﾛ1ppﾜｲﾇlikｦdmxlﾖ8qﾜxrbﾈtｴｷｵg9juｲcｴs9cyﾎ3ﾐuxhfvfsigning-key">T027 · GET <code>/v1/accounts/testuﾛ1PpﾜｲﾇLikｦdMxLﾖ8QﾜXRbﾈTｴｷｵg9juｲCｴS9Cyﾎ3ﾐUXHFVF/signing-key</code><a class="h-anchor" href="#t027--get-v1accountstestuﾛ1ppﾜｲﾇlikｦdmxlﾖ8qﾜxrbﾈtｴｷｵg9juｲcｴs9cyﾎ3ﾐuxhfvfsigning-key" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:12.765Z · HTTP 404 · 100 bytes · SHA-256 <code>0144b0bf07ec2d73fb677cf4c7c932a60fcf1a5d9d0656a0afc33f7dffbc5f0d</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code>; <code>x-iroha-reject-code: account_signing_key_not_found</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;code&quot;:&quot;account_signing_key_not_found&quot;,&quot;message&quot;:&quot;the account has no active off-chain signing key&quot;}
+</code></pre>
+<h4 id="t028--get-v1accountstestuﾛ1ptsﾂﾏﾍpﾓjｷｾﾀrﾊ9avｻﾛcｳl6kﾆﾊｺpﾛ5msﾃcｻﾎﾎﾂﾉubw4wx">T028 · GET <code>/v1/accounts/testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX</code><a class="h-anchor" href="#t028--get-v1accountstestuﾛ1ptsﾂﾏﾍpﾓjｷｾﾀrﾊ9avｻﾛcｳl6kﾆﾊｺpﾛ5msﾃcｻﾎﾎﾂﾉubw4wx" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:13.816Z · HTTP 200 · 113 bytes · SHA-256 <code>9102b49b8a7084d5d4df7776746b8f3c73cd750e891bf84cfc110ee31ccaf791</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code>; <code>x-iroha-routed-by: local</code>; <code>x-iroha-fanout-routes-attempted: 2</code>; <code>x-iroha-fanout-routes-succeeded: 2</code>; <code>x-iroha-fanout-routes-failed: 0</code>; <code>x-iroha-fanout-routes-denied: 0</code>; <code>x-iroha-fanout-routes-unavailable: 0</code>; <code>x-iroha-fanout-routes-not-found: 0</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;account_id&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;}
+</code></pre>
+<h4 id="t029--get-v1accountstestuﾛ1ptsﾂﾏﾍpﾓjｷｾﾀrﾊ9avｻﾛcｳl6kﾆﾊｺpﾛ5msﾃcｻﾎﾎﾂﾉubw4wxsigning-key">T029 · GET <code>/v1/accounts/testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX/signing-key</code><a class="h-anchor" href="#t029--get-v1accountstestuﾛ1ptsﾂﾏﾍpﾓjｷｾﾀrﾊ9avｻﾛcｳl6kﾆﾊｺpﾛ5msﾃcｻﾎﾎﾂﾉubw4wxsigning-key" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:14.988Z · HTTP 404 · 100 bytes · body identical to T027</li>
+</ul>
+<h4 id="t030--get-v1accountstestuﾛ1ppﾜｲﾇlikｦdmxlﾖ8qﾜxrbﾈtｴｷｵg9juｲcｴs9cyﾎ3ﾐuxhfvfsurvey-control">T030 · GET <code>/v1/accounts/testuﾛ1PpﾜｲﾇLikｦdMxLﾖ8QﾜXRbﾈTｴｷｵg9juｲCｴS9Cyﾎ3ﾐUXHFVF/survey-control</code><a class="h-anchor" href="#t030--get-v1accountstestuﾛ1ppﾜｲﾇlikｦdmxlﾖ8qﾜxrbﾈtｴｷｵg9juｲcｴs9cyﾎ3ﾐuxhfvfsurvey-control" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:15.943Z · HTTP 404 · 74 bytes · body identical to T004</li>
+</ul>
+<h4 id="t031--get-v1snsnamesdataspaceuniversal">T031 · GET <code>/v1/sns/names/dataspace/universal</code><a class="h-anchor" href="#t031--get-v1snsnamesdataspaceuniversal" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:16.956Z · HTTP 200 · 738 bytes · SHA-256 <code>f2a8d0047231dd4e5fd80211a402ba7dc603936a5705dc53470488c9a3332f30</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;selector&quot;:{&quot;version&quot;:1,&quot;suffix_id&quot;:4099,&quot;label&quot;:&quot;universal&quot;},&quot;name_hash&quot;:&quot;A41E7A6D33E3267B476663BA2F25B43CD2D1BE5CF02816218ED38151710A029E&quot;,&quot;owner&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;,&quot;ownership_generation&quot;:1,&quot;controllers&quot;:[{&quot;controller_type&quot;:{&quot;kind&quot;:&quot;Account&quot;,&quot;detail&quot;:null},&quot;account_address&quot;:&quot;0x02000120a2c21c82180812c164b94878deaad0af678891cacc1ec8902f514ab39d6c27a5&quot;,&quot;resolver_template_id&quot;:null,&quot;payload&quot;:{}}],&quot;status&quot;:{&quot;status&quot;:&quot;Active&quot;,&quot;detail&quot;:null},&quot;pricing_class&quot;:0,&quot;registered_at_ms&quot;:0,&quot;expires_at_ms&quot;:18446744073709551615,&quot;grace_expires_at_ms&quot;:18446744073709551615,&quot;redemption_expires_at_ms&quot;:18446744073709551615,&quot;metadata&quot;:{&quot;sns.dataspace_id&quot;:0},&quot;auction&quot;:null}
+</code></pre>
+<h4 id="t032--get-v1snsnamesdomainyunauniversal">T032 · GET <code>/v1/sns/names/domain/yuna.universal</code><a class="h-anchor" href="#t032--get-v1snsnamesdomainyunauniversal" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:17.923Z · HTTP 404 · 181 bytes · SHA-256 <code>cac3e10eba2e94ecdc3dc50d822dbf28b7ce07f088e445521a4a45c3aaee280d</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;code&quot;:&quot;sns_registration_not_found&quot;,&quot;message&quot;:&quot;The requested SNS registration does not exist.&quot;,&quot;details&quot;:{&quot;sns_registration_not_found&quot;:{&quot;suffix_id&quot;:4098,&quot;label&quot;:&quot;yuna.universal&quot;}}}
+</code></pre>
+<h4 id="t033--get-v1snsnamesdataspaceyuna">T033 · GET <code>/v1/sns/names/dataspace/yuna</code><a class="h-anchor" href="#t033--get-v1snsnamesdataspaceyuna" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:18.938Z · HTTP 404 · 171 bytes · SHA-256 <code>1b87b900d72567200d982d55c273ea968584214a49f76f86e8ef344012a40428</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;code&quot;:&quot;sns_registration_not_found&quot;,&quot;message&quot;:&quot;The requested SNS registration does not exist.&quot;,&quot;details&quot;:{&quot;sns_registration_not_found&quot;:{&quot;suffix_id&quot;:4099,&quot;label&quot;:&quot;yuna&quot;}}}
+</code></pre>
+<h4 id="t034--get-v1snsnamesaccount-aliasyunauniversal">T034 · GET <code>/v1/sns/names/account-alias/yuna@universal</code><a class="h-anchor" href="#t034--get-v1snsnamesaccount-aliasyunauniversal" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:19.899Z · HTTP 404 · 181 bytes · SHA-256 <code>cfc19dc499d661669030f0db963b798545a02ca36661dc6eec86d62cf4362627</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;code&quot;:&quot;sns_registration_not_found&quot;,&quot;message&quot;:&quot;The requested SNS registration does not exist.&quot;,&quot;details&quot;:{&quot;sns_registration_not_found&quot;:{&quot;suffix_id&quot;:4097,&quot;label&quot;:&quot;yuna@universal&quot;}}}
+</code></pre>
+<h4 id="t035--get-v1explorerdomainsyunauniversal">T035 · GET <code>/v1/explorer/domains/yuna.universal</code><a class="h-anchor" href="#t035--get-v1explorerdomainsyunauniversal" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:20.959Z · HTTP 404 · 87 bytes · SHA-256 <code>ea2049b7212496643787c888ad306dd2f1896a9be93c2446c59b43e713f7cab7</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;code&quot;:&quot;query_validation_failed&quot;,&quot;message&quot;:&quot;Query not found in the live query store.&quot;}
+</code></pre>
+<h4 id="t036--get-v1domainslimit100include_totaltrue">T036 · GET <code>/v1/domains?limit=100&amp;include_total=true</code><a class="h-anchor" href="#t036--get-v1domainslimit100include_totaltrue" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:21.912Z · HTTP 200 · 2499 bytes · SHA-256 <code>fd516f4df4a04bf303a7b9fdd2a72f3f966c922b360f2c1378c5defaa6f77154</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code>; <code>x-iroha-route-lane-id: 0</code>; <code>x-iroha-route-dataspace-id: 0</code>; <code>x-iroha-routed-by: local</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;items&quot;:[{&quot;id&quot;:&quot;app.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;},{&quot;id&quot;:&quot;boi.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;},{&quot;id&quot;:&quot;discount.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;},{&quot;id&quot;:&quot;fibi.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;},{&quot;id&quot;:&quot;genesis.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;owned_by&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;},{&quot;id&quot;:&quot;hapoalim.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;},{&quot;id&quot;:&quot;ivm.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;owned_by&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;},{&quot;id&quot;:&quot;jerusalem.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;},{&quot;id&quot;:&quot;leumi.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;},{&quot;id&quot;:&quot;mibank.bpng&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;owned_by&quot;:&quot;testuﾛ1NhJA8BiﾅfUhｱｵq65ﾍKﾓGUwGｾﾚﾈﾘhr4ﾁaﾄHzﾅ9ﾕ2CBUK49&quot;},{&quot;id&quot;:&quot;mizrahi.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;},{&quot;id&quot;:&quot;nexus.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;owned_by&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5m
+</code></pre>
+<p><em>Copy cut at 1400 characters of 1925.</em></p>
+<h4 id="t037--get-v1explorerdomainslimit100">T037 · GET <code>/v1/explorer/domains?limit=100</code><a class="h-anchor" href="#t037--get-v1explorerdomainslimit100" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:22.808Z · HTTP 200 · 3027 bytes · SHA-256 <code>656c77f4b37037f16eba5ac956372496121804051b1df3e1669f21e918a92286</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;items&quot;:[{&quot;accounts&quot;:3216,&quot;assets&quot;:2164,&quot;id&quot;:&quot;app.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;nfts&quot;:0,&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;},{&quot;accounts&quot;:23,&quot;assets&quot;:7,&quot;id&quot;:&quot;boi.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;nfts&quot;:0,&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;},{&quot;accounts&quot;:18,&quot;assets&quot;:0,&quot;id&quot;:&quot;discount.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;nfts&quot;:0,&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;},{&quot;accounts&quot;:9,&quot;assets&quot;:0,&quot;id&quot;:&quot;fibi.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;nfts&quot;:0,&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;},{&quot;accounts&quot;:0,&quot;assets&quot;:0,&quot;id&quot;:&quot;genesis.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;nfts&quot;:0,&quot;owned_by&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;},{&quot;accounts&quot;:9,&quot;assets&quot;:0,&quot;id&quot;:&quot;hapoalim.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;nfts&quot;:0,&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;},{&quot;accounts&quot;:0,&quot;assets&quot;:0,&quot;id&quot;:&quot;ivm.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;nfts&quot;:0,&quot;owned_by&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;},{&quot;accounts&quot;:9,&quot;assets&quot;:0,&quot;id&quot;:&quot;jerusalem.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;nfts&quot;:0,&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;},{&quot;accounts&quot;:9,&quot;assets&quot;:0,&quot;id&quot;:&quot;leumi.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;nfts&quot;:0,&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;},{&quot;accounts&quot;:385,&quot;assets&quot;:0,
+</code></pre>
+<p><em>Copy cut at 1400 characters of 2453.</em></p>
+<h4 id="t038--get-v1parameters">T038 · GET <code>/v1/parameters</code><a class="h-anchor" href="#t038--get-v1parameters" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:23.703Z · HTTP 200 · 12949 bytes · SHA-256 <code>5c0c50226dc13339da29fd9a5b075ad73760d43705ee082a445efd0c59a7a3b9</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;sumeragi&quot;:{&quot;block_cadence_ms&quot;:1000,&quot;max_clock_drift_ms&quot;:1000,&quot;due_work_max_lag_ms&quot;:60000,&quot;key_activation_lead_blocks&quot;:1,&quot;key_overlap_grace_blocks&quot;:8,&quot;key_expiry_grace_blocks&quot;:0,&quot;key_allowed_algorithms&quot;:[&quot;bls_normal&quot;],&quot;payload_retry_interval_ms&quot;:5000,&quot;exec_budget_ms&quot;:4000,&quot;apply_budget_ms&quot;:1000,&quot;max_block_bytes&quot;:16777216,&quot;epoch_length_blocks&quot;:3600,&quot;demotion_window&quot;:128},&quot;block&quot;:{&quot;max_transactions&quot;:10000,&quot;max_time_trigger_invocations&quot;:512,&quot;execution_output&quot;:{&quot;max_outputs&quot;:65536,&quot;max_output_bytes&quot;:1048576,&quot;max_total_output_bytes&quot;:67108864,&quot;max_executed_wire_bytes&quot;:268435456,&quot;max_pipeline_triggers&quot;:256,&quot;max_time_triggers&quot;:4096,&quot;max_time_invocations&quot;:512},&quot;fastpq_source&quot;:{&quot;intrinsic&quot;:{&quot;max_exec
+</code></pre>
+<p><em>Copy cut at 700 characters of 12731.</em></p>
+<h4 id="t039--get-v1nexuslifecycle">T039 · GET <code>/v1/nexus/lifecycle</code><a class="h-anchor" href="#t039--get-v1nexuslifecycle" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:24.741Z · HTTP 200 · 4065 bytes · SHA-256 <code>a12ec1398560311fd49e5c4c17de712aa816d12c2edc6eed96d3db02bed60a39</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;version&quot;:1,&quot;lane_count&quot;:8,&quot;lanes&quot;:[{&quot;id&quot;:0,&quot;shard_id&quot;:null,&quot;dataspace_id&quot;:0,&quot;alias&quot;:&quot;core&quot;,&quot;description&quot;:&quot;Primary execution lane&quot;,&quot;visibility&quot;:&quot;public&quot;,&quot;lane_type&quot;:null,&quot;governance&quot;:null,&quot;settlement&quot;:null,&quot;storage&quot;:&quot;full_replica&quot;,&quot;proof_scheme&quot;:&quot;merkle_sha256&quot;,&quot;manifest_policy&quot;:&quot;strict&quot;,&quot;confidential_compute&quot;:null,&quot;scheduler&quot;:null,&quot;settlement_buffer&quot;:null,&quot;metadata&quot;:{}},{&quot;id&quot;:1,&quot;shard_id&quot;:null,&quot;dataspace_id&quot;:0,&quot;alias&quot;:&quot;governance&quot;,&quot;description&quot;:&quot;Governance &amp; parliament traffic&quot;,&quot;visibility&quot;:&quot;public&quot;,&quot;lane_type&quot;:null,&quot;governance&quot;:null,&quot;settlement&quot;:null,&quot;storage&quot;:&quot;full_replica&quot;,&quot;proof_scheme&quot;:&quot;merkle_sha256&quot;,&quot;manifest_policy&quot;:&quot;strict&quot;,&quot;confidential_compute&quot;:null,&quot;scheduler&quot;:null,&quot;settlement_
+</code></pre>
+<p><em>Copy cut at 700 characters of 4065.</em></p>
+<h4 id="t040--post-v1mcp--json-rpc-toolslist">T040 · POST <code>/v1/mcp</code> · JSON-RPC tools/list<a class="h-anchor" href="#t040--post-v1mcp--json-rpc-toolslist" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:25.634Z · HTTP 200 · 625835 bytes · SHA-256 <code>02b87fb4fea19bc2d67b08cb2426106c999f2bd84dbd5c916a263911a595c686</code></li>
+<li>Request body: <code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:40,&quot;method&quot;:&quot;tools/list&quot;,&quot;params&quot;:{&quot;_meta&quot;:{&quot;io.modelcontextprotocol/protocolVersion&quot;:&quot;2026-07-28&quot;,&quot;io.modelcontextprotocol/clientCapabilities&quot;:{},&quot;io.modelcontextprotocol/clientInfo&quot;:{&quot;name&quot;:&quot;nexus-readonly-survey&quot;,&quot;version&quot;:&quot;1.0&quot;}}}}</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;id&quot;:40,&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;result&quot;:{&quot;_meta&quot;:{&quot;io.modelcontextprotocol/serverInfo&quot;:{&quot;name&quot;:&quot;iroha-torii-mcp&quot;,&quot;version&quot;:&quot;2.0.0-rc.2.0&quot;},&quot;iroha&quot;:{&quot;listChanged&quot;:false,&quot;toolsetVersion&quot;:&quot;499fb8dc6af1f5c17f7f8561d29a17faf7cde0c32f47cde2fcdc0533feefbf2c&quot;}},&quot;cacheScope&quot;:&quot;private&quot;,&quot;resultType&quot;:&quot;complete&quot;,&quot;tools&quot;:[{&quot;_meta&quot;:{&quot;iroha/routeAuth&quot;:{&quot;admission&quot;:&quot;dataspace_visible&quot;,&quot;authentication&quot;:&quot;optional_canonical_account_signature&quot;
+</code></pre>
+<p><em>Copy cut at 420 characters of 625633.</em></p>
+<h4 id="t041--post-v1mcp--json-rpc-resourceslist">T041 · POST <code>/v1/mcp</code> · JSON-RPC resources/list<a class="h-anchor" href="#t041--post-v1mcp--json-rpc-resourceslist" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:27.356Z · HTTP 200 · 1154 bytes · SHA-256 <code>02d17a512548367430a48f13ab206fee11819127bfde6bc5e715eac36c5fef2c</code></li>
+<li>Request body: <code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:41,&quot;method&quot;:&quot;resources/list&quot;,&quot;params&quot;:{&quot;_meta&quot;:{&quot;io.modelcontextprotocol/protocolVersion&quot;:&quot;2026-07-28&quot;,&quot;io.modelcontextprotocol/clientCapabilities&quot;:{},&quot;io.modelcontextprotocol/clientInfo&quot;:{&quot;name&quot;:&quot;nexus-readonly-survey&quot;,&quot;version&quot;:&quot;1.0&quot;}}}}</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;id&quot;:41,&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;result&quot;:{&quot;_meta&quot;:{&quot;io.modelcontextprotocol/serverInfo&quot;:{&quot;name&quot;:&quot;iroha-torii-mcp&quot;,&quot;version&quot;:&quot;2.0.0-rc.2.0&quot;}},&quot;cacheScope&quot;:&quot;private&quot;,&quot;resources&quot;:[{&quot;description&quot;:&quot;Torii liveness reported by the canonical health route.&quot;,&quot;mimeType&quot;:&quot;application/json&quot;,&quot;name&quot;:&quot;iroha-node-health&quot;,&quot;title&quot;:&quot;Iroha node health&quot;,&quot;uri&quot;:&quot;iroha://node/health&quot;},{&quot;description&quot;:&quot;Torii API and build version information.&quot;,&quot;mimeType&quot;:&quot;application/json&quot;,&quot;name&quot;:&quot;iroha-node-api-version&quot;,&quot;title&quot;:&quot;Iroha node API version&quot;,&quot;uri&quot;:&quot;iroha://node/api-version&quot;},{&quot;description&quot;:&quot;The newest canonical ledger header visible to Torii.&quot;,&quot;mimeType&quot;:&quot;application/json&quot;,&quot;name&quot;:&quot;iroha-chain-head&quot;,&quot;title&quot;:&quot;Iroha chain head&quot;,&quot;uri&quot;:&quot;iroha://chain/head&quot;},{&quot;description&quot;:&quot;The effective on-chain application parameters.&quot;,&quot;mimeType&quot;:&quot;application/json&quot;,&quot;name&quot;:&quot;iroha-chain-parameters&quot;,&quot;title&quot;:&quot;Iroha chain parameters&quot;,&quot;uri&quot;:&quot;iroha://chain/parameters&quot;},{&quot;description&quot;:&quot;The hash of the runtime ABI accepted by this node.&quot;,&quot;mimeType&quot;:&quot;application/json&quot;,&quot;name&quot;:&quot;iroha-runtime-abi-hash&quot;,&quot;title&quot;:&quot;Iroha runtime ABI hash&quot;,&quot;uri&quot;:&quot;iroha://runtime/abi/hash&quot;}],&quot;resultType&quot;:&quot;complete&quot;,&quot;ttlMs&quot;:30000}}
+</code></pre>
+<h4 id="t042--post-v1mcp--json-rpc-toolscall-irohahealth">T042 · POST <code>/v1/mcp</code> · JSON-RPC tools/call <code>iroha.health</code><a class="h-anchor" href="#t042--post-v1mcp--json-rpc-toolscall-irohahealth" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:48:28.270Z · HTTP 200 · 490 bytes · SHA-256 <code>16f894a5313b97dec617fdc82b5cb04e8f62baa5c2f0ca9e6109936fad97c566</code></li>
+<li>Request body: <code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:42,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;iroha.health&quot;,&quot;arguments&quot;:{},&quot;_meta&quot;:{&quot;io.modelcontextprotocol/protocolVersion&quot;:&quot;2026-07-28&quot;,&quot;io.modelcontextprotocol/clientCapabilities&quot;:{},&quot;io.modelcontextprotocol/clientInfo&quot;:{&quot;name&quot;:&quot;nexus-readonly-survey&quot;,&quot;version&quot;:&quot;1.0&quot;}}}}</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;id&quot;:42,&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;result&quot;:{&quot;_meta&quot;:{&quot;io.modelcontextprotocol/serverInfo&quot;:{&quot;name&quot;:&quot;iroha-torii-mcp&quot;,&quot;version&quot;:&quot;2.0.0-rc.2.0&quot;}},&quot;content&quot;:[{&quot;text&quot;:&quot;http 200&quot;,&quot;type&quot;:&quot;text&quot;}],&quot;isError&quot;:false,&quot;resultType&quot;:&quot;complete&quot;,&quot;structuredContent&quot;:{&quot;body&quot;:&quot;Healthy&quot;,&quot;content_type&quot;:&quot;text/plain; charset=utf-8&quot;,&quot;headers&quot;:{&quot;content-length&quot;:&quot;7&quot;,&quot;content-type&quot;:&quot;text/plain; charset=utf-8&quot;,&quot;vary&quot;:&quot;Accept&quot;,&quot;x-request-id&quot;:&quot;a9fd26074887af6762b20c4426f422af545267013aace69aa696fb13d7a4109b&quot;},&quot;status&quot;:200}}}
+</code></pre>
+<h4 id="t043--get-v1explorerinstructionslimit2">T043 · GET <code>/v1/explorer/instructions?limit=2</code><a class="h-anchor" href="#t043--get-v1explorerinstructionslimit2" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:50:23.872Z · HTTP 200 · 2504 bytes · SHA-256 <code>f28a42c011186cfa4597d7150ecee9a27ab7f61c923fde0908f4a1d7d1112a06</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;items&quot;:[{&quot;authority&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;,&quot;block&quot;:16055,&quot;box&quot;:{&quot;framed_sha256&quot;:&quot;7e6f82ebfaebb3df61310b863cb542eaf268490c6feca3f1d31c1d00042a07ce&quot;,&quot;instruction&quot;:&quot;TlJUMAAAhip9dwddTSP/bBJh2wJ4EQBPAgAAAAAAAFl2hvz3WeUEAiYlbmV4dXM6OlN0YWdlRmVlU3BvbnNvclByb2dyYW1SZXZpc2lvbqYEHgIAAAAAAABOUlQwAAAe/tMvKr5OtLkNtAEsXYiVAPYBAAAAAAAAiJTJxt0jHhQC9ANYTwAAAABKIQAAAAAAAAABAAH8AQMBhAExAYcBPAFFAR8BlgF0ASMBSwFmAUgBRgGHAbcBfwGsAW8BiAGsAUMB8wHqAe0BbwF7AY4B6AEwAUAHBndhbGxldAgCAAAAAAAAAAQAAAAAlwIBAAAAAAAAAI0CBwZyZXRhaWwEAAAAAP4BBgAAAAAAAAA4AAAAADMPDmlyb2hhLnRyYW5zZmVyIgEgAYYBSgGnAZIBMQFBAUwBmwG1AYgB7gHBAXcBzwE2AdcUAAAAAA8
+</code></pre>
+<p><em>Copy cut at 640 characters of 2440.</em></p>
+<h4 id="t044--get-v1explorerinstructionsfilterboxwire_id--irohaaccountsigning_keysetv1limit2">T044 · GET <code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.account.signing_key.set.v1&quot;&amp;limit=2</code><a class="h-anchor" href="#t044--get-v1explorerinstructionsfilterboxwire_id--irohaaccountsigning_keysetv1limit2" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:50:24.949Z · HTTP 200 · 351 bytes · SHA-256 <code>7f9255ba1325ae991d986de2889a3a5110bbf415e080be5a522d773704eb3c9b</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;items&quot;:[],&quot;next_cursor&quot;:&quot;SUVMMTHE690ZCG91kjxW30huY_kFd88BzpL4DnXqGNyvJEkoBVNVaERNZ1FBQUFBQUFBQS10N3hTei1haDVHYWVJTGJ3MEw0SUJVV0VCN05tSl9uYVJHVHZoakNMQTU2blZKRkl6VGZXQVpCMS1ub1otcmRJRlF4akU5M09aenpQLWV5SU0xRjhibFgyX3I4dm5fNkpLMmtOSnI0SjlaUUNnUDdvY3o5Z3NwZzVtdWlUanRHWERnQUFBQUFBQUQ2MkFCU1d0eGkzRmNHT1NCX2s2czVOYjhhT1lVOXFrUHFnRkRQVE9aVFFramtBQUFBQQ&quot;}
+</code></pre>
+<h4 id="t045--get-v1explorerinstructionsfilterboxwire_id--irohainstructionv1governanceproposeruntimeupgradeproposallimit2">T045 · GET <code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.instruction.v1::governance::ProposeRuntimeUpgradeProposal&quot;&amp;limit=2</code><a class="h-anchor" href="#t045--get-v1explorerinstructionsfilterboxwire_id--irohainstructionv1governanceproposeruntimeupgradeproposallimit2" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:50:25.830Z · HTTP 200 · 351 bytes · SHA-256 <code>7f7f2cc6cb8704d9e04594e61722625d2d1cc9d06e66a9001fe3f51b006d9e6b</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;items&quot;:[],&quot;next_cursor&quot;:&quot;SUVMMTHZmXNzl0zsIP4CW2YHpPNSlgWGdUY18IK8iSFq1vCT_VNVaERNZ1FBQUFBQUFBQS10N3hTei1haDVHYWVJTGJ3MEw0SUJVV0VCN05tSl9uYVJHVHZoakNMQTU2blZKRkl6VGZXQVpCMS1ub1otcmRJRlF4akU5M09aenpQLWV5SU0xRjhibFgyX3I4dm5fNkpLMmtOSnI0SjlaUUNnUDdvY3o5Z3NwZzVtdWlUanRHWERnQUFBQUFBQUQ2MkFCU1d0eGkzRmNHT1NCX2s2czVOYjhhT1lVOXFrUHFnRkRQVE9aVFFramtBQUFBQQ&quot;}
+</code></pre>
+<h4 id="t046--get-v1explorerinstructionsfilterboxwire_id--iroharuntimesupportattestv1limit2">T046 · GET <code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.runtime.support.attest.v1&quot;&amp;limit=2</code><a class="h-anchor" href="#t046--get-v1explorerinstructionsfilterboxwire_id--iroharuntimesupportattestv1limit2" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:50:26.708Z · HTTP 200 · 351 bytes · SHA-256 <code>9b553eb4c2569eb8c947e62808ae45b4128355f527d4abc2289230652a61ad3c</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;items&quot;:[],&quot;next_cursor&quot;:&quot;SUVMMTFR3EkwdlZnHZdE5LCAkxXdy22AA4w4iUD3VUXCtaoaoVNVaERNZ1FBQUFBQUFBQS10N3hTei1haDVHYWVJTGJ3MEw0SUJVV0VCN05tSl9uYVJHVHZoakNMQTU2blZKRkl6VGZXQVpCMS1ub1otcmRJRlF4akU5M09aenpQLWV5SU0xRjhibFgyX3I4dm5fNkpLMmtOSnI0SjlaUUNnUDdvY3o5Z3NwZzVtdWlUanRHWERnQUFBQUFBQUQ2MkFCU1d0eGkzRmNHT1NCX2s2czVOYjhhT1lVOXFrUHFnRkRQVE9aVFFramtBQUFBQQ&quot;}
+</code></pre>
+<h4 id="t047--get-v1explorerinstructionsfilterboxwire_id--nexuscreatefeesponsorprogramlimit2">T047 · GET <code>/v1/explorer/instructions?filter=box.wire_id = &quot;nexus::CreateFeeSponsorProgram&quot;&amp;limit=2</code><a class="h-anchor" href="#t047--get-v1explorerinstructionsfilterboxwire_id--nexuscreatefeesponsorprogramlimit2" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:50:27.588Z · HTTP 200 · 351 bytes · SHA-256 <code>984f0cb37e9f6249d59b67359d4347e11f362221c1783c2a896ed806c349ab94</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;items&quot;:[],&quot;next_cursor&quot;:&quot;SUVMMTGKUvfY4_ETqEPAeSJ3QoqiluWXnhQrAkYWGd6HvaiQFVNVaERNZ1FBQUFBQUFBQS10N3hTei1haDVHYWVJTGJ3MEw0SUJVV0VCN05tSl9uYVJHVHZoakNMQTU2blZKRkl6VGZXQVpCMS1ub1otcmRJRlF4akU5M09aenpQLWV5SU0xRjhibFgyX3I4dm5fNkpLMmtOSnI0SjlaUUNnUDdvY3o5Z3NwZzVtdWlUanRHWERnQUFBQUFBQUQ2MkFCU1d0eGkzRmNHT1NCX2s2czVOYjhhT1lVOXFrUHFnRkRQVE9aVFFramtBQUFBQQ&quot;}
+</code></pre>
+<h4 id="t048--get-v1explorerinstructionsfilterboxwire_id--nexusenrollfeesponsorbeneficiarylimit2">T048 · GET <code>/v1/explorer/instructions?filter=box.wire_id = &quot;nexus::EnrollFeeSponsorBeneficiary&quot;&amp;limit=2</code><a class="h-anchor" href="#t048--get-v1explorerinstructionsfilterboxwire_id--nexusenrollfeesponsorbeneficiarylimit2" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:50:28.450Z · HTTP 200 · 351 bytes · SHA-256 <code>93906a7a40d2f55e325cb682f1a08a489460c5322fb732529c2b95df90fc3e26</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;items&quot;:[],&quot;next_cursor&quot;:&quot;SUVMMTGoVYT2t_FSWV9BortRAy7pSV35j-IiNu_0L_wAklK2wVNVaERNZ1FBQUFBQUFBQS10N3hTei1haDVHYWVJTGJ3MEw0SUJVV0VCN05tSl9uYVJHVHZoakNMQTU2blZKRkl6VGZXQVpCMS1ub1otcmRJRlF4akU5M09aenpQLWV5SU0xRjhibFgyX3I4dm5fNkpLMmtOSnI0SjlaUUNnUDdvY3o5Z3NwZzVtdWlUanRHWERnQUFBQUFBQUQ2MkFCU1d0eGkzRmNHT1NCX2s2czVOYjhhT1lVOXFrUHFnRkRQVE9aVFFramtBQUFBQQ&quot;}
+</code></pre>
+<h4 id="t049--get-v1explorerinstructionsfilterboxwire_id--irohaaliasensurelimit2">T049 · GET <code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.alias.ensure&quot;&amp;limit=2</code><a class="h-anchor" href="#t049--get-v1explorerinstructionsfilterboxwire_id--irohaaliasensurelimit2" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:50:29.325Z · HTTP 200 · 351 bytes · SHA-256 <code>6cc0e54e17069b3bd7f5438014bc7954fa55bc06473155ded12a83ff7239b272</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;items&quot;:[],&quot;next_cursor&quot;:&quot;SUVMMTE2Pr9AiXk-hSv9cDKYvpilhZ3Gr6ug_lZp5LXTHd8T6VNVaERNZ1FBQUFBQUFBQS10N3hTei1haDVHYWVJTGJ3MEw0SUJVV0VCN05tSl9uYVJHVHZoakNMQTU2blZKRkl6VGZXQVpCMS1ub1otcmRJRlF4akU5M09aenpQLWV5SU0xRjhibFgyX3I4dm5fNkpLMmtOSnI0SjlaUUNnUDdvY3o5Z3NwZzVtdWlUanRHWERnQUFBQUFBQUQ2MkFCU1d0eGkzRmNHT1NCX2s2czVOYjhhT1lVOXFrUHFnRkRQVE9aVFFramtBQUFBQQ&quot;}
+</code></pre>
+<h4 id="t050--get-v1explorerinstructionsfilterboxwire_id--irohaaccountrecoverypolicysetlimit2">T050 · GET <code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.account.recovery.policy.set&quot;&amp;limit=2</code><a class="h-anchor" href="#t050--get-v1explorerinstructionsfilterboxwire_id--irohaaccountrecoverypolicysetlimit2" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:50:30.226Z · HTTP 200 · 351 bytes · SHA-256 <code>123868078f71d79c231526424135db731233ea6d23ce0519abfa9e4830a6c616</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;items&quot;:[],&quot;next_cursor&quot;:&quot;SUVMMTEP8wHBAfC7IAJjTv8HK_ou7TZotgBFB-TBcMJ-jHARAVNVaERNZ1FBQUFBQUFBQS10N3hTei1haDVHYWVJTGJ3MEw0SUJVV0VCN05tSl9uYVJHVHZoakNMQTU2blZKRkl6VGZXQVpCMS1ub1otcmRJRlF4akU5M09aenpQLWV5SU0xRjhibFgyX3I4dm5fNkpLMmtOSnI0SjlaUUNnUDdvY3o5Z3NwZzVtdWlUanRHWERnQUFBQUFBQUQ2MkFCU1d0eGkzRmNHT1NCX2s2czVOYjhhT1lVOXFrUHFnRkRQVE9aVFFramtBQUFBQQ&quot;}
+</code></pre>
+<h4 id="t051--get-v1explorerdomainsappuniversal">T051 · GET <code>/v1/explorer/domains/app.universal</code><a class="h-anchor" href="#t051--get-v1explorerdomainsappuniversal" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:50:31.330Z · HTTP 200 · 185 bytes · SHA-256 <code>767a59c5165a31e64bd07b4ac6284a1ee5f6e0d0dfb268d70587f29b89c5430a</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;id&quot;:&quot;app.universal&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{},&quot;owned_by&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;,&quot;accounts&quot;:3216,&quot;assets&quot;:2164,&quot;nfts&quot;:0}
+</code></pre>
+<h4 id="t052--get-v1assetsdefinitions6teajqbb8oepmlnconimrblek6tw">T052 · GET <code>/v1/assets/definitions/6TEAJqbb8oEPmLncoNiMRbLEK6tw</code><a class="h-anchor" href="#t052--get-v1assetsdefinitions6teajqbb8oepmlnconimrblek6tw" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:50:32.373Z · HTTP 200 · 968 bytes · SHA-256 <code>955d8303dea78813b4e389952cca44b062890d5f7d629f796b9092759a3ad7ee</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code>; <code>x-iroha-routed-by: local</code>; <code>x-iroha-fanout-routes-attempted: 2</code>; <code>x-iroha-fanout-routes-succeeded: 2</code>; <code>x-iroha-fanout-routes-failed: 0</code>; <code>x-iroha-fanout-routes-denied: 0</code>; <code>x-iroha-fanout-routes-unavailable: 0</code>; <code>x-iroha-fanout-routes-not-found: 0</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;alias&quot;:&quot;xor#universal&quot;,&quot;alias_binding&quot;:{&quot;alias&quot;:&quot;xor#universal&quot;,&quot;bound_at_ms&quot;:1792665008815,&quot;status&quot;:&quot;permanent&quot;},&quot;balance_scope_policy&quot;:&quot;Global&quot;,&quot;confidential_policy&quot;:{&quot;mode&quot;:&quot;Convertible&quot;,&quot;pedersen_params_id&quot;:null,&quot;pending_transition&quot;:null,&quot;poseidon_params_id&quot;:null,&quot;vk_set_hash&quot;:&quot;hash:3A8E4C50DB2059102E89A54979B7BA110DA4BD28AC0DF2D6BC21F250EF68FCE7#5535&quot;},&quot;description&quot;:null,&quot;id&quot;:&quot;6TEAJqbb8oEPmLncoNiMRbLEK6tw&quot;,&quot;logo&quot;:null,&quot;metadata&quot;:{&quot;zk.policy&quot;:{&quot;features_digest&quot;:&quot;c648bf87dd4806d5bef58b4fa3efeee9d96d8d596a82dd6c6a22448553d2b335&quot;,&quot;mode&quot;:&quot;Convertible&quot;,&quot;pending_transition&quot;:null,&quot;vk_unshield&quot;:&quot;pipa-r/pasta::vk_unshield&quot;,&quot;vk_unshield_commitment&quot;:&quot;c9cb16353e99f27fa5a9fa773c60b29a3cc65f50e886aac5fd745813aff29cff&quot;}},&quot;mintable&quot;:&quot;Infinitely&quot;,&quot;name&quot;:&quot;XOR&quot;,&quot;owned_by&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;,&quot;owning_dataspace&quot;:null,&quot;owning_domain&quot;:null,&quot;spec&quot;:{&quot;scale&quot;:9},&quot;total_quantity&quot;:&quot;2115946880.1347&quot;}
+</code></pre>
+<h4 id="t053--get-v1snsnamesdomainsoracarsuniversal">T053 · GET <code>/v1/sns/names/domain/soracars.universal</code><a class="h-anchor" href="#t053--get-v1snsnamesdomainsoracarsuniversal" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:50:33.516Z · HTTP 200 · 712 bytes · SHA-256 <code>d7be09741369abd8c0fdb5ede8013e7d8062fb6970e00bbd9438acd28848a135</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;selector&quot;:{&quot;version&quot;:1,&quot;suffix_id&quot;:4098,&quot;label&quot;:&quot;soracars.universal&quot;},&quot;name_hash&quot;:&quot;C112B571F04CF484E62427FFA6758C6416A3EDB3749197908A0CEA0353E992F6&quot;,&quot;owner&quot;:&quot;testuﾛ1PｶﾇPwjtｻﾊKﾗﾑｱｻeEｴEHｿhuｺuヰpﾉﾘﾜKﾂヱ1vdHﾍs5PDK5VR&quot;,&quot;ownership_generation&quot;:1,&quot;controllers&quot;:[{&quot;controller_type&quot;:{&quot;kind&quot;:&quot;Account&quot;,&quot;detail&quot;:null},&quot;account_address&quot;:&quot;0x02000120be2e00a490ecec6bd477ec0f41caa04c8544ff56ff563bb17e58916f85e731a9&quot;,&quot;resolver_template_id&quot;:null,&quot;payload&quot;:{}}],&quot;status&quot;:{&quot;status&quot;:&quot;Active&quot;,&quot;detail&quot;:null},&quot;pricing_class&quot;:0,&quot;registered_at_ms&quot;:1793156621234,&quot;expires_at_ms&quot;:1824692621234,&quot;grace_expires_at_ms&quot;:1827284621234,&quot;redemption_expires_at_ms&quot;:1832468621234,&quot;metadata&quot;:{},&quot;auction&quot;:null}
+</code></pre>
+<h4 id="t054--get-v1snsnamesdomainappuniversal">T054 · GET <code>/v1/sns/names/domain/app.universal</code><a class="h-anchor" href="#t054--get-v1snsnamesdomainappuniversal" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:50:34.449Z · HTTP 200 · 701 bytes · SHA-256 <code>bbcffb623816148ca666d91190bcb8c2cd56c311ec9f2bc455d66360e9c1b8ca</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;selector&quot;:{&quot;version&quot;:1,&quot;suffix_id&quot;:4098,&quot;label&quot;:&quot;app.universal&quot;},&quot;name_hash&quot;:&quot;B704FCB17DB375BBC0DB10EB79C5BC20D490FA6A8250D4AB80AEA674E680049C&quot;,&quot;owner&quot;:&quot;testuﾛ1QDﾘHKHsncAQPsﾐﾚCCecｴVﾖrTﾖx2ﾒﾕﾃVﾂﾓVﾕﾇｾaﾐ2GBTXB&quot;,&quot;ownership_generation&quot;:1,&quot;controllers&quot;:[{&quot;controller_type&quot;:{&quot;kind&quot;:&quot;Account&quot;,&quot;detail&quot;:null},&quot;account_address&quot;:&quot;0x02000120fc038431873c451f9674234b66484687b77fac6f88ac43f3eaed6f7b8ee83040&quot;,&quot;resolver_template_id&quot;:null,&quot;payload&quot;:{}}],&quot;status&quot;:{&quot;status&quot;:&quot;Active&quot;,&quot;detail&quot;:null},&quot;pricing_class&quot;:0,&quot;registered_at_ms&quot;:1792728289645,&quot;expires_at_ms&quot;:1824264289645,&quot;grace_expires_at_ms&quot;:1826856289645,&quot;redemption_expires_at_ms&quot;:1832040289645,&quot;metadata&quot;:{},&quot;auction&quot;:null}
+</code></pre>
+<h4 id="t055--post-v1mcp--json-rpc-toolscall-irohaaliasesby_account">T055 · POST <code>/v1/mcp</code> · JSON-RPC tools/call <code>iroha.aliases.by_account</code><a class="h-anchor" href="#t055--post-v1mcp--json-rpc-toolscall-irohaaliasesby_account" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:50:35.351Z · HTTP 200 · 935 bytes · SHA-256 <code>32aa109bd4ff230e9497abca71b1e41c72fcbeb501c721e48e35d864a60c6af9</code></li>
+<li>Request body: <code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:55,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;iroha.aliases.by_account&quot;,&quot;arguments&quot;:{&quot;body&quot;:{&quot;account_id&quot;:&quot;testu\uff9b1PtS\uff82\uff8f\uff8dP\uff93J\uff77\uff7e\uff80R\uff8a9Av\uff7b\uff9bC\uff73L6K\uff86\uff8a\uff7aP\uff9b5mS\uff83c\uff7b\uff8e\uff8e\uff82\uff89UBW4WX&quot;,&quot;dataspace&quot;:null,&quot;domain&quot;:null}},&quot;_meta&quot;:{&quot;io.modelcontextprotocol/protocolVersion&quot;:&quot;2026-07-28&quot;,&quot;io.modelcontextprotocol/clientCapabilities&quot;:{},&quot;io.modelcontextprotocol/clientInfo&quot;:{&quot;name&quot;:&quot;nexus-readonly-survey&quot;,&quot;version&quot;:&quot;1.0&quot;}}}}</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;id&quot;:55,&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;result&quot;:{&quot;_meta&quot;:{&quot;io.modelcontextprotocol/serverInfo&quot;:{&quot;name&quot;:&quot;iroha-torii-mcp&quot;,&quot;version&quot;:&quot;2.0.0-rc.2.0&quot;}},&quot;content&quot;:[{&quot;text&quot;:&quot;http 200&quot;,&quot;type&quot;:&quot;text&quot;}],&quot;isError&quot;:false,&quot;resultType&quot;:&quot;complete&quot;,&quot;structuredContent&quot;:{&quot;body&quot;:{&quot;account_id&quot;:&quot;testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX&quot;,&quot;items&quot;:[],&quot;source&quot;:&quot;fanout&quot;,&quot;total&quot;:0},&quot;content_type&quot;:&quot;application/json; charset=utf-8&quot;,&quot;headers&quot;:{&quot;cache-control&quot;:&quot;private, no-store&quot;,&quot;content-length&quot;:&quot;152&quot;,&quot;content-type&quot;:&quot;application/json; charset=utf-8&quot;,&quot;vary&quot;:&quot;Accept&quot;,&quot;x-iroha-fanout-routes-attempted&quot;:&quot;2&quot;,&quot;x-iroha-fanout-routes-denied&quot;:&quot;0&quot;,&quot;x-iroha-fanout-routes-failed&quot;:&quot;0&quot;,&quot;x-iroha-fanout-routes-not-found&quot;:&quot;0&quot;,&quot;x-iroha-fanout-routes-succeeded&quot;:&quot;2&quot;,&quot;x-iroha-fanout-routes-unavailable&quot;:&quot;0&quot;,&quot;x-iroha-routed-by&quot;:&quot;local&quot;,&quot;x-request-id&quot;:&quot;2a263b427d823ea29ee3ad2608f6f65abec624ea8bda2ba96ff2b24c6017ce29&quot;},&quot;status&quot;:200}}}
+</code></pre>
+<h4 id="t056--post-v1mcp--json-rpc-toolscall-irohaaliasesby_account">T056 · POST <code>/v1/mcp</code> · JSON-RPC tools/call <code>iroha.aliases.by_account</code><a class="h-anchor" href="#t056--post-v1mcp--json-rpc-toolscall-irohaaliasesby_account" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:50:36.323Z · HTTP 200 · 1016 bytes · SHA-256 <code>93b8dd427edb7803bd3292ceec2c0c62a4a18dc9a7a49bd58d20b23ec950c543</code></li>
+<li>Request body: <code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:56,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;iroha.aliases.by_account&quot;,&quot;arguments&quot;:{&quot;body&quot;:{&quot;account_id&quot;:&quot;testu\uff9b1Pp\uff9c\uff72\uff87Lik\uff66dMxL\uff968Q\uff9cXRb\uff88T\uff74\uff77\uff75g9ju\uff72C\uff74S9Cy\uff8e3\uff90UXHFVF&quot;,&quot;dataspace&quot;:null,&quot;domain&quot;:null}},&quot;_meta&quot;:{&quot;io.modelcontextprotocol/protocolVersion&quot;:&quot;2026-07-28&quot;,&quot;io.modelcontextprotocol/clientCapabilities&quot;:{},&quot;io.modelcontextprotocol/clientInfo&quot;:{&quot;name&quot;:&quot;nexus-readonly-survey&quot;,&quot;version&quot;:&quot;1.0&quot;}}}}</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;id&quot;:56,&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;result&quot;:{&quot;_meta&quot;:{&quot;io.modelcontextprotocol/serverInfo&quot;:{&quot;name&quot;:&quot;iroha-torii-mcp&quot;,&quot;version&quot;:&quot;2.0.0-rc.2.0&quot;}},&quot;content&quot;:[{&quot;text&quot;:&quot;http 200&quot;,&quot;type&quot;:&quot;text&quot;}],&quot;isError&quot;:false,&quot;resultType&quot;:&quot;complete&quot;,&quot;structuredContent&quot;:{&quot;body&quot;:{&quot;account_id&quot;:&quot;testuﾛ1PpﾜｲﾇLikｦdMxLﾖ8QﾜXRbﾈTｴｷｵg9juｲCｴS9Cyﾎ3ﾐUXHFVF&quot;,&quot;items&quot;:[{&quot;alias&quot;:&quot;operator@taira.universal&quot;,&quot;dataspace&quot;:&quot;universal&quot;,&quot;domain&quot;:&quot;taira&quot;,&quot;is_primary&quot;:true}],&quot;source&quot;:&quot;fanout&quot;,&quot;total&quot;:1},&quot;content_type&quot;:&quot;application/json; charset=utf-8&quot;,&quot;headers&quot;:{&quot;cache-control&quot;:&quot;private, no-store&quot;,&quot;content-length&quot;:&quot;233&quot;,&quot;content-type&quot;:&quot;application/json; charset=utf-8&quot;,&quot;vary&quot;:&quot;Accept&quot;,&quot;x-iroha-fanout-routes-attempted&quot;:&quot;2&quot;,&quot;x-iroha-fanout-routes-denied&quot;:&quot;0&quot;,&quot;x-iroha-fanout-routes-failed&quot;:&quot;0&quot;,&quot;x-iroha-fanout-routes-not-found&quot;:&quot;0&quot;,&quot;x-iroha-fanout-routes-succeeded&quot;:&quot;2&quot;,&quot;x-iroha-fanout-routes-unavailable&quot;:&quot;0&quot;,&quot;x-iroha-routed-by&quot;:&quot;local&quot;,&quot;x-request-id&quot;:&quot;aeaea98bc8b40c6696cfb1599625d446bab772bfd101a563929039e9c1a39c67&quot;},&quot;status&quot;:200}}}
+</code></pre>
+<h4 id="t057--post-v1mcp--json-rpc-toolscall-irohaaliasesresolve">T057 · POST <code>/v1/mcp</code> · JSON-RPC tools/call <code>iroha.aliases.resolve</code><a class="h-anchor" href="#t057--post-v1mcp--json-rpc-toolscall-irohaaliasesresolve" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:50:37.666Z · HTTP 200 · 807 bytes · SHA-256 <code>6fddcff4ffe7ed3e564359e3e79b074172bbee28c139145b93bec9231634a537</code></li>
+<li>Request body: <code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:57,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;iroha.aliases.resolve&quot;,&quot;arguments&quot;:{&quot;body&quot;:{&quot;alias&quot;:&quot;yuna@universal&quot;}},&quot;_meta&quot;:{&quot;io.modelcontextprotocol/protocolVersion&quot;:&quot;2026-07-28&quot;,&quot;io.modelcontextprotocol/clientCapabilities&quot;:{},&quot;io.modelcontextprotocol/clientInfo&quot;:{&quot;name&quot;:&quot;nexus-readonly-survey&quot;,&quot;version&quot;:&quot;1.0&quot;}}}}</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;id&quot;:57,&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;result&quot;:{&quot;_meta&quot;:{&quot;io.modelcontextprotocol/serverInfo&quot;:{&quot;name&quot;:&quot;iroha-torii-mcp&quot;,&quot;version&quot;:&quot;2.0.0-rc.2.0&quot;}},&quot;content&quot;:[{&quot;text&quot;:&quot;http error 404&quot;,&quot;type&quot;:&quot;text&quot;}],&quot;isError&quot;:true,&quot;resultType&quot;:&quot;complete&quot;,&quot;structuredContent&quot;:{&quot;body&quot;:{&quot;code&quot;:&quot;account_alias_not_found&quot;,&quot;details&quot;:{&quot;account_alias_not_found&quot;:{&quot;alias&quot;:&quot;yuna@universal&quot;}},&quot;message&quot;:&quot;The requested account alias does not resolve.&quot;},&quot;content_type&quot;:&quot;application/json; charset=utf-8&quot;,&quot;error_code&quot;:&quot;not_found&quot;,&quot;headers&quot;:{&quot;cache-control&quot;:&quot;private, no-store&quot;,&quot;content-length&quot;:&quot;157&quot;,&quot;content-type&quot;:&quot;application/json; charset=utf-8&quot;,&quot;vary&quot;:&quot;Accept&quot;,&quot;x-iroha-route-dataspace-id&quot;:&quot;0&quot;,&quot;x-iroha-route-lane-id&quot;:&quot;0&quot;,&quot;x-iroha-routed-by&quot;:&quot;local&quot;,&quot;x-request-id&quot;:&quot;a8e17c7258ccc2344d02c71ff589de86a9ee3b8f1fdac7c9e8263bf843e5647f&quot;},&quot;status&quot;:404}}}
+</code></pre>
+<h4 id="t059--get-v1explorerinstructionsfilterboxwire_id--irohaaccountsigning_keysetv1limit25">T059 · GET <code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.account.signing_key.set.v1&quot;&amp;limit=25</code><a class="h-anchor" href="#t059--get-v1explorerinstructionsfilterboxwire_id--irohaaccountsigning_keysetv1limit25" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:51:58.122Z · HTTP 429 · 150 bytes · SHA-256 <code>316cdde1fe8a85b392e21dac309de37e00c7d0cc88a637b45041a070c28ce496</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code>; <code>retry-after: 1</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;code&quot;:&quot;query_validation_failed&quot;,&quot;message&quot;:&quot;Query execution exceeded the configured gas/materialization budget.&quot;,&quot;details&quot;:{&quot;retry_after_seconds&quot;:1}}
+</code></pre>
+<h4 id="t060--get-v1explorerinstructionsfilterboxwire_id--irohaaccountsigning_keysetv1limit25">T060 · GET <code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.account.signing_key.set.v1&quot;&amp;limit=25</code><a class="h-anchor" href="#t060--get-v1explorerinstructionsfilterboxwire_id--irohaaccountsigning_keysetv1limit25" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:52:01.963Z · HTTP 429 · 150 bytes · body identical to T059</li>
+</ul>
+<h4 id="t061--get-v1explorerinstructionsfilterboxwire_id--irohaaccountsigning_keysetv1limit25">T061 · GET <code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.account.signing_key.set.v1&quot;&amp;limit=25</code><a class="h-anchor" href="#t061--get-v1explorerinstructionsfilterboxwire_id--irohaaccountsigning_keysetv1limit25" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:52:07.520Z · HTTP 429 · 150 bytes · body identical to T059</li>
+</ul>
+<h4 id="t062--get-v1explorerinstructionsfilterboxwire_id--irohaaccountsigning_keysetv1limit25">T062 · GET <code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.account.signing_key.set.v1&quot;&amp;limit=25</code><a class="h-anchor" href="#t062--get-v1explorerinstructionsfilterboxwire_id--irohaaccountsigning_keysetv1limit25" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:52:15.085Z · HTTP 429 · 150 bytes · body identical to T059</li>
+</ul>
+<h4 id="t063--get-status">T063 · GET <code>/status</code><a class="h-anchor" href="#t063--get-status" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:54:56.199Z · HTTP 200 · 42900 bytes · SHA-256 <code>52cdb422e88dffd1e702fc6a64d06d3153a6b1a01bb6fb9bf8fcfdf81ee72308</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{
+  &quot;build&quot;: {
+    &quot;version&quot;: &quot;2.0.0-rc.2.0&quot;,
+    &quot;git_commit_sha&quot;: &quot;a34b1e7a60554da271927e9f5ae16ef2e283e151&quot;,
+    &quot;dpn_validator_release_commit&quot;: &quot;unknown&quot;,
+    &quot;cargo_features&quot;: &quot;daemon,dag-recovery-verify,default,expensive-telemetry,gost,schema-endpoint,sm,telemetry&quot;,
+    &quot;target_triple&quot;: &quot;x86_64-unknown-linux-gnu&quot;,
+    &quot;wire_schema_hash&quot;: &quot;072924c3239057c3d6134405483512c98cf4e63cca5f6a109b45bf7578b82e8f&quot;
+  },
+  
+</code></pre>
+<p><em>Copy cut at 420 characters of 41700.</em></p>
+<h4 id="t064--post-v1mcp--json-rpc-toolscall-irohahealth">T064 · POST <code>/v1/mcp</code> · JSON-RPC tools/call <code>iroha.health</code><a class="h-anchor" href="#t064--post-v1mcp--json-rpc-toolscall-irohahealth" aria-hidden="true" tabindex="-1">#</a></h4>
+<ul>
+<li>Started 2026-11-15T18:54:57.737Z · HTTP 200 · 490 bytes · SHA-256 <code>55d054a49f5a3241a2622ba2f091933350dc2a346bcbeac9c49d5fee5c016a87</code></li>
+<li>Request body: <code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:64,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;iroha.health&quot;,&quot;arguments&quot;:{},&quot;_meta&quot;:{&quot;io.modelcontextprotocol/protocolVersion&quot;:&quot;2026-07-28&quot;,&quot;io.modelcontextprotocol/clientCapabilities&quot;:{},&quot;io.modelcontextprotocol/clientInfo&quot;:{&quot;name&quot;:&quot;nexus-readonly-survey&quot;,&quot;version&quot;:&quot;1.0&quot;}}}}</code></li>
+<li>Response headers kept: <code>content-type: application/json; charset=utf-8</code></li>
+</ul>
+<pre tabindex="0"><code class="language-text">{&quot;id&quot;:64,&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;result&quot;:{&quot;_meta&quot;:{&quot;io.modelcontextprotocol/serverInfo&quot;:{&quot;name&quot;:&quot;iroha-torii-mcp&quot;,&quot;version&quot;:&quot;2.0.0-rc.2.0&quot;}},&quot;content&quot;:[{&quot;text&quot;:&quot;http 200&quot;,&quot;type&quot;:&quot;text&quot;}],&quot;isError&quot;:false,&quot;resultType&quot;:&quot;complete&quot;,&quot;structuredContent&quot;:{&quot;body&quot;:&quot;Healthy&quot;,&quot;content_type&quot;:&quot;text/plain; charset=utf-8&quot;,&quot;headers&quot;:{&quot;content-length&quot;:&quot;7&quot;,&quot;content-type&quot;:&quot;text/plain; charset=utf-8&quot;,&quot;vary&quot;:&quot;Accept&quot;,&quot;x-request-id&quot;:&quot;8e192e2f0270165e3fceec1d6e4e740cd375392cb999d9bd5007e7297f5aeec1&quot;},&quot;status&quot;:200}}}
+</code></pre>
+<h3 id="a2-minamoto">A.2 Minamoto<a class="h-anchor" href="#a2-minamoto" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>There are no response bodies. Every attempt stopped at the TLS handshake, before any HTTP request was sent. The attempts are listed in Appendix B.2.</p>
+<h2 id="appendix-b-request-log">Appendix B. Request log<a class="h-anchor" href="#appendix-b-request-log" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Every request the survey issued, in order, including the refused and failed ones. <code>T</code> rows are Taira, <code>M</code> rows are Minamoto. Paths are shown decoded; they were sent percent-encoded.</p>
+<h3 id="b1-taira">B.1 Taira<a class="h-anchor" href="#b1-taira" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 11">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Started (UTC)</th>
+<th>Method</th>
+<th>Path</th>
+<th>HTTP status</th>
+<th>Body bytes</th>
+<th>Body SHA-256 (first 16)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T001</td>
+<td>2026-11-15T18:43:21.629Z</td>
+<td>GET</td>
+<td><code>/status</code></td>
+<td>200</td>
+<td>42898</td>
+<td>37ba0dbcf0aedafc</td>
+</tr>
+<tr>
+<td>T002</td>
+<td>2026-11-15T18:43:23.058Z</td>
+<td>GET</td>
+<td><code>/health</code></td>
+<td>200</td>
+<td>7</td>
+<td>7f1e323b6272c620</td>
+</tr>
+<tr>
+<td>T003</td>
+<td>2026-11-15T18:43:24.027Z</td>
+<td>GET</td>
+<td><code>/v1/sumeragi/status</code></td>
+<td>401</td>
+<td>122</td>
+<td>8c42db244e354203</td>
+</tr>
+<tr>
+<td>T004</td>
+<td>2026-11-15T18:43:24.971Z</td>
+<td>GET</td>
+<td><code>/v1/survey-control-route-not-found</code></td>
+<td>404</td>
+<td>74</td>
+<td>355bc6609afa136b</td>
+</tr>
+<tr>
+<td>T005</td>
+<td>2026-11-15T18:43:25.855Z</td>
+<td>GET</td>
+<td><code>/v1/mcp</code></td>
+<td>405</td>
+<td>98</td>
+<td>b01525c15663cb49</td>
+</tr>
+<tr>
+<td>T006</td>
+<td>2026-11-15T18:43:26.813Z</td>
+<td>POST</td>
+<td><code>/v1/mcp — JSON-RPC server/discover</code></td>
+<td>200</td>
+<td>795</td>
+<td>b9eb2fa97315146b</td>
+</tr>
+<tr>
+<td>T007</td>
+<td>2026-11-15T18:46:16.619Z</td>
+<td>GET</td>
+<td><code>/v1/accounts/capabilities</code></td>
+<td>200</td>
+<td>186</td>
+<td>09b6a1de6377ffcc</td>
+</tr>
+<tr>
+<td>T008</td>
+<td>2026-11-15T18:46:17.798Z</td>
+<td>GET</td>
+<td><code>/v1/node/capabilities</code></td>
+<td>200</td>
+<td>1670</td>
+<td>186cb4bbf91f2934</td>
+</tr>
+<tr>
+<td>T009</td>
+<td>2026-11-15T18:46:18.836Z</td>
+<td>GET</td>
+<td><code>/v1/runtime/abi/hash</code></td>
+<td>200</td>
+<td>97</td>
+<td>d64092fe4625a815</td>
+</tr>
+<tr>
+<td>T010</td>
+<td>2026-11-15T18:46:19.810Z</td>
+<td>GET</td>
+<td><code>/v1/runtime/abi/active</code></td>
+<td>401</td>
+<td>109</td>
+<td>bee5fdd29b185f49</td>
+</tr>
+<tr>
+<td>T011</td>
+<td>2026-11-15T18:46:20.777Z</td>
+<td>GET</td>
+<td><code>/v1/runtime/release</code></td>
+<td>401</td>
+<td>122</td>
+<td>8c42db244e354203</td>
+</tr>
+<tr>
+<td>T012</td>
+<td>2026-11-15T18:46:21.715Z</td>
+<td>GET</td>
+<td><code>/v1/runtime/upgrades</code></td>
+<td>401</td>
+<td>122</td>
+<td>8c42db244e354203</td>
+</tr>
+<tr>
+<td>T013</td>
+<td>2026-11-15T18:46:22.717Z</td>
+<td>GET</td>
+<td><code>/v1/accounts/faucet/policy</code></td>
+<td>200</td>
+<td>298</td>
+<td>217475d0fafe9ed5</td>
+</tr>
+<tr>
+<td>T014</td>
+<td>2026-11-15T18:46:23.608Z</td>
+<td>GET</td>
+<td><code>/v1/sns/policies/4097</code></td>
+<td>200</td>
+<td>882</td>
+<td>1473eb55b2f98072</td>
+</tr>
+<tr>
+<td>T015</td>
+<td>2026-11-15T18:46:24.490Z</td>
+<td>GET</td>
+<td><code>/v1/sns/policies/4098</code></td>
+<td>200</td>
+<td>1094</td>
+<td>f44bb23fda51e119</td>
+</tr>
+<tr>
+<td>T016</td>
+<td>2026-11-15T18:46:25.399Z</td>
+<td>GET</td>
+<td><code>/v1/sns/policies/4099</code></td>
+<td>200</td>
+<td>1083</td>
+<td>4fec5d98133c4e05</td>
+</tr>
+<tr>
+<td>T017</td>
+<td>2026-11-15T18:46:26.316Z</td>
+<td>GET</td>
+<td><code>/v1/accounts/not-an-account/signing-key</code></td>
+<td>400</td>
+<td>127</td>
+<td>b6a903197985479f</td>
+</tr>
+<tr>
+<td>T018</td>
+<td>2026-11-15T18:46:27.185Z</td>
+<td>GET</td>
+<td><code>/v1/accounts/onboard/plan</code></td>
+<td>405</td>
+<td>98</td>
+<td>b01525c15663cb49</td>
+</tr>
+<tr>
+<td>T019</td>
+<td>2026-11-15T18:46:28.075Z</td>
+<td>GET</td>
+<td><code>/v1/accounts/onboarding/readiness</code></td>
+<td>401</td>
+<td>95</td>
+<td>2b59a503d9e82736</td>
+</tr>
+<tr>
+<td>T020</td>
+<td>2026-11-15T18:46:29.028Z</td>
+<td>GET</td>
+<td><code>/v1/aliases/setup/plan</code></td>
+<td>405</td>
+<td>98</td>
+<td>b01525c15663cb49</td>
+</tr>
+<tr>
+<td>T021</td>
+<td>2026-11-15T18:46:29.923Z</td>
+<td>GET</td>
+<td><code>/v1/fees/quote</code></td>
+<td>405</td>
+<td>98</td>
+<td>b01525c15663cb49</td>
+</tr>
+<tr>
+<td>T022</td>
+<td>2026-11-15T18:46:30.885Z</td>
+<td>GET</td>
+<td><code>/v1/events/sse</code></td>
+<td>200</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>T023</td>
+<td>2026-11-15T18:46:37.290Z</td>
+<td>GET</td>
+<td><code>/v1/connect/session</code></td>
+<td>405</td>
+<td>98</td>
+<td>b01525c15663cb49</td>
+</tr>
+<tr>
+<td>T024</td>
+<td>2026-11-15T18:46:38.652Z</td>
+<td>GET</td>
+<td><code>/v1/mcp</code></td>
+<td>405</td>
+<td>98</td>
+<td>b01525c15663cb49</td>
+</tr>
+<tr>
+<td>T025</td>
+<td>2026-11-15T18:46:39.540Z</td>
+<td>GET</td>
+<td><code>/openapi.json</code></td>
+<td>200</td>
+<td>4418471</td>
+<td>c9767eac6c30cd86</td>
+</tr>
+<tr>
+<td>T026</td>
+<td>2026-11-15T18:48:11.766Z</td>
+<td>GET</td>
+<td><code>/v1/accounts/testuﾛ1PpﾜｲﾇLikｦdMxLﾖ8QﾜXRbﾈTｴｷｵg9juｲCｴS9Cyﾎ3ﾐUXHFVF</code></td>
+<td>200</td>
+<td>99</td>
+<td>709665ec4a8a85d7</td>
+</tr>
+<tr>
+<td>T027</td>
+<td>2026-11-15T18:48:12.765Z</td>
+<td>GET</td>
+<td><code>/v1/accounts/testuﾛ1PpﾜｲﾇLikｦdMxLﾖ8QﾜXRbﾈTｴｷｵg9juｲCｴS9Cyﾎ3ﾐUXHFVF/signing-key</code></td>
+<td>404</td>
+<td>100</td>
+<td>0144b0bf07ec2d73</td>
+</tr>
+<tr>
+<td>T028</td>
+<td>2026-11-15T18:48:13.816Z</td>
+<td>GET</td>
+<td><code>/v1/accounts/testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX</code></td>
+<td>200</td>
+<td>113</td>
+<td>9102b49b8a7084d5</td>
+</tr>
+<tr>
+<td>T029</td>
+<td>2026-11-15T18:48:14.988Z</td>
+<td>GET</td>
+<td><code>/v1/accounts/testuﾛ1PtSﾂﾏﾍPﾓJｷｾﾀRﾊ9AvｻﾛCｳL6KﾆﾊｺPﾛ5mSﾃcｻﾎﾎﾂﾉUBW4WX/signing-key</code></td>
+<td>404</td>
+<td>100</td>
+<td>0144b0bf07ec2d73</td>
+</tr>
+<tr>
+<td>T030</td>
+<td>2026-11-15T18:48:15.943Z</td>
+<td>GET</td>
+<td><code>/v1/accounts/testuﾛ1PpﾜｲﾇLikｦdMxLﾖ8QﾜXRbﾈTｴｷｵg9juｲCｴS9Cyﾎ3ﾐUXHFVF/survey-control</code></td>
+<td>404</td>
+<td>74</td>
+<td>355bc6609afa136b</td>
+</tr>
+<tr>
+<td>T031</td>
+<td>2026-11-15T18:48:16.956Z</td>
+<td>GET</td>
+<td><code>/v1/sns/names/dataspace/universal</code></td>
+<td>200</td>
+<td>738</td>
+<td>f2a8d0047231dd4e</td>
+</tr>
+<tr>
+<td>T032</td>
+<td>2026-11-15T18:48:17.923Z</td>
+<td>GET</td>
+<td><code>/v1/sns/names/domain/yuna.universal</code></td>
+<td>404</td>
+<td>181</td>
+<td>cac3e10eba2e94ec</td>
+</tr>
+<tr>
+<td>T033</td>
+<td>2026-11-15T18:48:18.938Z</td>
+<td>GET</td>
+<td><code>/v1/sns/names/dataspace/yuna</code></td>
+<td>404</td>
+<td>171</td>
+<td>1b87b900d7256720</td>
+</tr>
+<tr>
+<td>T034</td>
+<td>2026-11-15T18:48:19.899Z</td>
+<td>GET</td>
+<td><code>/v1/sns/names/account-alias/yuna@universal</code></td>
+<td>404</td>
+<td>181</td>
+<td>cfc19dc499d66166</td>
+</tr>
+<tr>
+<td>T035</td>
+<td>2026-11-15T18:48:20.959Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/domains/yuna.universal</code></td>
+<td>404</td>
+<td>87</td>
+<td>ea2049b721249664</td>
+</tr>
+<tr>
+<td>T036</td>
+<td>2026-11-15T18:48:21.912Z</td>
+<td>GET</td>
+<td><code>/v1/domains?limit=100&amp;include_total=true</code></td>
+<td>200</td>
+<td>2499</td>
+<td>fd516f4df4a04bf3</td>
+</tr>
+<tr>
+<td>T037</td>
+<td>2026-11-15T18:48:22.808Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/domains?limit=100</code></td>
+<td>200</td>
+<td>3027</td>
+<td>656c77f4b37037f1</td>
+</tr>
+<tr>
+<td>T038</td>
+<td>2026-11-15T18:48:23.703Z</td>
+<td>GET</td>
+<td><code>/v1/parameters</code></td>
+<td>200</td>
+<td>12949</td>
+<td>5c0c50226dc13339</td>
+</tr>
+<tr>
+<td>T039</td>
+<td>2026-11-15T18:48:24.741Z</td>
+<td>GET</td>
+<td><code>/v1/nexus/lifecycle</code></td>
+<td>200</td>
+<td>4065</td>
+<td>a12ec1398560311f</td>
+</tr>
+<tr>
+<td>T040</td>
+<td>2026-11-15T18:48:25.634Z</td>
+<td>POST</td>
+<td><code>/v1/mcp — JSON-RPC tools/list</code></td>
+<td>200</td>
+<td>625835</td>
+<td>02b87fb4fea19bc2</td>
+</tr>
+<tr>
+<td>T041</td>
+<td>2026-11-15T18:48:27.356Z</td>
+<td>POST</td>
+<td><code>/v1/mcp — JSON-RPC resources/list</code></td>
+<td>200</td>
+<td>1154</td>
+<td>02d17a5125483674</td>
+</tr>
+<tr>
+<td>T042</td>
+<td>2026-11-15T18:48:28.270Z</td>
+<td>POST</td>
+<td><code>/v1/mcp — JSON-RPC tools/call </code>iroha.health``</td>
+<td>200</td>
+<td>490</td>
+<td>16f894a5313b97de</td>
+</tr>
+<tr>
+<td>T043</td>
+<td>2026-11-15T18:50:23.872Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/instructions?limit=2</code></td>
+<td>200</td>
+<td>2504</td>
+<td>f28a42c011186cfa</td>
+</tr>
+<tr>
+<td>T044</td>
+<td>2026-11-15T18:50:24.949Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.account.signing_key.set.v1&quot;&amp;limit=2</code></td>
+<td>200</td>
+<td>351</td>
+<td>7f9255ba1325ae99</td>
+</tr>
+<tr>
+<td>T045</td>
+<td>2026-11-15T18:50:25.830Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.instruction.v1::governance::ProposeRuntimeUpgradeProposal&quot;&amp;limit=2</code></td>
+<td>200</td>
+<td>351</td>
+<td>7f7f2cc6cb8704d9</td>
+</tr>
+<tr>
+<td>T046</td>
+<td>2026-11-15T18:50:26.708Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.runtime.support.attest.v1&quot;&amp;limit=2</code></td>
+<td>200</td>
+<td>351</td>
+<td>9b553eb4c2569eb8</td>
+</tr>
+<tr>
+<td>T047</td>
+<td>2026-11-15T18:50:27.588Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/instructions?filter=box.wire_id = &quot;nexus::CreateFeeSponsorProgram&quot;&amp;limit=2</code></td>
+<td>200</td>
+<td>351</td>
+<td>984f0cb37e9f6249</td>
+</tr>
+<tr>
+<td>T048</td>
+<td>2026-11-15T18:50:28.450Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/instructions?filter=box.wire_id = &quot;nexus::EnrollFeeSponsorBeneficiary&quot;&amp;limit=2</code></td>
+<td>200</td>
+<td>351</td>
+<td>93906a7a40d2f55e</td>
+</tr>
+<tr>
+<td>T049</td>
+<td>2026-11-15T18:50:29.325Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.alias.ensure&quot;&amp;limit=2</code></td>
+<td>200</td>
+<td>351</td>
+<td>6cc0e54e17069b3b</td>
+</tr>
+<tr>
+<td>T050</td>
+<td>2026-11-15T18:50:30.226Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.account.recovery.policy.set&quot;&amp;limit=2</code></td>
+<td>200</td>
+<td>351</td>
+<td>123868078f71d79c</td>
+</tr>
+<tr>
+<td>T051</td>
+<td>2026-11-15T18:50:31.330Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/domains/app.universal</code></td>
+<td>200</td>
+<td>185</td>
+<td>767a59c5165a31e6</td>
+</tr>
+<tr>
+<td>T052</td>
+<td>2026-11-15T18:50:32.373Z</td>
+<td>GET</td>
+<td><code>/v1/assets/definitions/6TEAJqbb8oEPmLncoNiMRbLEK6tw</code></td>
+<td>200</td>
+<td>968</td>
+<td>955d8303dea78813</td>
+</tr>
+<tr>
+<td>T053</td>
+<td>2026-11-15T18:50:33.516Z</td>
+<td>GET</td>
+<td><code>/v1/sns/names/domain/soracars.universal</code></td>
+<td>200</td>
+<td>712</td>
+<td>d7be09741369abd8</td>
+</tr>
+<tr>
+<td>T054</td>
+<td>2026-11-15T18:50:34.449Z</td>
+<td>GET</td>
+<td><code>/v1/sns/names/domain/app.universal</code></td>
+<td>200</td>
+<td>701</td>
+<td>bbcffb623816148c</td>
+</tr>
+<tr>
+<td>T055</td>
+<td>2026-11-15T18:50:35.351Z</td>
+<td>POST</td>
+<td><code>/v1/mcp — JSON-RPC tools/call </code>iroha.aliases.by_account``</td>
+<td>200</td>
+<td>935</td>
+<td>32aa109bd4ff230e</td>
+</tr>
+<tr>
+<td>T056</td>
+<td>2026-11-15T18:50:36.323Z</td>
+<td>POST</td>
+<td><code>/v1/mcp — JSON-RPC tools/call </code>iroha.aliases.by_account``</td>
+<td>200</td>
+<td>1016</td>
+<td>93b8dd427edb7803</td>
+</tr>
+<tr>
+<td>T057</td>
+<td>2026-11-15T18:50:37.666Z</td>
+<td>POST</td>
+<td><code>/v1/mcp — JSON-RPC tools/call </code>iroha.aliases.resolve``</td>
+<td>200</td>
+<td>807</td>
+<td>6fddcff4ffe7ed3e</td>
+</tr>
+<tr>
+<td>T058</td>
+<td>2026-11-15T18:51:18.907Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.account.signing_key.set.v1&quot;&amp;limit=100</code></td>
+<td>429</td>
+<td>150</td>
+<td>316cdde1fe8a85b3</td>
+</tr>
+<tr>
+<td>T059</td>
+<td>2026-11-15T18:51:58.122Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.account.signing_key.set.v1&quot;&amp;limit=25</code></td>
+<td>429</td>
+<td>150</td>
+<td>316cdde1fe8a85b3</td>
+</tr>
+<tr>
+<td>T060</td>
+<td>2026-11-15T18:52:01.963Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.account.signing_key.set.v1&quot;&amp;limit=25</code></td>
+<td>429</td>
+<td>150</td>
+<td>316cdde1fe8a85b3</td>
+</tr>
+<tr>
+<td>T061</td>
+<td>2026-11-15T18:52:07.520Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.account.signing_key.set.v1&quot;&amp;limit=25</code></td>
+<td>429</td>
+<td>150</td>
+<td>316cdde1fe8a85b3</td>
+</tr>
+<tr>
+<td>T062</td>
+<td>2026-11-15T18:52:15.085Z</td>
+<td>GET</td>
+<td><code>/v1/explorer/instructions?filter=box.wire_id = &quot;iroha.account.signing_key.set.v1&quot;&amp;limit=25</code></td>
+<td>429</td>
+<td>150</td>
+<td>316cdde1fe8a85b3</td>
+</tr>
+<tr>
+<td>T063</td>
+<td>2026-11-15T18:54:56.199Z</td>
+<td>GET</td>
+<td><code>/status</code></td>
+<td>200</td>
+<td>42900</td>
+<td>52cdb422e88dffd1</td>
+</tr>
+<tr>
+<td>T064</td>
+<td>2026-11-15T18:54:57.737Z</td>
+<td>POST</td>
+<td><code>/v1/mcp — JSON-RPC tools/call </code>iroha.health``</td>
+<td>200</td>
+<td>490</td>
+<td>55d054a49f5a3241</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="b2-minamoto">B.2 Minamoto<a class="h-anchor" href="#b2-minamoto" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 12">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Started (UTC)</th>
+<th>Method</th>
+<th>Path</th>
+<th>HTTP status</th>
+<th>Body bytes</th>
+<th>Body SHA-256 (first 16)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M001</td>
+<td>2026-11-15T18:43:34.861Z</td>
+<td>GET</td>
+<td><code>/status</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M002</td>
+<td>2026-11-15T18:43:35.750Z</td>
+<td>GET</td>
+<td><code>/health</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M003</td>
+<td>2026-11-15T18:43:36.453Z</td>
+<td>GET</td>
+<td><code>/v1/sumeragi/status</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M004</td>
+<td>2026-11-15T18:43:37.163Z</td>
+<td>GET</td>
+<td><code>/v1/survey-control-route-not-found</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M005</td>
+<td>2026-11-15T18:43:37.876Z</td>
+<td>GET</td>
+<td><code>/v1/mcp</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M006</td>
+<td>2026-11-15T18:43:38.595Z</td>
+<td>POST</td>
+<td><code>/v1/mcp — JSON-RPC server/discover</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M007</td>
+<td>2026-11-15T18:54:12.522Z</td>
+<td>GET</td>
+<td><code>/status</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M008</td>
+<td>2026-11-15T18:54:13.482Z</td>
+<td>GET</td>
+<td><code>/v1/accounts/capabilities</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M009</td>
+<td>2026-11-15T18:54:14.132Z</td>
+<td>GET</td>
+<td><code>/v1/accounts/not-an-account/signing-key</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M010</td>
+<td>2026-11-15T18:54:14.745Z</td>
+<td>GET</td>
+<td><code>/v1/accounts/faucet/policy</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M011</td>
+<td>2026-11-15T18:54:15.364Z</td>
+<td>GET</td>
+<td><code>/v1/sns/policies/4097</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M012</td>
+<td>2026-11-15T18:54:16.216Z</td>
+<td>GET</td>
+<td><code>/v1/sns/policies/4098</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M013</td>
+<td>2026-11-15T18:54:16.849Z</td>
+<td>GET</td>
+<td><code>/v1/sns/policies/4099</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M014</td>
+<td>2026-11-15T18:54:17.470Z</td>
+<td>GET</td>
+<td><code>/v1/sns/names/dataspace/universal</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M015</td>
+<td>2026-11-15T18:54:18.205Z</td>
+<td>GET</td>
+<td><code>/v1/sns/names/domain/yuna.universal</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M016</td>
+<td>2026-11-15T18:54:19.079Z</td>
+<td>GET</td>
+<td><code>/v1/sns/names/dataspace/yuna</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M017</td>
+<td>2026-11-15T18:54:20.007Z</td>
+<td>GET</td>
+<td><code>/v1/accounts/onboard/plan</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M018</td>
+<td>2026-11-15T18:54:20.620Z</td>
+<td>GET</td>
+<td><code>/v1/accounts/onboarding/readiness</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M019</td>
+<td>2026-11-15T18:54:21.248Z</td>
+<td>GET</td>
+<td><code>/v1/aliases/setup/plan</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M020</td>
+<td>2026-11-15T18:54:22.073Z</td>
+<td>GET</td>
+<td><code>/v1/fees/quote</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M021</td>
+<td>2026-11-15T18:54:22.696Z</td>
+<td>GET</td>
+<td><code>/v1/events/sse</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M022</td>
+<td>2026-11-15T18:54:23.330Z</td>
+<td>GET</td>
+<td><code>/v1/connect/session</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M023</td>
+<td>2026-11-15T18:54:23.992Z</td>
+<td>GET</td>
+<td><code>/v1/mcp</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M024</td>
+<td>2026-11-15T18:54:24.626Z</td>
+<td>POST</td>
+<td><code>/v1/mcp — JSON-RPC server/discover</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M025</td>
+<td>2026-11-15T18:54:59.849Z</td>
+<td>GET</td>
+<td><code>/status</code></td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M026</td>
+<td>2026-11-15T18:55:00.967Z</td>
+<td>POST</td>
+<td><code>/v1/mcp — JSON-RPC tools/call </code>iroha.health``</td>
+<td>none (TLS verification failed)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#1-findings-in-brief">1. Findings in brief</a></li><li><a href="#2-method-and-limits">2. Method and limits</a></li><li><a href="#3-taira-summary">3. Taira summary</a></li><li><a href="#4-minamoto-summary">4. Minamoto summary</a></li><li><a href="#5-notes-on-the-findings">5. Notes on the findings</a><ol><li><a href="#51-the-signing-key-served-activation-unknown">5.1 The signing key: served, activation unknown</a></li><li><a href="#52-naming-and-what-it-costs-on-taira">5.2 Naming, and what it costs on Taira</a></li><li><a href="#53-tairas-build-and-the-specifications-source">5.3 Taira&#39;s build and the specification&#39;s source</a></li><li><a href="#54-the-minamoto-endpoint">5.4 The Minamoto endpoint</a></li><li><a href="#55-onboarding-fees-and-sponsor-programs-on-taira">5.5 Onboarding, fees and sponsor programs on Taira</a></li></ol></li><li><a href="#6-what-could-not-be-determined-without-credentials-or-operator-access">6. What could not be determined without credentials or operator access</a></li><li><a href="#7-proposed-edits-to-specmd">7. Proposed edits to SPEC.md</a></li><li><a href="#appendix-a-raw-responses">Appendix A. Raw responses</a><ol><li><a href="#a1-taira">A.1 Taira</a></li><li><a href="#a2-minamoto">A.2 Minamoto</a></li></ol></li><li><a href="#appendix-b-request-log">Appendix B. Request log</a><ol><li><a href="#b1-taira">B.1 Taira</a></li><li><a href="#b2-minamoto">B.2 Minamoto</a></li></ol></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

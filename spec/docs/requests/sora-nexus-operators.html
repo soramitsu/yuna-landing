@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Request to the SORA Nexus operators and governance — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/requests/sora-nexus-operators.html">
+<meta property="og:title" content="Request to the SORA Nexus operators and governance — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/requests/sora-nexus-operators.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html" aria-current="page">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html" aria-current="page">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#cover-note">Cover note</a></li><li><a href="#1-minamoto-endpoint-n1-release-blocker">1. Minamoto endpoint (N1, release blocker)</a></li><li><a href="#2-a-compatibility-manifest-per-network-n2-and-t7-release-blocker">2. A compatibility manifest per network (N2 and T7, release blocker)</a></li><li><a href="#3-signing-key-activation-n3-release-blocker">3. Signing-key activation (N3, release blocker)</a></li><li><a href="#4-if-taira-cannot-activate-additions-n4">4. If Taira cannot activate additions (N4)</a></li><li><a href="#5-namespace-and-alias-authority-n5-release-blocker">5. Namespace and alias authority (N5, release blocker)</a></li><li><a href="#6-credentialed-survey-n6-n8-n9-n10">6. Credentialed survey (N6, N8, N9, N10)</a></li><li><a href="#7-stability-of-acceptance-accounts-f4">7. Stability of acceptance accounts (F4)</a></li><li><a href="#reply">Reply</a></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/requests/sora-nexus-operators.md</code></p>
+    <article class="markdown">
+<h1 id="request-to-the-sora-nexus-operators-and-governance">Request to the SORA Nexus operators and governance<a class="h-anchor" href="#request-to-the-sora-nexus-operators-and-governance" aria-hidden="true" tabindex="-1">#</a></h1>
+<p><strong>Status:</strong> ready for the owner to send. <strong>Priority 1, filing R1.</strong> Not sent.
+<strong>Covers:</strong> SPEC.md 16.2 inputs N1–N6, N8–N10, T7 and F4. Funding (N7) goes to the SORAMITSU treasury separately (R7, <a href="/spec/docs/requests/owner-decisions.html">owner-decisions.md</a> section 4). The upstream change (N11) goes to the <code>../iroha</code> maintainers (R3, <a href="/spec/docs/requests/iroha-maintainers.html">iroha-maintainers.md</a>).
+<strong>Prepared from:</strong> <code>yuna</code> at <code>7b4b2c1</code> (SPEC.md Draft 7), and <code>../iroha</code> at <code>67caea8965</code>. Minamoto's endpoint was re-checked on 2026-11-26 and 2026-11-28. Updated for Draft 8 on 2026-11-28: the sender (D2), N8's timing, the wire identity at <code>dc415ed6bb</code>, and the length of the growth measurement.
+<strong>Before sending:</strong> D2 was decided on 2026-11-28: the owner sends this and receives the replies (<a href="/spec/docs/requests/received/2026-11-28-owner-1.html">record</a>). Fill in the owner's name and role below. Unless the recipients can open <code>soramitsu/yuna</code>, attach SPEC.md Draft 8 sections 4.2–4.11 and the <a href="/spec/docs/survey/network-survey-2026-11-15.html">network survey record</a>. Send everything from the cover note to the end.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Inputs</th>
+<th>Needed by (SPEC.md 16.2, 11.2)</th>
+<th>Release blocker (14.2)</th>
+<th>Closes on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>N1</td>
+<td>G4 cannot start without it</td>
+<td>Yes</td>
+<td>The operators' written origin and genesis, then YUNA's record that TLS verifies and that the anonymous survey pass ran against that origin</td>
+</tr>
+<tr>
+<td>2</td>
+<td>N2, T7</td>
+<td>Acceptance network by G0; Minamoto before G4</td>
+<td>Yes (N2)</td>
+<td>Each network's approved manifest, in writing, with evidence that YUNA's and Taga's pinned builds each decode that network's frames</td>
+</tr>
+<tr>
+<td>3</td>
+<td>N3</td>
+<td>Acceptance network by G0; Minamoto before G4</td>
+<td>Yes</td>
+<td>The written procedure, then an operator's dated read of the committed selection naming the addition, together with YUNA's applied commissioning transaction</td>
+</tr>
+<tr>
+<td>4</td>
+<td>N4</td>
+<td>G0</td>
+<td>Only if Taira cannot activate the addition</td>
+<td>The operators' written choice of route, or written confirmation that Taira can activate the addition</td>
+</tr>
+<tr>
+<td>5</td>
+<td>N5</td>
+<td>Acceptance network by G1; Minamoto before G4</td>
+<td>Yes</td>
+<td>The domain read back as registered on each network, any endorsement in writing, and evidence of the operator accounts' alias-management scope</td>
+</tr>
+<tr>
+<td>6</td>
+<td>N6, N8, N9, N10</td>
+<td>N6 by G0. N9 with the manifest evidence. N8 before YUNA's release prices or free tier are approved, and before G3 measures margins (11.2, 16.2). N10 is not needed for release.</td>
+<td>No</td>
+<td>The token and the runtime facts received, YUNA's credentialed survey record, and written answers for N8–N10</td>
+</tr>
+<tr>
+<td>7</td>
+<td>F4</td>
+<td>G2</td>
+<td>No</td>
+<td>A written statement of which networks can host partner accounts, how long each keeps its identity and state, the reset notice, and the dispositions possible at YUNA's release. The owner's written choice closes the rest of F4.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="cover-note">Cover note<a class="h-anchor" href="#cover-note" aria-hidden="true" tabindex="-1">#</a></h2>
+<blockquote>
+<p><strong>Subject: YUNA on SORA Nexus: Minamoto endpoint, manifests, signing-key activation and the <code>yuna</code> namespace</strong></p>
+<p>Hello,</p>
+<p>SORAMITSU is building YUNA, a professional network in which every member is an ordinary SORA Nexus account. YUNA's first integration gate waits on things only the network's operators and governance can provide. Four of them also block YUNA's release: a Minamoto endpoint that passes TLS verification, an approved compatibility manifest for each network, activation of <code>iroha.account.signing_key.v1</code>, and the <code>yuna</code> namespace.</p>
+<p>The request below takes each item in turn: what we observed, what we are asking for, and what written answer would settle it. Where an item depends on a governance vote or a procurement step, the date it is expected is enough for now.</p>
+<p>Could you reply to each item separately, in writing, and tell us who our contact is for each one?</p>
+<p>Thank you,
+[the owner's name and role], SORAMITSU</p>
+</blockquote>
+<hr>
+<p>YUNA is SORAMITSU's professional network. Every YUNA member is an ordinary SORA Nexus account in the public <code>universal</code> data space, with a handle such as <code>alice@yuna.universal</code>, sponsored fees and a registered off-chain signing key. The specification is SPEC.md Draft 8, and its sections 4.2 to 4.11 are the network contract (attached). YUNA uses only capabilities it has observed on the target network (4.9). Our read-only survey of 2026-11-15 (attached) could not observe Minamoto at all, and could not read several Taira facts without credentials. We ask for the following.</p>
+<h2 id="1-minamoto-endpoint-n1-release-blocker">1. Minamoto endpoint (N1, release blocker)<a class="h-anchor" href="#1-minamoto-endpoint-n1-release-blocker" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>On 2026-11-15, <code>https://minamoto.sora.org</code> failed TLS hostname verification and answered nothing. On 2026-11-16 we read the name on the certificate it presented: <code>mof2.sora.org</code>. We checked again on 2026-11-26 at 23:10 UTC, and it still presented a certificate for <code>mof2.sora.org</code>, issued by Let's Encrypt, which does not verify for <code>minamoto.sora.org</code>. Iroha's Minamoto validator configuration (<code>configs/soranexus/nexus/config.toml</code>) names the trusted peer <code>nexus.mof2.sora.org:1337</code> and binds Torii separately. That peer address is not a Torii endpoint.</p>
+<p>We ask for:</p>
+<ul>
+<li>the authoritative Minamoto Torii origin, served with a certificate that verifies for that name;</li>
+<li>the signed genesis, or an authenticated operator statement binding its digest to the production network, so that YUNA can pin the network identity from it, together with confirmation of chain discriminant 753.</li>
+</ul>
+<p><em>Settled by:</em> your written answer. We will then confirm that TLS verifies and run our anonymous survey pass against that origin.</p>
+<h2 id="2-a-compatibility-manifest-per-network-n2-and-t7-release-blocker">2. A compatibility manifest per network (N2 and T7, release blocker)<a class="h-anchor" href="#2-a-compatibility-manifest-per-network-n2-and-t7-release-blocker" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>For Taira, or whichever acceptance network you choose under item 4, and for Minamoto, we ask for an operator-approved manifest naming:</p>
+<ul>
+<li>the node release, by commit and artifact digests, with its wire schema hash, ABI hash, <code>data_model_version</code> and signed-transaction schema hash;</li>
+<li>the committed runtime selection and its active additions, including <code>iroha.account.signing_key.v1</code>;</li>
+<li>which binary each validator runs, from the deployment owner (item 6, N9);</li>
+<li>evidence that each of two client builds decodes the network's frames: decode results for captured frames from the network, identifying the frames, the build and the result. The first build is the Iroha source revision YUNA's crates are built from; we will pin it with a lock manifest and supply our decode results. The second is Taga's Iroha fork, revision <code>d0f6ad76…</code> on base <code>034c1f95…</code>, which Taga records as unqualified; Taga is asked separately to confirm its build and supply its results. That the network accepts these builds' submissions is a useful further check, but it is not this evidence.</li>
+</ul>
+<p>On 2026-11-15 Taira reported build <code>a34b1e7a60</code>, wire schema hash <code>072924c3…</code> and ABI hash <code>7531b45d…</code>. At the revision our specification reviewed (<code>a8647cfd91</code>), Iroha's own records say that Taira's binary cannot read that source's release frames (wire identity <code>9d96f872…</code>), even though that source had restored ABI <code>7531b45d…</code>. At revision <code>dc415ed6bb</code> the source pins wire identity <code>6dd75f60…</code> with the same ABI, for a coordinated decoder rollout that is not yet qualified or rolled out. No source hash establishes what a validator runs, and a matching ABI proves nothing on its own (SPEC.md 4.9).</p>
+<p><em>Settled by:</em> the approved manifest for each network, in writing, with the decode evidence. An expected vote or rollout date is recorded as such and leaves the item open.</p>
+<h2 id="3-signing-key-activation-n3-release-blocker">3. Signing-key activation (N3, release blocker)<a class="h-anchor" href="#3-signing-key-activation-n3-release-blocker" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><code>iroha.account.signing_key.v1</code> must be active on both networks. Activation cannot be read publicly. The signing-key route is served whether or not the addition is active, and answers <code>404 account_signing_key_not_found</code> for an account without a key. Please tell us:</p>
+<ul>
+<li>who may propose the activation, how it is approved, and how it is attested;</li>
+<li>the commissioning procedure. YUNA registers a key with <code>SetAccountSigningKeyV1</code> from a YUNA-owned account and keeps the transaction hash, account, public key and generation. Activation is then evidenced by your read of the committed runtime selection naming the addition, together with that applied transaction.</li>
+</ul>
+<p><em>Settled by:</em> the written procedure now. Later, your dated read of the committed selection on each network, which we record with our commissioning transaction.</p>
+<h2 id="4-if-taira-cannot-activate-additions-n4">4. If Taira cannot activate additions (N4)<a class="h-anchor" href="#4-if-taira-cannot-activate-additions-n4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Iroha's <code>status.md</code>, at revision <code>67caea8965</code> on 2026-11-26, says that activating a release addition on Taira (there, the lifecycle addition) needs a governed proposer that Taira does not have. We do not know whether the same holds for <code>iroha.account.signing_key.v1</code>. Please tell us. If it does hold, please choose one acceptance route:</p>
+<ol>
+<li>repair Taira's governance;</li>
+<li>recommission Taira with the addition in its selection, under an authorised procedure; or</li>
+<li>approve another acceptance network running the intended release configuration.</li>
+</ol>
+<p>None of these bypasses governance, and none replaces Minamoto commissioning.</p>
+<p><em>Settled by:</em> your written choice, or written confirmation that Taira can activate this addition.</p>
+<h2 id="5-namespace-and-alias-authority-n5-release-blocker">5. Namespace and alias authority (N5, release blocker)<a class="h-anchor" href="#5-namespace-and-alias-authority-n5-release-blocker" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>The <code>yuna</code> domain in <code>universal</code> on both networks. On Taira on 2026-11-15, <code>yuna.universal</code>, the data-space alias <code>yuna</code> and the root alias <code>yuna@universal</code> were all unregistered.</li>
+<li>If a domain-endorsement policy is in force (<code>alias.domain.endorsement_required</code>), the endorsement, and who grants it.</li>
+<li>Operator accounts holding <code>CanManageAccountAlias</code> for <code>yuna.universal</code>. YUNA needs this alias scope in either signup mode, for renewal and rebinding (SPEC.md 4.4, 4.5, 4.11).</li>
+<li>An onboarding configuration with a token scoped to <code>yuna.universal</code>, for the readiness read in item 6 and for sponsored onboarding if YUNA uses it. Tokens are scoped to one domain or one data space (<code>AccountOnboardingCredentialScope</code>), so the token does not replace the alias scope.</li>
+</ul>
+<p>The SORAMITSU treasury funds the registration and the renewals separately.</p>
+<p><em>Settled by:</em> the domain read back as registered on each network, any endorsement in writing, and evidence of the operator accounts' alias-management scope.</p>
+<h2 id="6-credentialed-survey-n6-n8-n9-n10">6. Credentialed survey (N6, N8, N9, N10)<a class="h-anchor" href="#6-credentialed-survey-n6-n8-n9-n10" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>YUNA supplies a funded test account. We ask for:</p>
+<ul>
+<li>an onboarding token scoped to <code>yuna.universal</code>, so that we can read <code>GET /v1/accounts/onboarding/readiness</code>;</li>
+<li>an operator read of the committed runtime selection (<code>/v1/runtime/upgrades</code> or <code>/v1/runtime/release</code>);</li>
+<li>which binary each validator runs (N9);</li>
+<li>whether superseded signing-key generations can be looked up (N10). If not, recipients keep the binding evidence they saw with each card (SPEC.md 6.2);</li>
+<li>for Minamoto, once it serves: alias prices and lease terms, the endorsement policy and the sponsored-fee schedule (N8). Until we have these, YUNA plans against a cost ceiling. YUNA needs these figures before its release prices or free tier are approved and before it measures margins; until then it plans against a cost ceiling, and its two design-partner contracts may be priced against that ceiling (SPEC.md 11.2).</li>
+</ul>
+<p><em>Settled by:</em> the token and the runtime facts, which let us record the credentialed survey pass, and your written answers on N8, N9 and N10.</p>
+<h2 id="7-stability-of-acceptance-accounts-f4">7. Stability of acceptance accounts (F4)<a class="h-anchor" href="#7-stability-of-acceptance-accounts-f4" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>YUNA's design partners will hold real accounts before release. The employer uses YUNA for at least eight consecutive weeks, and the growth measurement runs for months: at 200 first opens a week it takes about 33 weeks, longer at lower volumes and for any retest (SPEC.md 14.4). SORAMITSU has not yet chosen the network for these accounts. Taira's network id has been reset before. Please tell us:</p>
+<ul>
+<li>which networks you can support for these accounts before YUNA's release;</li>
+<li>how long each would keep its identity and state;</li>
+<li>what notice you would give before a reset;</li>
+<li>which dispositions you can support for those accounts when YUNA releases on Minamoto.</li>
+</ul>
+<p><em>Settled by:</em> your written statement. SORAMITSU then decides in writing which network partner members use, and what happens to their accounts at release.</p>
+<h2 id="reply">Reply<a class="h-anchor" href="#reply" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Please reply to each item separately and in writing. Where an item depends on a governance vote or a procurement step, the date it is expected is enough for now. YUNA records each written answer, with its date, as evidence for its first integration gate. An answer that gives a date records the date; the item stays open until the artifact arrives.</p>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#cover-note">Cover note</a></li><li><a href="#1-minamoto-endpoint-n1-release-blocker">1. Minamoto endpoint (N1, release blocker)</a></li><li><a href="#2-a-compatibility-manifest-per-network-n2-and-t7-release-blocker">2. A compatibility manifest per network (N2 and T7, release blocker)</a></li><li><a href="#3-signing-key-activation-n3-release-blocker">3. Signing-key activation (N3, release blocker)</a></li><li><a href="#4-if-taira-cannot-activate-additions-n4">4. If Taira cannot activate additions (N4)</a></li><li><a href="#5-namespace-and-alias-authority-n5-release-blocker">5. Namespace and alias authority (N5, release blocker)</a></li><li><a href="#6-credentialed-survey-n6-n8-n9-n10">6. Credentialed survey (N6, N8, N9, N10)</a></li><li><a href="#7-stability-of-acceptance-accounts-f4">7. Stability of acceptance accounts (F4)</a></li><li><a href="#reply">Reply</a></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

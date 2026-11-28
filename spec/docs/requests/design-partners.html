@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Request to design partners: one employer, one recurring event community — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/requests/design-partners.html">
+<meta property="og:title" content="Request to design partners: one employer, one recurring event community — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/requests/design-partners.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html" aria-current="page">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html" aria-current="page">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#what-yuna-is-asking-for">What YUNA is asking for</a><ol><li><a href="#the-employer-l1">The employer (L1)</a></li><li><a href="#the-event-community-l2">The event community (L2)</a></li></ol></li><li><a href="#what-we-need-back-in-writing">What we need back in writing</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#what-we-will-never-do">What we will never do</a></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/requests/design-partners.md</code></p>
+    <article class="markdown">
+<h1 id="request-to-design-partners-one-employer-one-recurring-event-community">Request to design partners: one employer, one recurring event community<a class="h-anchor" href="#request-to-design-partners-one-employer-one-recurring-event-community" aria-hidden="true" tabindex="-1">#</a></h1>
+<p><strong>Status:</strong> draft. It cannot be sent yet. <strong>Filings R6a (employer) and R6b (event community).</strong> Not sent. No partner is named: on 2026-11-28 the owner confirmed D8's planning assumption of one million members and left the partners open (<a href="/spec/docs/requests/received/2026-11-28-owner-1.html">record</a>).
+<strong>Covers:</strong> SPEC.md 16.2 inputs L1 (the employer), L2 (the event community) and the partners' side of F2 (the growth funnel's collection plan).
+<strong>Needed by:</strong> at G0, D8's choice of both partners, the owner's dated recruitment plan for each (owner checklist, row &quot;L1, L2&quot;), and the recruitment stage of R6a and R6b filed (SPEC.md Draft 8, 14.3). Before collection starts at G2, both agreements signed, priced and sized. Paying design partners are a release blocker (SPEC.md 14.2).
+<strong>Prepared from:</strong> <code>yuna</code> at <code>7b4b2c1</code> (SPEC.md Draft 7). The growth and privacy statements were checked on 2026-11-26 against SPEC.md 2.6, 6.3, 12.2 and 14.4.
+<strong>Before sending.</strong> The request goes in two stages, each logged as a separate event under R6a or R6b.</p>
+<ul>
+<li><em>Recruitment</em>, which can go as soon as D8 names the employer and the community. It asks for interest, the identities, the estimates and the dates, which feed the G0 collection plan. It can say that the price is still to be set.</li>
+<li><em>Agreement</em>, which needs a written JPY offer (O3), which Draft 8 proposes may be set against the G0 cost ceilings (SPEC.md 11.2): T6 and O3 for the employer, O3 for the event. Teams pricing beside Taga is the open half of decision D5, and the event price hypothesis is USD 1,000–5,000 per event (11.2). Before this stage the owner also confirms the commercial-acceptance target (O1). F4 must say what happens to partner members' accounts at release. Counsel's view on the measurement notices in Japan (F5) must be in hand, because collection cannot start without it.</li>
+<li>In both stages, replace the gate names with calendar dates. At recruitment these are provisional, because the partners' own estimates feed the collection plan (F2); say so. Confirm D4 in writing, or keep the &quot;What we will never do&quot; section worded as the current default, as below.</li>
+<li>A partner outside Japan also needs counsel's conclusion for its own market (14.2).</li>
+</ul>
+<p><strong>Settled by:</strong></p>
+<ul>
+<li>L1: a signed agreement naming the legal entity, the price, the seat count and seat start dates, the Taga installation and the owners of the credential issuer account.</li>
+<li>L2: a signed agreement naming the organiser, the price, the edition dates and the expected attendance.</li>
+<li>Both: a written renewal commitment, conditional on acceptance being met.</li>
+<li>The partners' side of F2: their written estimates, recorded in the collection plan as estimates, not observations.</li>
+<li>A written expression of interest is recruitment evidence only. Payment, use and renewal are later evidence for commercial acceptance (14.4).</li>
+</ul>
+<hr>
+<h2 id="what-yuna-is-asking-for">What YUNA is asking for<a class="h-anchor" href="#what-yuna-is-asking-for" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>YUNA is a professional network that starts when you meet. You exchange a card worth handing over, keep a private memory of whom you met, and turn introductions into business. Your company's contacts and leads go into Taga. We are looking for two paying partners before release: one employer and one recurring event community. Each would use YUNA for real, at the stated price, and tell us plainly whether it works.</p>
+<p>YUNA's growth depends on four rates. The first is how often a person who receives a card saves it. The second is how often they respond. The third is how often those who respond go on to join. The fourth is how often a new member shares their own card in their first week. Our targets for these rates are hypotheses, and nothing has been measured yet. Your use of YUNA is where the first measurements come from. Our reports will say that they describe your organisations, not the market as a whole (14.4). The measurement runs from the point where YUNA is feature-complete until release, which is much longer than the eight weeks of commercial acceptance below. We will give you its dates.</p>
+<h3 id="the-employer-l1">The employer (L1)<a class="h-anchor" href="#the-employer-l1" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>We need</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The contracting company's legal name</td>
+<td>It is the party to the agreement</td>
+</tr>
+<tr>
+<td>A signed agreement at the stated price, paid by invoice</td>
+<td>Commercial acceptance requires a paying partner (SPEC.md 14.4). Pre-release apps are free to install, and no payment goes through them.</td>
+</tr>
+<tr>
+<td>The legal entities in scope, the number of seats, and the week in which each group of seats starts</td>
+<td>Corporate cards and credentials are issued per employment (5.4). The measurement needs new members in two successive samples (14.4).</td>
+</tr>
+<tr>
+<td>A start date at the point where YUNA is feature-complete, and use until release</td>
+<td>Under the current target, commercial acceptance requires at least 60% of paid seats to be active in each of eight consecutive weeks. A seat is active in a week when its holder completes an exchange or a capture, opens a brief, or acts on a handoff (14.4).</td>
+</tr>
+<tr>
+<td>A written commitment to renew if acceptance is met</td>
+<td>Commercial acceptance requires each partner to commit in writing to renew (14.4)</td>
+</tr>
+<tr>
+<td>Your Taga installation, or agreement to use one set up for acceptance</td>
+<td>Contacts, leads and handoffs go into Taga (5.3, 5.4). Taga has no commercial workspaces yet (5.1).</td>
+</tr>
+<tr>
+<td>The owners who will control your credential issuer account</td>
+<td>Your organisation issues &quot;works here&quot; credentials from a dedicated account (7.4)</td>
+</tr>
+<tr>
+<td>How many of your staff will share YUNA cards, and roughly how many people outside your company each gives a card to in a typical week</td>
+<td>It sets the readout dates of the growth measurement. Each of the three web-card rates needs at least 30 sharing members. We record these figures as your estimates until they are measured (14.4).</td>
+</tr>
+<tr>
+<td>The staff who run the programme with us, and any test devices</td>
+<td>Their accounts and devices are left out of every figure (14.4)</td>
+</tr>
+<tr>
+<td>Your agreement to the growth measurement as specified</td>
+<td>Guest counting sends no persistent identifier of a visitor; a random id on each counting report is kept for 24 hours to drop retries. YUNA holds its members' accounts. It counts per shared card, and you and your staff see only pooled figures; cells with fewer than 20 units or fewer than 5 sharing members are withheld. SPEC.md 12.2 states two limits. First, for at most 28 days after each employee joins, the server holds, for that employee, whether their card reached someone in their first week. Second, a join report shows the week in which its sender joined; in a week when few people join, that and the report's timing can show which new member came from which member's share. Counsel's view on the notice this needs is pending.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Before release, your people's YUNA accounts are ordinary SORA Nexus accounts on the network SORAMITSU names for testing. We will tell you in writing, before you sign, what happens to them at release (4.2).</p>
+<p>Your employees can register their YUNA account as their Taga payout destination, but it receives no real XOR wages today. Taga has qualified no country for them, and in Japan its rules refuse an XOR wage run even with the employee's consent (5.5). Subject to counsel's conclusion for Japan, employees can still use YUNA's wallet screen for their own account.</p>
+<h3 id="the-event-community-l2">The event community (L2)<a class="h-anchor" href="#the-event-community-l2" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>We need</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The organiser's legal name</td>
+<td>It is the party to the agreement</td>
+</tr>
+<tr>
+<td>A signed agreement at the stated price for an edition, paid by invoice</td>
+<td>Commercial acceptance: the edition runs on YUNA (14.4)</td>
+</tr>
+<tr>
+<td>A written commitment to renew if acceptance is met</td>
+<td>Commercial acceptance requires each partner to commit in writing to renew (14.4)</td>
+</tr>
+<tr>
+<td>The dates of every edition between [the date YUNA is feature-complete] and [the end of qualification], and when the edition after that is planned</td>
+<td>Each measurement sample needs its own editions (14.4), and the community must recur (14.2)</td>
+</tr>
+<tr>
+<td>Expected attendance and the number of exhibitors</td>
+<td>It sizes the sample. We record these figures as your estimates until they are measured.</td>
+</tr>
+<tr>
+<td>The people who will run the programme on your side, and any test devices</td>
+<td>Their accounts and devices are excluded from the growth figures (14.4)</td>
+</tr>
+<tr>
+<td>Your agreement to an opt-in attendee directory, visible to attendees only, and to attendance credentials issued from your account</td>
+<td>7.6</td>
+</tr>
+<tr>
+<td>Your agreement to outcome reports with fixed definitions: a first open is the first time a card is opened in a browser, and a save is a vCard or wallet pass delivered</td>
+<td>7.6. A first open counts a browser, not a person. The card owner's own browser and link scanners that run scripts can count as first opens, and every report says so. Figures are pooled across sharers, cover only periods whose windows and report deadlines have passed, and withhold any cell with fewer than 20 units or fewer than 5 sharing members (2.6).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="what-we-need-back-in-writing">What we need back in writing<a class="h-anchor" href="#what-we-need-back-in-writing" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A countersigned agreement stating the price, the seats or the edition, and the dates; the renewal commitment; the names of the people who control your issuer account; and your estimates above. A reply showing interest does not settle anything: these documents do.</p>
+<h2 id="what-you-get">What you get<a class="h-anchor" href="#what-you-get" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Corporate cards, or event editions, designed in Card Studio. Capture into Taga with provenance and consent. Introductions that can become a lead, a quote and an order. Honest outcome reports. Our engineering team works directly with yours through release.</p>
+<h2 id="what-we-will-never-do">What we will never do<a class="h-anchor" href="#what-we-will-never-do" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>We will not import anyone's address book, send messages in anyone's name, or sell contact data or the relationship graph. We store no persistent identifier of a visitor who has not chosen to share their details. SPEC.md 12.2 states the limits of what the server can see (2.6, 11.5).</p>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#what-yuna-is-asking-for">What YUNA is asking for</a><ol><li><a href="#the-employer-l1">The employer (L1)</a></li><li><a href="#the-event-community-l2">The event community (L2)</a></li></ol></li><li><a href="#what-we-need-back-in-writing">What we need back in writing</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#what-we-will-never-do">What we will never do</a></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

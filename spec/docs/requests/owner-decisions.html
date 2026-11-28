@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Owner checklist: decisions and internal inputs — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/requests/owner-decisions.html">
+<meta property="og:title" content="Owner checklist: decisions and internal inputs — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/requests/owner-decisions.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html" aria-current="page">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html" aria-current="page">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    
+    <p class="doc-source">Source: <code>docs/requests/owner-decisions.md</code></p>
+    <article class="markdown">
+<h1 id="owner-checklist-decisions-and-internal-inputs">Owner checklist: decisions and internal inputs<a class="h-anchor" href="#owner-checklist-decisions-and-internal-inputs" aria-hidden="true" tabindex="-1">#</a></h1>
+<p><strong>Status:</strong> for the owner. Nothing here goes outside SORAMITSU except the treasury request in section 4, which is filing R7 in the <a href="/spec/docs/requests/README.html#filing-plan">filing plan</a>. Recorded so far: D2, and D8's member assumption, on 2026-11-28 (<a href="/spec/docs/requests/received/2026-11-28-owner-1.html">record</a>). Nothing else below has been decided.
+<strong>Covers:</strong> SPEC.md 16.2 inputs F1, F2, F3, F4, F6, F7, F8, T6, L3, L4, N7 and O1–O4, and the domain half of C4. Also decisions D2 (decided) and D8 (partners still open) in 16.1, and the growth-protocol freeze (14.3, 14.4), which has no row in 16.2. Section 5 lists the decisions that stand at their defaults.
+<strong>Prepared from:</strong> <code>yuna</code> at <code>7b4b2c1</code> (SPEC.md Draft 7). Checked on 2026-11-26 against SPEC.md 14.3, 14.4 and 16.2, and updated on 2026-11-28 for SPEC.md Draft 8 and the owner's decisions of that day; the record is <a href="/spec/docs/requests/g0-status.html">g0-status.md</a>.</p>
+<p><strong>How a row closes.</strong> A row closes only when your decision or input exists in writing, with a date, and is entered in the <a href="/spec/docs/requests/README.html#replies-and-decisions-received">replies and decisions log</a> with a link to that record. Nothing else closes a row: not a plan, an expectation, a default or this checklist. Figures that depend on partners who are not yet named are recorded as assumptions and labelled as such (14.3). The four growth-funnel thresholds stay hypotheses whatever is decided at G0, because G0 freezes how they are tested, not their values (14.4).</p>
+<h2 id="1-needed-by-g0">1. Needed by G0<a class="h-anchor" href="#1-needed-by-g0" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decide or supply</th>
+<th>Why it is needed</th>
+<th>Needed by</th>
+<th>Spec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D2</td>
+<td><strong>Decided 2026-11-28.</strong> The owner secures the network blockers, sends R1 and receives its replies, and approves the budgets R7 requests (<a href="/spec/docs/requests/received/2026-11-28-owner-1.html">record</a>).</td>
+<td>Four of these are release blockers. Filings R1 and R7 needed a named sender who receives the replies.</td>
+<td>Done; R1 and R7 can now be sent</td>
+<td>4.11, 14.2, 16.1</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>Name the Workstream 15 (Growth) lead. The lead owns the funnel definitions, the instrumentation and the evidence record, and lists the excluded accounts and devices: test accounts, SORAMITSU staff accounts, design-partner programme staff accounts, and test devices</td>
+<td>G0 names the evidence owner. The exclusions in 14.4 depend on this list.</td>
+<td>G0</td>
+<td>14.3, 14.4, 16.2</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>The collection plan: who recruits the design partners and by when; the first opens, sharing members, new members and event editions expected for each sample; the design effect assumed; and the enrolment cutoffs, maturity dates, report deadlines, readouts and fallback dates. Mark every figure as observed, committed by a partner in writing, or assumed.</td>
+<td>G0 records it, and the readout dates come from it. At the hypotheses, the join rate needs about 3,620 first opens across both samples and first-week sharing needs 462 new members. As an illustration only (no partner has estimated a volume), under Draft 8's rules the join path takes about 33 weeks at 200 first opens a week, or 51 at 100, before any wait for a fixed date. Nothing has been observed.</td>
+<td>G0</td>
+<td>14.3, 14.4, 16.2</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>Freeze the growth protocol in writing, either as SPEC.md 14.4 states it or with the changes you choose. The freeze covers: (1) the definitions and exclusions; (2) the counting fixtures in <a href="/spec/docs/acceptance/growth-counting-fixtures.html">growth-counting-fixtures.md</a>, named by commit, with every row assigned to journey 37 or 38 as that file states; (3) the baseline and G3 sample sizes; (4) the cluster unit, which is the sharing member, the design-effect method, and the 95% Wilson interval at effective size; (5) the enrolment cutoffs, readouts and fallback dates from F2; (6) the decision rule and the retest rule; (7) that a direct install through pre-release distribution stands for a store install in journey 33. Confirm or change the values Draft 7 adopted as proposals: the 5-sharer cell minimum, the 30-sharer floor, the 14-day report lag, the 7-day join-report delay and the credit-selection rule. Confirm or change Draft 8's proposals: G3 enrolment only after each rate's F6 decision, in finite intervals fixed at G0 with fallback dates for a short sample; 30 sharers as part of a web-card retest's G3 size; one join-credential key per membership week, recorded in advance in a log others witness, retired 13 weeks after the week, and the exposure it brings (12.2); the pooled counts of late and outside-30-day join reports, late first-week reports and unreconciled join claims; the hand-off as the end of a browser's engagement, and engagement counted for a join only before INV-6; deletion of an account ending all counting on its tokens, erasing its first-week record, and taking its sharers out of later web-card readouts; credit chosen only among the cards carried, the first completed import winning; a lost first-open reply ending that card's counting in that browser; the shown-zero exception to withholding (2.6); and the retention of the share-back relay's digest, the cached counting replies and the pending join credits (12.2). The persistent-miss rule stays as written: a valid retest that is not a miss clears the miss without a decision. Decide whether join reports go through an independently operated relay, so that no single operator sees both the source address and the token; Appendix D leaves this as your option.</td>
+<td>G0 freezes the protocol, not the thresholds. Draft 8 addresses the findings that stood against Draft 7, and its revision after review the findings against Draft 8 (<a href="/spec/docs/requests/g0-status.html#4-the-19-findings-against-draft-7-and-what-draft-8-did">g0-status.md sections 4 and 5.1</a>). What is still open is listed in <a href="/spec/docs/requests/g0-status.html#6-findings-for-the-next-draft">section 6</a>; any item that bears on the protocol must be settled in a new draft, or accepted by you in writing, before the freeze.</td>
+<td>G0</td>
+<td>14.3, 14.4, 14.5</td>
+</tr>
+<tr>
+<td>O4</td>
+<td>A production cost ceiling for each cost item in 11.2 that is not yet known: Minamoto's alias lease and renewal, sponsored identity transactions on Minamoto, AI usage, storage and sync, recovery support, store commission, and hardware returns</td>
+<td>G0 sets these ceilings. Actual Minamoto figures (operators' item N8) replace them before release prices and the free tier are approved, and before G3 measures margins. Draft 8 proposes that the two design-partner offers may be priced against them (O3).</td>
+<td>G0</td>
+<td>11.2, 16.2</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>Choose the employer and the event community. <strong>The member assumption is decided:</strong> on 2026-11-28 you confirmed one million members (<a href="/spec/docs/requests/received/2026-11-28-owner-1.html">record</a>).</td>
+<td>Capacity, cost, pricing and the funnel sample all follow from it. R6a and R6b cannot be sent until the partners are chosen, and G0 needs their recruitment stage filed (14.3).</td>
+<td>G0, for the recruitment plans and filings in L1 and L2, and for O2</td>
+<td>14.2, 14.3, 16.1</td>
+</tr>
+<tr>
+<td>L1, L2 (plan)</td>
+<td>A dated recruitment plan for the employer and for the event community: who approaches whom, and the date by which each is signed, priced and sized. A partner outside Japan also needs counsel's conclusion for its market (14.2).</td>
+<td>G0 needs both plans and the recruitment stage of R6a and R6b filed. The signed agreements are needed before collection starts at G2, and the partners are a release blocker.</td>
+<td>G0</td>
+<td>14.2, 14.3, 16.2</td>
+</tr>
+<tr>
+<td>O1</td>
+<td>Confirm or change every numeric target in 14.4 other than the growth funnel</td>
+<td>G0 confirms these targets, and they then become the contract</td>
+<td>G0</td>
+<td>14.3, 14.4</td>
+</tr>
+<tr>
+<td>O2</td>
+<td>Inputs to the frozen workload profile: partner seats, event sizes, the member assumption, and a priced hardware budget</td>
+<td>The G0 capacity test uses them, and that test also decides D6</td>
+<td>G0</td>
+<td>14.4, D6</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>Agree with Taga's owners when Taga expects its own commercial release relative to YUNA's G5, and whether the employer will be Taga's first workspace. R2 asks Taga's half (Q5).</td>
+<td>&quot;Taga's existing workspaces&quot; in D11 is empty until Taga releases</td>
+<td>G0</td>
+<td>5.1, D11</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>SORAMITSU's own programme: who runs it, which staff and teams get corporate cards, and which events are held, where and when</td>
+<td>It is part of the decided launch cohort (D11). Staff in this programme go on F1's exclusion list, so the opens of their cards count toward no funnel sample.</td>
+<td>G0</td>
+<td>2.6, 14.4, 16.2</td>
+</tr>
+<tr>
+<td>N7</td>
+<td>The treasury request in section 4. Under D2 you approve the budgets; the treasury states what it can fund and funds it.</td>
+<td>The G0 commissioning transaction needs a funded YUNA account on the acceptance network. Minamoto funding is a release blocker.</td>
+<td>G0 for the acceptance network's commissioning account; see section 4</td>
+<td>4.9, 14.2, 14.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="2-needed-before-partner-contracts-collection-or-release">2. Needed before partner contracts, collection or release<a class="h-anchor" href="#2-needed-before-partner-contracts-collection-or-release" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decide or supply</th>
+<th>Why it is needed</th>
+<th>Needed by</th>
+<th>Spec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T6</td>
+<td>Teams pricing beside Taga, in JPY. Compare it with Taga's USD 10 standard rate and USD 7.50 referred rate per employee.</td>
+<td>No partner contract can state a price without it. R6a's agreement stage cannot be sent until it is set; its recruitment stage can.</td>
+<td>Before a design-partner contract</td>
+<td>5.6, 11.2, 16.1 (D5)</td>
+</tr>
+<tr>
+<td>O3</td>
+<td>Written JPY offers for the two partner contracts, and approved JPY release prices for every paid line</td>
+<td>Commercial acceptance requires each partner to pay &quot;the stated price&quot;. Draft 8 proposes that the partner offers may be set against the O4 ceilings, while release prices wait for actual Minamoto costs (N8).</td>
+<td>Partner offers before each agreement; release prices after N8</td>
+<td>11.2, 14.4, 16.2</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Request pre-release distribution of the apps to guests and partner members, through TestFlight and Google Play testing</td>
+<td>Collection starts at G2, before store release. The collection runs for months, so the builds must stay installable for that whole time. R5b asks Apple and Google. A join rate measured through pre-release distribution may not hold for store installs, and the record will say so.</td>
+<td>G2, before collection</td>
+<td>14.4, 16.2</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Choose the network on which partner members hold accounts before release, and decide what happens to those accounts at G5. R1 item 7 asks the operators which networks they can support, for how long, with what reset notice, and with which dispositions at release.</td>
+<td>Partners use YUNA for eight weeks or more before release, and Taira's network id has been reset before</td>
+<td>G2</td>
+<td>4.2, 14.4, 16.2</td>
+</tr>
+<tr>
+<td>C4 (domain)</td>
+<td>Choose the production domain for the card host and the apps, with counsel's advice (R4), and register it (filing R8)</td>
+<td>Counsel clears the marks, but registering the domain is SORAMITSU's own act. The registration record is the evidence.</td>
+<td>Release; release blocker</td>
+<td>6.3, 14.2, 16.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="3-later">3. Later<a class="h-anchor" href="#3-later" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These rows are in this checklist's scope now so that none of them is decided by silence. None of these later decisions can be made early.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 3">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decide or supply</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F6</td>
+<td>Confirm or change each growth threshold in writing, together with the first opens per member a year at which the engaged route alone gives K = 1 (40 at the hypotheses). If a threshold changes, record its recomputed G3 sample size and boundaries with the decision.</td>
+<td>Once, at that rate's met baseline readout. Under Draft 8 its G3 sample starts only after the decision (14.4, 16.2).</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>For each rate that is undecided at its G3 readout, decide in writing, on the recorded figures, whether it stands as confirmed or as a miss. For each rate that stands as a miss, record the change to the product or the launch programme that addresses it, and the date, fixed in advance, on which a new sample of the G3 size is read out. Until that retest is not a miss, the miss blocks G5. F7 cannot change a threshold, which changes only at the baseline (F6).</td>
+<td>At the G3 readout (14.3, 14.4, 16.2). No rate is compared with its threshold before its readout.</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>After a valid retest that is a miss, record the next change that addresses it and fix the next readout date. You make no decision on a retest that is not a miss: it clears the miss (14.4). F8 cannot change a threshold or make a miss stand as confirmed.</td>
+<td>After that retest's readout, before the next retest enrols. F7 stays at the G3 readout.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="4-request-to-the-soramitsu-treasury-n7-filing-r7">4. Request to the SORAMITSU treasury (N7, filing R7)<a class="h-anchor" href="#4-request-to-the-soramitsu-treasury-n7-filing-r7" aria-hidden="true" tabindex="-1">#</a></h2>
+<blockquote>
+<p><strong>Subject: YUNA network budgets: sponsor programs, renewals, the <code>yuna</code> domain and AI</strong></p>
+<p>YUNA needs the following budgets on the acceptance network (Taira, unless the SORA Nexus operators choose another) and on Minamoto (SPEC.md 4.5, 4.6, 4.9, 11.2, 14.2):</p>
+<ul>
+<li>XOR for a YUNA commissioning account on each network. The account registers a signing key, and that applied transaction, together with an operator's read of the committed runtime selection naming the addition, is the evidence that <code>iroha.account.signing_key.v1</code> is active.</li>
+<li>The registration of the <code>yuna</code> domain in <code>universal</code>, and its renewal.</li>
+<li>Funding for three fee sponsor programs: members, onboarding and recovery. Each holds at least 30 days of projected spend, with an alert at 14 days.</li>
+<li>A separate alias-renewal budget holding at least 60 days of projected spend.</li>
+<li>The AI budget, one budget across both networks, under the AI provider contract.</li>
+</ul>
+<p><strong>When.</strong> On the acceptance network, the commissioning account is needed by G0. The domain and the sponsor programs are needed by G1, when the first member signs up. The renewal budget is needed before acceptance journeys 6 and 15 run. On Minamoto, the commissioning account, the domain, sponsor funding and the renewal budget are release blockers, needed before G4. The AI budget is needed with the AI provider contract, which is also a release blocker.</p>
+<p><strong>How much.</strong> At Taira's price, alias rent alone is 0.5 XOR per member per year, which is 500,000 XOR a year at the planning assumption of one million members. Minamoto's prices are not yet known; our request to the SORA Nexus operators (R1) asks for them. Until they answer, G0 sets a production cost ceiling for each item, and the amounts are sized from the workload profile frozen at G0.</p>
+<p>On 28 November (UTC) I took responsibility for approving these budgets (decision D2). Please propose in writing the amount for each, per network, with the projected spend it assumes, and how top-ups are authorised, for my written approval. We will record the funded balances as we read them back on each network.</p>
+</blockquote>
+<h2 id="5-open-decisions-standing-at-their-defaults">5. Open decisions standing at their defaults<a class="h-anchor" href="#5-open-decisions-standing-at-their-defaults" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>These can proceed at their defaults. They are listed so that none is decided by silence. A default is a proposal, not a decision (16).</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 4">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Naming: a <code>yuna</code> domain in <code>universal</code>, or a YUNA data space</td>
+<td>Domain</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Financial boundary</td>
+<td>Identity wallet, fiat commerce</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Privacy promise, including the growth measurement rules in 2.6 and 6.3 (members see no passive counts of their own shares) and the three exposures 12.2 states: a join report's credential shows the membership week of its sender, which during the partner sample can show who came from whose share, and does in a week with one unseeded new member; the first-week result is held per member until the week's count closes, at most 28 days; and code on a guest page could read what a guest types</td>
+<td>As stated</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Database</td>
+<td>Decided by the G0 capacity test</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>AI provider</td>
+<td>Claude</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>Account keys only in native apps</td>
+<td>As stated</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>Handle rebinding for recovery where the ledger refuses controller replacement</td>
+<td>Use it, under 4.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+    </article>
+  </main>
+  
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Fixture review against SPEC.md Draft 8 (0cf9f5b) — YUNA specification</title>
+<meta name="description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<link rel="canonical" href="https://yuna.soramitsu.co.jp/spec/docs/reviews/opus-draft8-fixtures-review-1.html">
+<meta property="og:title" content="Fixture review against SPEC.md Draft 8 (0cf9f5b) — YUNA specification">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuna.soramitsu.co.jp/spec/docs/reviews/opus-draft8-fixtures-review-1.html">
+<meta property="og:description" content="Working drafts of the YUNA 己結 specification, published by SORAMITSU.">
+<meta name="theme-color" content="#b332e6">
+<link rel="icon" href="/favicon.ico" sizes="16x16">
+<link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/base.css?v=8783bff">
+<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+</head>
+<body class="docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
+    <nav class="header-nav" aria-label="Site">
+      <a href="/en/">About</a>
+      <a href="/card/?lang=en">Prototype</a>
+      <a href="/" lang="ja" hreflang="ja">日本語</a>
+    </nav>
+  </div>
+  <div class="draft-note" role="note">
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+  </div>
+</header>
+<div class="docs-layout has-toc">
+  <nav class="docs-nav docs-nav-wide" aria-label="Documents">
+    <ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html" aria-current="page">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul>
+  </nav>
+  <main id="main" class="doc-main" tabindex="-1">
+    <details class="docs-nav-narrow">
+      <summary>All documents</summary>
+      <nav aria-label="Documents"><ul class="nav-top"><li><a href="/spec/index.html">Overview</a></li><li><a href="/spec/SPEC.html">Specification (SPEC.md)</a></li></ul>
+<h2 class="nav-group">Outside requests (docs/requests)</h2><ul><li><a href="/spec/docs/requests/README.html">Outside requests for G0</a></li><li><a href="/spec/docs/requests/g0-status.html">G0 status and closing evidence</a></li><li><a href="/spec/docs/requests/commercial-counterparts.html">Requests to commercial counterparts</a></li><li><a href="/spec/docs/requests/counsel.html">Request to counsel</a></li><li><a href="/spec/docs/requests/design-partners.html">Request to design partners: one employer, one recurring event community</a></li><li><a href="/spec/docs/requests/iroha-maintainers.html">Request to the ../iroha maintainers</a></li><li><a href="/spec/docs/requests/owner-decisions.html">Owner checklist: decisions and internal inputs</a></li><li><a href="/spec/docs/requests/sora-nexus-operators.html">Request to the SORA Nexus operators and governance</a></li><li><a href="/spec/docs/requests/taga-release-contract.html">Request to Taga&#39;s release-contract owner: adopt YUNA&#39;s CRM change (D5)</a></li></ul>
+<h2 class="nav-group">Received (docs/requests/received)</h2><ul><li><a href="/spec/docs/requests/received/2026-11-28-owner-1.html">Owner decisions of 2026-11-28: D2 and D8&#39;s member assumption</a></li></ul>
+<h2 class="nav-group">Review records (docs/reviews)</h2><ul><li><a href="/spec/docs/reviews/codex-astra-consult-1.html">codex-astra-consult-1</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-2.html">codex-astra-consult-2</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-3.html">codex-astra-consult-3</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-4.html">YUNA Draft 5 adversarial review — growth measurement and guest handoff</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-5.html">Adversarial review of YUNA Draft 6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-6.html">codex-astra-consult-6</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-7.html">YUNA Draft 8 — proposed resolutions for G0</a></li><li><a href="/spec/docs/reviews/codex-astra-consult-8.html">YUNA Draft 8 adversarial review</a></li><li><a href="/spec/docs/reviews/fable-fixtures-recheck-1.html">Fixture recheck against SPEC.md Draft 7 (08f3373)</a></li><li><a href="/spec/docs/reviews/fable-growth-measurement-1.html">YUNA growth funnel: measurement contract (proposal)</a></li><li><a href="/spec/docs/reviews/fable-requests-growth-check-1.html">Review record: growth, privacy and launch-cohort requests against SPEC.md Draft 7 (7b4b2c1)</a></li><li><a href="/spec/docs/reviews/opus-d5-d11-evidence-1.html">D5 and D11: evidence, limits and outstanding inputs</a></li><li><a href="/spec/docs/reviews/opus-draft6-taga-review-1.html">Request to Taga: adopt YUNA&#39;s CRM change (D5)</a></li><li><a href="/spec/docs/reviews/opus-draft8-fixtures-review-1.html" aria-current="page">Fixture review against SPEC.md Draft 8 (0cf9f5b)</a></li><li><a href="/spec/docs/reviews/opus-growth-draft6-review-1.html">YUNA Draft 6: growth measurement review and counting fixtures</a></li></ul>
+<h2 class="nav-group">Acceptance (docs/acceptance)</h2><ul><li><a href="/spec/docs/acceptance/growth-counting-fixtures.html">Growth counting fixtures</a></li></ul>
+<h2 class="nav-group">Network survey (docs/survey)</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15.html">SORA Nexus network survey, 2026-11-15</a></li></ul>
+<h2 class="nav-group">Survey evidence</h2><ul><li><a href="/spec/docs/survey/network-survey-2026-11-15/README.html">Evidence for the network survey of 2026-11-15</a></li></ul>
+<h2 class="nav-group">Reference (docs/reference)</h2><ul><li><a href="/spec/docs/reference/yuna-spec-v0-chatgpt.html">YUNA spec v0 (ChatGPT shared conversation &quot;Design YUNA App&quot;)</a></li></ul></nav>
+    </details>
+    <details class="toc-narrow"><summary>Contents of this page</summary><nav aria-label="Contents"><ol class="toc-list"><li><a href="#a-blocking-the-freeze">A. Blocking the freeze</a></li><li><a href="#b-wrong-but-not-blocking">B. Wrong, but not blocking</a></li><li><a href="#c-wording">C. Wording</a></li><li><a href="#d-draft-8-rules-pinned-by-no-row-and-the-rows-to-add">D. Draft 8 rules pinned by no row, and the rows to add</a></li><li><a href="#e-setup-block">E. Setup block</a></li><li><a href="#f-g0-statusmd-32-and-6">F. g0-status.md §3.2 and §6</a></li><li><a href="#g-recomputation">G. Recomputation</a></li></ol></nav></details>
+    <p class="doc-source">Source: <code>docs/reviews/opus-draft8-fixtures-review-1.md</code></p>
+    <article class="markdown">
+<blockquote>
+<p>Claude Opus 5.5, run read-only on 2026-11-28 against <code>0cf9f5b</code> (SPEC.md Draft 8), standing in for Claude Fable 5.2, which had reached its usage limit (it resets on 2 December). Prompt: verify the 113 counting fixtures against Draft 8 and journeys 32–38, recompute every cell and the decision-rule numbers, and check g0-status.md sections 3.2 and 6. Recorded verbatim; what the revision after review applied is in <code>docs/requests/g0-status.md</code> section 5.1.</p>
+</blockquote>
+<h1 id="fixture-review-against-specmd-draft-8-0cf9f5b">Fixture review against SPEC.md Draft 8 (<code>0cf9f5b</code>)<a class="h-anchor" href="#fixture-review-against-specmd-draft-8-0cf9f5b" aria-hidden="true" tabindex="-1">#</a></h1>
+<p><strong>Scope.</strong> I checked <code>docs/acceptance/growth-counting-fixtures.md</code> (rows 1–113, setup and columns) against SPEC.md 2.6, 6.3, 12.2, 12.3, 14.3/14.4, journeys 32–38 and §15, and checked g0-status.md §3.2 and §6. I made no repository edits.</p>
+<p><strong>SPEC.md changed under me.</strong> The working-tree SPEC.md was modified, uncommitted, partway through the review. For example, 12.2 now says &quot;and the reply it was given&quot; and has a &quot;Timely join credits awaiting the weekly application&quot; row. Everything below is against the committed text, saved as <code>[scratchpad]/review8/spec8.md</code>. Line numbers (&quot;l.&quot;) refer to that file.</p>
+<p><strong>Headline.</strong></p>
+<ul>
+<li><strong>Recomputed cells:</strong> every FO/S/E/J/U/W/Wd/Kn/Kd cell matches Fable's proposal, and apart from rows 83 and 95 they follow from Draft 8.</li>
+<li><strong>Decision-rule numbers:</strong> every number in rows 99–113 recomputes exactly (z = 1.96, d as 14.4 states it). The one caveat is row 100, whose inputs do not fix d.</li>
+<li><strong>Problems:</strong>
+<ul>
+<li>five rows are wrong or give no single result under Draft 8;</li>
+<li>one Draft 8 rule contradicts the owner's miss constraint;</li>
+<li>Draft 8 leaves two retest and privacy outcomes undefined;</li>
+<li>about 20 Draft 8 rules are pinned by no row.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="a-blocking-the-freeze">A. Blocking the freeze<a class="h-anchor" href="#a-blocking-the-freeze" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>A1. Retest settlement contradicts the miss rule and the owner's constraint (rows 112, 113; 14.4 l.1295; 14.3 G5 l.1228).</strong></p>
+<ul>
+<li>What 14.4 l.1295 says:
+<ul>
+<li>&quot;A miss blocks G5 until a new sample of the G3 size … is not a miss.&quot;</li>
+<li>Outcomes are &quot;confirmed … a <strong>miss</strong> when the whole interval is below … Anything else is <strong>undecided</strong>.&quot;</li>
+<li>Then: &quot;An undecided retest is settled by a rule frozen at G0 … stands as confirmed if its estimate is at or above the threshold and as a miss otherwise, and a web-card retest with fewer than 30 sharing members stands as a miss.&quot;</li>
+</ul>
+</li>
+<li>Row 112's retest is undecided, so by the first two sentences it &quot;is not a miss&quot; and lifts the block.</li>
+<li>By the third sentence it &quot;stands as a miss&quot;, and G5 says &quot;while any rate stands as a miss, G5 does not pass.&quot; Row 113 has the same conflict.</li>
+<li>So Draft 8 narrows the owner's constraint (&quot;blocks G5 until a retest … is not a miss&quot;). g0-status §4 says &quot;the miss rule [is] kept as instructed&quot;, which is not accurate.</li>
+<li>The owner must choose one of two options:
+<ul>
+<li><strong>(a) Accept the proposal.</strong> Reword the block sentence to &quot;…until a retest … stands as confirmed under the retest rule below&quot;, with the owner explicitly accepting the narrowing. Rows 112 and 113 stand.</li>
+<li><strong>(b) Keep the constraint literally.</strong> Every undecided retest &quot;is not a miss&quot; and must stand as confirmed, because F7 cannot be repeated and G5 needs &quot;standing as confirmed&quot;. Replace rows 112 and 113 as follows, and the 221 case of new row 126 then also stands as confirmed:</li>
+</ul>
+</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 1">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Inputs</th>
+<th>FO</th>
+<th>S</th>
+<th>E</th>
+<th>J</th>
+<th>U</th>
+<th>W</th>
+<th>Wd</th>
+<th>Kn</th>
+<th>Kd</th>
+<th>Also expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>112</td>
+<td>Retest, undecided below the threshold</td>
+<td>As 109, but 145 saves of 369 (39.30%), still undecided</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>The retest is not a miss: the miss is cleared and save stands as confirmed, with no new decision. The record keeps the interval, the estimate below 40% and &quot;undecided&quot;. Save no longer blocks G5</td>
+</tr>
+<tr>
+<td>113</td>
+<td>Retest below the sharer floor</td>
+<td>As 109, but the retest's first opens come from 29 sharers</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Undecided, as any web-card result from fewer than 30 sharers is, so not a miss: as 112</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>A2. Row 95 contradicts the setup and the calendar anchor, and its band cannot reach the join report.</strong></p>
+<ul>
+<li><strong>Setup conflict.</strong> Setup l.16 says &quot;A reached INV-6 at t0 − 10 days … every first open of their tokens below falls inside all four of the owner's K windows.&quot; Setup l.27 says &quot;Journey 38 loads the rows with t0 = 2027-03-15T12:00:00Z.&quot;</li>
+<li>Row 95 moves A's INV-6 and puts t0 (B1's open) at 11:59:59 on D + 30. That can never equal 12:00:00 under the anchor.</li>
+<li><strong>Band chain.</strong> The text never carries the band from the server to the app:
+<ul>
+<li>6.3 l.667: the page keeps &quot;the flag, the token first opened, and the server's time of that first open&quot;. The band is returned but is not among what the page keeps.</li>
+<li>l.671: the hand-off carries &quot;its token, the server's time of its first open …, and whether this browser engaged&quot;. No band.</li>
+<li>l.673: the join report must carry &quot;its owner-age band&quot;.</li>
+</ul>
+</li>
+<li><strong>Fix.</strong> Add the band to the fields kept in l.667 and to the hand-off in l.671. Add &quot;unless the row says otherwise&quot; to setup l.16. Replace row 95:</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 2">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Inputs</th>
+<th>FO</th>
+<th>S</th>
+<th>E</th>
+<th>J</th>
+<th>U</th>
+<th>W</th>
+<th>Wd</th>
+<th>Kn</th>
+<th>Kd</th>
+<th>Also expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>95</td>
+<td>K's age boundary</td>
+<td>In this row A reached INV-6 at t0 − 30 d + 1 s. The server records B1's first open of T1 at t0, 1 s before A is 30 days old, and B2's at t0 + 1 s, exactly 30 days after A's INV-6. N1 carries from B1 and N2 from B2, each with credit, each reaching INV-6 10 days after its first open</td>
+<td>+2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+2</td>
+<td>+2 A</td>
+<td>+2</td>
+<td>The server returns band under 30 to B1 and under 90 to B2, and each hand-off and join report carries its band. N1's credit counts in A's K at ages 30, 90, 180 and 365; N2's at 90, 180 and 365 only. The band is set from elapsed time when the server records the first open, not from dates (6.3, 14.4). In the hand check A's INV-6 is 2027-02-13T12:00:01Z</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>A3. Row 83's Wd and Kd break the counters rule.</strong></p>
+<ul>
+<li>Setup l.26: &quot;Every row starts from empty counters, except that A and Bm are already counted in Wd and Kd.&quot;</li>
+<li>S joins at t0 − 10 d inside the row, so loading S adds Wd +1 and Kd +1 for S's cohort. The row shows only N's.</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 3">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Inputs</th>
+<th>FO</th>
+<th>S</th>
+<th>E</th>
+<th>J</th>
+<th>U</th>
+<th>W</th>
+<th>Wd</th>
+<th>Kn</th>
+<th>Kd</th>
+<th>Also expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>83</td>
+<td>Credit to a seat member's token</td>
+<td>Member S joined through a Teams seat at t0 − 10 d, is already counted in Wd and Kd for its own week and cohort, as A is, and owns T7. B1 first-opens T7 at t0 without engaging; N, who has no seat, carries it with credit; m0 = t0 + 10 d</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1 S</td>
+<td>+1 N</td>
+<td>The credit counts in K for S's cohort, which is its month × Teams seat. A seat stops the joiner being a credit, not the owner earning one</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>A4. Row 79 does not give a single result.</strong></p>
+<ul>
+<li>6.3 l.673: &quot;The report is sent at a random time within 7 days of INV-6, or at the next launch after that&quot;. Also: &quot;It sends none if … no carried card can be credited.&quot;</li>
+<li>The import happens at m0 + 1 h. If the random time falls before it, the text says no report is sent.</li>
+<li>6.3 also never says what the app does when an import comes after its report time, or after day 7. Add a sentence for that, and fix the row's inputs:</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 4">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Inputs</th>
+<th>FO</th>
+<th>S</th>
+<th>E</th>
+<th>J</th>
+<th>U</th>
+<th>W</th>
+<th>Wd</th>
+<th>Kn</th>
+<th>Kd</th>
+<th>Also expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>79</td>
+<td>Import after INV-6, first open before it</td>
+<td>Fixture 24; N installs and signs up without <strong>Open in the app</strong>, m0 = t0 + 5 d; at m0 + 1 h N returns to B1 and carries C1 with credit; the report's random time falls at m0 + 3 d</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1 A</td>
+<td>+1 N</td>
+<td>The first open came before INV-6, and less than 30 days before it, so the report is sent at m0 + 3 d and credited as in fixture 28</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>A5. Row 100's inputs do not fix d.</strong></p>
+<ul>
+<li>Spreading the first opens evenly does not fix d. If the 1,636 engaged first opens sit in 14 sharers, d ≈ 125 and the result is undecided (<code>rule.py</code>).</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 5">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Inputs</th>
+<th>FO</th>
+<th>S</th>
+<th>E</th>
+<th>J</th>
+<th>U</th>
+<th>W</th>
+<th>Wd</th>
+<th>Kn</th>
+<th>Kd</th>
+<th>Also expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>Interval exactly at the threshold</td>
+<td>Engagement: 15,625 first opens over 125 sharers, 125 each, with 1,636, 1,635, 1,489 and 1,488 engaged, each spread as evenly as whole numbers allow (every sharer 13 or 14, or 11 or 12)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>The ratio is 0.006 to 0.008, so d is clamped at 1. 1,636: the lower bound is exactly 10%; confirmed. 1,635: undecided. 1,489: the upper bound is exactly 10%, which is not below it; undecided. 1,488: miss. Computed by 14.4's exact comparison with z = 1.96</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>A6. Draft 8 leaves two outcomes undefined, so no row can pin them.</strong></p>
+<ul>
+<li>l.1295: &quot;A retest that falls short of its sample, or fails a privacy journey, leaves the miss standing.&quot; It does not say whether a short retest is read again at a fallback date (as a short G3 sample is) or needs F8.</li>
+<li>l.1295 says a privacy-failed G3 sample &quot;is not confirmed&quot;, and 14.3 G3 (l.1226) says it &quot;keeps the gate open&quot;. Neither says how the rate gets back to a readout.</li>
+</ul>
+<p><strong>A7. 14.4 l.1272 says the fixtures pin every rule, but about 20 Draft 8 rules have no row.</strong> They are listed in section D, with rows 114–128 to add.</p>
+<hr>
+<h2 id="b-wrong-but-not-blocking">B. Wrong, but not blocking<a class="h-anchor" href="#b-wrong-but-not-blocking" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>B1. Row 108's expected result is wrong for part of its input.</strong></p>
+<ul>
+<li>The inputs are first opens &quot;dated on or before F&quot;, which includes baseline units. Yet the row expects &quot;left out of both samples&quot;.</li>
+<li>l.1295 puts only &quot;units that arrive while the baseline matures or awaits its decision&quot; in neither sample.</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 6">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Inputs</th>
+<th>FO</th>
+<th>S</th>
+<th>E</th>
+<th>J</th>
+<th>U</th>
+<th>W</th>
+<th>Wd</th>
+<th>Kn</th>
+<th>Kd</th>
+<th>Also expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>108</td>
+<td>G3 units after the F6 decision</td>
+<td>Save's baseline enrolment cutoff is date C, and its F6 decision is recorded on UTC date F, after C. First opens dated after C and on or before F are offered to the G3 sample, and a G3 figure is asked for before the decision is recorded</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>First opens dated after C and on or before F belong to neither sample; the G3 sample starts with first opens dated F + 1. No G3 figure is computed before the decision</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>B2. Row 109's R lets the start date be backdated.</strong></p>
+<ul>
+<li>The row says &quot;records the change as in effect on date R&quot;.</li>
+<li>l.1295 counts from &quot;the UTC date on which the evidence owner records that the change took effect&quot;, which is the recording date. No row tests that earlier units are excluded.</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 7">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Inputs</th>
+<th>FO</th>
+<th>S</th>
+<th>E</th>
+<th>J</th>
+<th>U</th>
+<th>W</th>
+<th>Wd</th>
+<th>Kn</th>
+<th>Kd</th>
+<th>Also expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>109</td>
+<td>Retest, undecided at or above the threshold</td>
+<td>Save stands as a miss at the G3 readout, and F7 records a change and the retest date. On UTC date R the evidence owner records that the change has taken effect, naming an earlier day as its start. First opens dated on or before R are offered to the retest. The retest sample of the G3 size, of first opens dated after R, from 30 or more sharers, is read out on the fixed date: 150 saves of 369 at d = 1, which is undecided</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>First opens dated on or before R are left out, whatever day the record names. The estimate, 40.65%, is at or above 40%, so under the rule frozen at G0 the retest stands as confirmed, with no new decision; the record keeps the interval and &quot;undecided&quot;. Save no longer blocks G5. The G3 miss, the change and the retest figures stay in the record. The threshold does not change</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>B3. Rows 28, 31, 32, 37 and 74 list the join report without its owner-age band.</strong> 6.3 l.673 requires the band in the report.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 8">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Inputs</th>
+<th>FO</th>
+<th>S</th>
+<th>E</th>
+<th>J</th>
+<th>U</th>
+<th>W</th>
+<th>Wd</th>
+<th>Kn</th>
+<th>Kd</th>
+<th>Also expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>28</td>
+<td>Engaged join, just inside day 30</td>
+<td>Fixture 24; N carries C1 with credit; m0 = t0 + 30 d − 1 s</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1 A</td>
+<td>+1 N</td>
+<td>Report: T1, first-open date, band under 30, engaged, within 30 days. Timely join reports +1</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Join after only opening</td>
+<td>B1 only opened T1, with no save and no engagement; N carries C1 with credit; m0 = t0 + 10 d</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1 A</td>
+<td>+1 N</td>
+<td>C1 is in the collection without <strong>Save contact</strong> (6.3), and it is the earliest-opened carried signed card with a token, so 6.3's selection rule credits T1. Report: T1, band under 30, not engaged, within 30 days</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Join after late engagement</td>
+<td>Fixture 26; N carries C1 with credit at t0 + 8 d; m0 = t0 + 10 d</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1 A</td>
+<td>+1 N</td>
+<td>Report: T1, band under 30, not engaged, within 30 days. Not a join after engaging; share-back 0</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Two possible sources</td>
+<td>B1 first-opens T1 (A) at t0 without engaging; first-opens T4 (Bm) at t0 + 2 d and shares back 10 min later; N carries both cards with credit; m0 = t0 + 12 d</td>
+<td>+2</td>
+<td></td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1 Bm</td>
+<td>+1 N</td>
+<td>Credit to T4 under 6.3's rule: the earliest-opened carried card for which B1 sent <code>engaged</code>. None to A. Report: T4, its first-open date, band under 30, engaged, within 30 days. T4's first open is 22 days after Bm's INV-6, so the credit counts in Bm's K at every age. share-back +1 (T4)</td>
+</tr>
+<tr>
+<td>74</td>
+<td>Some cards carried</td>
+<td>B1 first-opens T1 (A) at t0 and shares back at t0 + 10 min; first-opens T4 (Bm) at t0 + 2 d without engaging. N carries only Bm's card, with credit; m0 = t0 + 12 d</td>
+<td>+2</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1 Bm</td>
+<td>+1 N</td>
+<td>Credit to T4, the earliest-opened carried card with a token. Report: T4, band under 30, not engaged, within 30 days. A's engaged first open stays in E and gets no join. share-back +1 (T1)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>B4. Row 44 does not bound receipt before the key retires.</strong> 6.3 l.673: &quot;a report under a retired key is refused&quot;. A report received after retirement would give row 39's result, not row 44's.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 9">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Inputs</th>
+<th>FO</th>
+<th>S</th>
+<th>E</th>
+<th>J</th>
+<th>U</th>
+<th>W</th>
+<th>Wd</th>
+<th>Kn</th>
+<th>Kd</th>
+<th>Also expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>44</td>
+<td>Late join report</td>
+<td>As 28, but N's app is not opened again until after the join-report deadline of N's membership week; the collector receives the report at or after that deadline and before that week's key retires, 13 weeks after the week ends</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>The credential verifies under that week's key and is spent: late join reports +1 for that week. The token is not resolved, nothing is credited, and nothing is kept per share or per member</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>B5. Row 57 and 14.4's &quot;met&quot; do not agree, and first-week maturity is missing.</strong></p>
+<ul>
+<li><strong>(b) is stricter than the text.</strong> Row 57(b) says &quot;Not reported&quot; for under 7 d + 14 d. 2.6 l.175 holds reports only until &quot;every report deadline has passed&quot;, and for save and engagement that deadline is the end of the eighth UTC date (6.3 l.667). The 14-day wait follows only from 14.4's &quot;met&quot; (l.1293).</li>
+<li><strong>&quot;Met&quot; is too short for joins.</strong> l.1293: a sample is met when &quot;every window in it has ended, plus the report lag&quot;. That falls up to 7 days short of the join deadline (week end + 14 d), which rows 57(c) and 105 and the &quot;51 days&quot; sentence rely on.</li>
+<li><strong>&quot;Met&quot; is too short for first-week sharing.</strong> It also falls short of the first-week close (week end + 21 d).</li>
+<li><strong>Fix.</strong> Make l.175 and l.1293 state one maturity rule: windows ended, and every deadline or close that applies has passed. Then replace row 57:</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 10">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Inputs</th>
+<th>FO</th>
+<th>S</th>
+<th>E</th>
+<th>J</th>
+<th>U</th>
+<th>W</th>
+<th>Wd</th>
+<th>Kn</th>
+<th>Kd</th>
+<th>Also expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>57</td>
+<td>Cohort too young</td>
+<td>(a) K at age 30, asked for before the join-report deadline of the membership week that holds the instant 60 days after the INV-6 of the cohort's youngest member. (b) A save or an engagement cohort, less than 7 d + 14 d after its last first open. (c) A join cohort, before the join-report deadline of the membership week in which its last 30-day window ends. (d) A membership week's first-week sharing, before that week's first-week count closes, 21 days after the week ends</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Not reported, and not counted toward a met sample. Fixture 96 pins (a) to the second</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>B6. Row 96's &quot;reported at it&quot; ignores the &quot;applied&quot; condition.</strong></p>
+<ul>
+<li>2.6 l.175 and 6.3 l.673: every report period waits until all timely reports &quot;have been applied&quot;.</li>
+<li>Row 96 holds only if nothing is waiting for the weekly application. New row 119 pins the waiting case.</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 11">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Inputs</th>
+<th>FO</th>
+<th>S</th>
+<th>E</th>
+<th>J</th>
+<th>U</th>
+<th>W</th>
+<th>Wd</th>
+<th>Kn</th>
+<th>Kd</th>
+<th>Also expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>96</td>
+<td>K's maturity boundary</td>
+<td>K at age 30 for A's cohort is asked for 1 s before, and exactly at, the join-report deadline of the membership week that holds the instant 60 days after the INV-6 of the cohort's youngest member, with no timely report awaiting application. In the hand check, with A alone in its cohort, that deadline is 2027-05-24T00:00:00Z</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Not reported at 2027-05-23T23:59:59Z; reported at 2027-05-24T00:00:00Z</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>B7. Row 110 assumes an interval that the job never computes.</strong> l.1295: the job &quot;first checks … that no privacy journey has failed&quot;.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 12">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Inputs</th>
+<th>FO</th>
+<th>S</th>
+<th>E</th>
+<th>J</th>
+<th>U</th>
+<th>W</th>
+<th>Wd</th>
+<th>Kn</th>
+<th>Kd</th>
+<th>Also expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>110</td>
+<td>Privacy journey failed</td>
+<td>A sample is met, and its counts would put the interval wholly above the threshold, but journey 5 or 35 failed on a build that collected part of it</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>The job makes no comparison and returns no rate, interval or outcome. Not confirmed, and the gate stays open</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>B8. Rows that rely on behaviour Draft 8 does not state.</strong></p>
+<ul>
+<li><strong>Row 67.</strong> It needs the server to return the first receipt's time for a dropped retry. 12.2 l.1118 keeps only &quot;its random request id, for 24 hours&quot;. The uncommitted working tree adds &quot;and the reply it was given&quot;.</li>
+<li><strong>Row 88.</strong> It needs the endpoint to answer a first-open report on a staff token with a time and band while counting nothing. Draft 8 never says how it replies; it needs one sentence.</li>
+<li><strong>Join credits awaiting the weekly application.</strong> 12.2 in the commit does not list what the collector holds between receipt and the weekly application (rows 84 and 117).</li>
+</ul>
+<p><strong>B9. Row 27 contradicts 6.3's hand-off flag.</strong></p>
+<ul>
+<li>Row 27 expects &quot;A retry of the hand-off carries 'not engaged'&quot;. 14.4 l.1265 supports that, because engagement ends at dispatch.</li>
+<li>6.3 l.671's flag is &quot;whether this browser engaged with it within 7 days&quot;, and a share-back at t0 + 2 d meets that.</li>
+<li>Change l.671 to &quot;whether this browser sent <code>engaged</code> for it&quot;.</li>
+</ul>
+<p><strong>B10. Journey citations do not cover what the journeys claim.</strong></p>
+<ul>
+<li><strong>Journey 35 (l.1343)</strong> claims period maturity, the applied condition and the unattributed-month rule, but cites only 58–60 and 98. Add 57, 119 and 121.</li>
+<li><strong>Journey 33 (l.1341)</strong> says &quot;a report under another week's key, or a retired one, is refused&quot;. 6.3 refuses only invalid, spent or retired credentials; a valid credential under any current week's key is assigned to that week. Change it to &quot;an unpublished key, or a retired one&quot;.</li>
+</ul>
+<p><strong>B11. The first-week close is defined differently in 14.4 and the setup.</strong></p>
+<ul>
+<li>14.4 l.1267: &quot;one report lag after the last window of the week ends&quot;.</li>
+<li>Setup: &quot;21 days after the week ends&quot;. The two agree only if &quot;last window&quot; means the latest window the week can hold.</li>
+<li>State 21 days in 14.4.</li>
+</ul>
+<hr>
+<h2 id="c-wording">C. Wording<a class="h-anchor" href="#c-wording" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Setup.</strong></p>
+<ul>
+<li><strong>t0.</strong> Define t0 as &quot;the row's first first open or, where there is none, …&quot;. In row 77 the open of TG comes first.</li>
+<li><strong>Clocks.</strong> The bullet omits the hand-off, which the page times (14.4 l.1260).</li>
+<li><strong>Calendar.</strong> Add: &quot;Rows 97, 119 and 120 give their own UTC times.&quot;</li>
+</ul>
+<p><strong>Rows.</strong></p>
+<ul>
+<li><strong>Row 102.</strong> &quot;With d = 0.02&quot; should be &quot;unclamped, d ≈ 0.021&quot;.</li>
+<li><strong>Row 104.</strong> It says &quot;the fixed G3 readout&quot;. In 14.4 &quot;the G3 readout&quot; means &quot;the first G3 readout or fallback date at which every G3 sample is met&quot;, so say &quot;a fixed G3 readout date&quot;.</li>
+<li><strong>Row 105.</strong> Name the rate (join after engaging) and the week: &quot;the membership week in which the last engaged first open's 30-day window ends&quot;.</li>
+</ul>
+<hr>
+<h2 id="d-draft-8-rules-pinned-by-no-row-and-the-rows-to-add">D. Draft 8 rules pinned by no row, and the rows to add<a class="h-anchor" href="#d-draft-8-rules-pinned-by-no-row-and-the-rows-to-add" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Unpinned rules (rules marked with a number have a row below):</p>
+<ul>
+<li>6.3:
+<ul>
+<li>A published guest card's count is deleted with the copy → row 114.</li>
+<li>A removed card cannot be credited (row 69 asserts it, but journey 37 runs no join) → row 115.</li>
+<li>&quot;If the chosen card's import does not complete, nothing is credited&quot; → row 116.</li>
+<li>The credential assigns the report to its week &quot;whatever its … receipt and processing dates&quot; → row 117.</li>
+<li>Test devices report only to the synthetic service → row 118.</li>
+<li>Reports wait until timely reports are applied → row 119.</li>
+</ul>
+</li>
+<li>14.4:
+<ul>
+<li>The Thursday rule for weeks spanning two months → row 120.</li>
+<li>Unattributed members appear only as a month's total of at least 20 unseeded new members → row 121.</li>
+<li>Zero binomial variance gives d = 1 → row 122.</li>
+<li>The four rates are read out together → row 123.</li>
+</ul>
+</li>
+<li>Retests:
+<ul>
+<li>A retest decided by its interval, confirmed or miss → row 124.</li>
+<li>A short or privacy-failed retest → row 125.</li>
+<li>The first-week branch of the frozen rule → row 126.</li>
+<li>&quot;Estimate at or above&quot; at exact equality → row 127.</li>
+<li>&quot;No decision can make a miss stand as confirmed&quot; → row 128.</li>
+</ul>
+</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 13">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Case</th>
+<th>Inputs</th>
+<th>FO</th>
+<th>S</th>
+<th>E</th>
+<th>J</th>
+<th>U</th>
+<th>W</th>
+<th>Wd</th>
+<th>Kn</th>
+<th>Kd</th>
+<th>Also expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><strong>Opening and exclusions</strong> (continued; journey 37)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>114</td>
+<td>Published guest card withdrawn</td>
+<td>B1 opens TG. G then withdraws the copy with its deletion secret, and B2 opens <code>/s/TG</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>guest-card opens +1 (TG) on B1's open, and that count is deleted with the withdrawal. B2 sees a withdrawn card, and nothing is counted</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Joins</strong> (continued; journey 38)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>115</td>
+<td>Removed card carried</td>
+<td>Fixture 69: B1 first-opens T1 at t0, removes C1 and opens T1 again. N carries C1 from B1 with credit; m0 = t0 + 10 d</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>No report: C1 holds no token or first-open time in B1, so no carried card can be credited. N's credential stays unspent</td>
+</tr>
+<tr>
+<td>116</td>
+<td>Chosen card's import fails</td>
+<td>B1 first-opens T1 (A) at t0 and shares back at t0 + 10 min, and first-opens T4 (Bm) at t0 + 2 d without engaging. N selects both cards with credit; Bm's card is imported and C1's import does not complete; m0 = t0 + 12 d</td>
+<td>+2</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>C1 is the card chosen for credit, so nothing is credited and T4 is not credited in its place: no report. share-back +1 (T1)</td>
+</tr>
+<tr>
+<td>117</td>
+<td>Report received in a later week</td>
+<td>As 28 in the hand check: N reaches INV-6 on 2027-04-14, in the membership week of 2027-04-12; the collector receives the report on 2027-04-20, in the next week, and the weekly application runs on 2027-04-26</td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1 A</td>
+<td>+1 N</td>
+<td>Timely join reports +1 for the week of 2027-04-12, whose U is 0. The weeks of receipt and of application change nothing. The credit is dated 2027-03-15, T1's first-open date</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Counters</strong> (journey 38, on the instance that holds a partner sample, as fixture 61)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>118</td>
+<td>Test device</td>
+<td>Between two snapshots of the partner counters, apps on a test device the evidence owner lists send a member-open report, a first-week report and a join report</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Each goes only to the synthetic service. No partner count, per-member result or spent-credential record differs between the snapshots</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Cohorts and reports</strong> (continued; journey 38)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>119</td>
+<td>Report awaiting application</td>
+<td>Hand-check dates, A alone in its cohort. B1 first-opens T1 at 2027-04-04T00:00:00Z without engaging; N carries C1 with credit and reaches INV-6 at 2027-05-03T12:00:00Z; N's app is next opened at 2027-05-23T23:59:59Z, when the collector receives the report; the weekly application runs on 2027-05-26</td>
+<td>+1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td>+1 A</td>
+<td>+1 N</td>
+<td>K at age 30 for A's cohort is not reported at 2027-05-24T00:00:00Z, although fixture 96's deadline has passed, because a timely report awaits application. After the application it is reported as 1 ÷ 1. The credit's band is under 30</td>
+</tr>
+<tr>
+<td>120</td>
+<td>Week spanning two months</td>
+<td>N reaches INV-6 at 2027-03-30T10:00:00Z, a Tuesday, in the membership week of 2027-03-29, whose Thursday is 2027-04-01. N signs up directly and shares nothing</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1</td>
+<td></td>
+<td>+1 N</td>
+<td>N's entry cohort for K is 2027-03, the UTC month of INV-6. In monthly figures N's week, with its new, unattributed and first-week counts, falls in 2027-04</td>
+</tr>
+<tr>
+<td>121</td>
+<td>Unattributed members in reports</td>
+<td>Month M's membership weeks hold 20 unseeded new members, 6 of them unattributed; month M′'s hold 19, 6 of them unattributed</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>M: reports show 6 unattributed as the month's total and no weekly figure. M′: reports withhold it. The evidence record shows both by membership week</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Decision rule</strong> (continued; journey 38)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>122</td>
+<td>Zero binomial variance</td>
+<td>Save: 30 sharers with 13 first opens each, every one saved (390 of 390). Engagement: 30 sharers with 13 first opens each, none engaged (0 of 390)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>The binomial variance is 0, so d is 1 by rule and no ratio is computed. Save: confirmed. Engagement: miss</td>
+</tr>
+<tr>
+<td>123</td>
+<td>Four rates read out together</td>
+<td>On a fixed G3 readout date save, engagement and first-week sharing are met and join after engaging is short. At the next fallback date all four are met</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>On the first date no rate is compared and no F7 decision is asked for; join after engaging is recorded as short. The fallback date is the G3 readout, and all four are compared there</td>
+</tr>
+<tr>
+<td>124</td>
+<td>Retest decided by its interval</td>
+<td>As 109, but the retest has 167 saves of 369; separately, 129</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>167: confirmed; the miss is cleared and save stands as confirmed. 129: a miss; G5 stays blocked, and F8 follows as in 112</td>
+</tr>
+<tr>
+<td>125</td>
+<td>Retest short or privacy-failed</td>
+<td>As 109, but (a) at the retest's fixed date the effective size is 368; (b) the retest is met, but journey 5 or 35 failed on a build that collected part of it</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>No comparison in either case. The miss stands and G5 stays blocked</td>
+</tr>
+<tr>
+<td>126</td>
+<td>First-week retest, undecided</td>
+<td>First-week sharing stands as a miss at the G3 readout; F7 records a change and the retest date; on UTC date R the evidence owner records that the change has taken effect. The retest, of 369 new members reaching INV-6 after R, is read out on the fixed date with 222 sharing (60.16%); separately, with 221 (59.89%). Both are undecided</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>222: the estimate is at or above 60%, so it stands as confirmed; no sharer floor applies. 221: below 60%, so it stands as a miss; G5 stays blocked and F8 follows</td>
+</tr>
+<tr>
+<td>127</td>
+<td>Retest estimate exactly at the threshold</td>
+<td>As 109, but the retest is read out at 370 first opens with 148 saves, exactly 40.00%</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Undecided, since the estimate is neither above nor below 40%. It is at the threshold, so it stands as confirmed</td>
+</tr>
+<tr>
+<td>128</td>
+<td>No decision confirms a miss</td>
+<td>Save is a miss at the G3 readout, 129 of 369, and an F7 decision that it stands as confirmed is entered. Later, after a retest that stands as a miss, an F8 record that save stands as confirmed is entered</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Both are refused: F7 decides only undecided results, and F8 records only the next change and the next retest's date. Save stays a miss and G5 stays blocked</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Row 125's next step depends on A6. Rows 126 (221 case) and 127 assume option (a) of A1.</p>
+<p><strong>Journey citations after these rows.</strong></p>
+<ul>
+<li>33: 28–44, 73–89 and 115–117.</li>
+<li>35: 57–60, 98, 119 and 121.</li>
+<li>36: 16 and 114.</li>
+<li>37: 1–27, 62–72 and 114.</li>
+<li>38: 28–61, 73–113 and 115–128.</li>
+</ul>
+<p><strong>Optional rows.</strong></p>
+<ul>
+<li>A hand-off that carries C1 only, after which a share-back on T3 still engages C2.</li>
+<li>The &quot;or older&quot; owner-age band.</li>
+<li>A first open exactly at INV-6.</li>
+<li>6.3's weekly key directory check: &quot;so every app can check that it was given the same key&quot; has no stated consequence. Add one sentence (for example, the app discards a credential whose key is not the directory's, and sends no report), then add a row.</li>
+<li>The 12-hour retry stop: wait for g0-status finding 2.</li>
+</ul>
+<p>The journey ranges at <code>0cf9f5b</code> are otherwise correct. The header table matches journeys 37 and 38, and journeys 32 (20, 21, 70), 33, 34 and 36 cite the right rows.</p>
+<hr>
+<h2 id="e-setup-block">E. Setup block<a class="h-anchor" href="#e-setup-block" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>Correct:</strong>
+<ul>
+<li><strong>Weeks:</strong> Monday 00:00 UTC, join deadline at week end + 14 d, late at or after it (6.3 l.673).</li>
+<li><strong>Clocks:</strong> match 14.4 l.1260, apart from the hand-off (section C).</li>
+<li><strong>Synthetic counters:</strong> match.</li>
+</ul>
+</li>
+<li><strong>Anchor checked by script:</strong>
+<ul>
+<li>2027-03-15 is a Monday.</li>
+<li>A's INV-6 falls on 2027-03-05 (Friday) and Bm's on 2027-02-23, so they are in different entry months.</li>
+<li>Fixture 28's m0 is 2027-04-14T11:59:59Z, in the week of 2027-04-12, with its deadline at 2027-05-03T00:00Z.</li>
+<li>T4's first open is 22 days after Bm's INV-6 (21 in row 78).</li>
+<li>2027-01-31 is a Sunday.</li>
+</ul>
+</li>
+<li><strong>Needs fixing:</strong>
+<ul>
+<li>Bullet 1 needs &quot;unless the row says otherwise&quot; (A2).</li>
+<li>The Counters bullet must cover S (A3).</li>
+<li>The Calendar bullet conflicts with rows 95 and 97 (A2, section C).</li>
+<li>The Joins bullet should fix the report time after an import (A4).</li>
+<li>The first-week close of 21 days needs matching 14.4 text (B11).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="f-g0-statusmd-32-and-6">F. g0-status.md §3.2 and §6<a class="h-anchor" href="#f-g0-statusmd-32-and-6" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li><strong>§4, finding 15 row and the paragraph after it.</strong> &quot;the miss rule [is] kept as instructed&quot; is not accurate (A1).</li>
+<li><strong>§3.2, which of Fable's rows changed.</strong> §3.2 says Fable's rows were changed at 95, 108, 109 and 111; the fixture file's provenance line says the same. That understates it:
+<ul>
+<li>30 of Fable's proposed rows differ from the file in Case, Inputs or Also: 27, 29, 31, 37, 38, 39, 44, 45, 49, 55, 57, 60, 61, 63, 67, 78, 84–89, 95, 96, 100, 104, 105, 108, 109, 111.</li>
+<li>Rows 7, 13, 22 and 28 were edited without a Fable row.</li>
+<li>No count cell differs from Fable.</li>
+<li>The substantive changes worth listing:
+<ul>
+<li>27: tap became confirm and dispatch.</li>
+<li>39: the retired key was added.</li>
+<li>45 and 49: the server's check at m0 + 7 d became the counting endpoint setting the result, with proof of publication.</li>
+<li>60: deletion withdrawing tokens became deleted mappings.</li>
+<li>63: &quot;share-back disabled&quot; was added.</li>
+<li>67: 24 h became 12 h.</li>
+<li>104: the fallback date was added.</li>
+<li>105: maturity is now judged by the deadline.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Provenance line, &quot;36 corrected rows&quot;.</strong> Fable's record holds 34 replacement rows in its code blocks. 36 is Fable's own summary count.</li>
+<li><strong>§3.2, &quot;the three retest outcomes (99–113)&quot;.</strong> Rows 109, 112 and 113 are three ways an undecided retest is settled. No row covers a confirmed, missed, short or privacy-failed retest.</li>
+<li><strong>§3.2, &quot;every number … matches&quot;.</strong> Confirmed, except that row 100 holds only with an even engaged spread (A5), and row 102's 0.02 is 0.0214 rounded.</li>
+<li><strong>§3.1, test devices.</strong> It lists &quot;its test devices report only to the synthetic service&quot; beside &quot;F1's exclusion list is what fixtures 13, 43 and 88 test&quot;. No fixture tests test devices (row 118).</li>
+<li><strong>§6 finding 2.</strong> The double count comes from the page stopping at 12 hours, after which a later open sends a new request id. The server's 24-hour retention is not the cause. The open question is when the page sets its flag (before sending or on reply), and rows 7 and 67 depend on it too.</li>
+<li><strong>Confirmed accurate:</strong>
+<ul>
+<li>§3.2's split of the 61 rows: 32 stood, 13 had wrong or unfilled cells, 16 rested on undefined behaviour. It matches Fable.</li>
+<li>The §3.2 statements on U, row 56 and late reports.</li>
+<li>§6 findings 1 and 3–6.</li>
+<li>§6 should add the items in A and B.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="g-recomputation">G. Recomputation<a class="h-anchor" href="#g-recomputation" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table 14">
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Recomputed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G3 sizes</td>
+<td>368.79 → 369 (save, first-week), 384.16 → 385 (engagement), 288.12 → 289 (join). At 35%: 349.59 → 350</td>
+</tr>
+<tr>
+<td>99, and 14.4's table</td>
+<td>Boundaries: 167/129, 51/26, 87/57, 240/202. Percentages: 45.26/34.96, 13.25/6.75, 30.10/19.72, 65.04/54.74. Every set of four is confirmed, undecided, undecided, miss</td>
+</tr>
+<tr>
+<td>100</td>
+<td>1,636 and 1,489 hit n(p̂ − θ)² = z²θ(1 − θ) exactly. Outcomes: confirmed, undecided, undecided, miss. Ratio 0.006–0.008</td>
+</tr>
+<tr>
+<td>101</td>
+<td>d = 1. 48.80%–58.81% at 377; 48.89%–58.73% at 390</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Ratio 0.02135, so d = 1. 39.99%–50.09%, undecided. Unclamped it would be confirmed</td>
+</tr>
+<tr>
+<td>103</td>
+<td>d = 2.558, n′ = 390.9, met. 39.16%–48.96%, undecided. As 1,000 independent first opens, confirmed. Without m/(m − 1), 2.532</td>
+</tr>
+<tr>
+<td>104</td>
+<td>d = 2.590, n′ = 154.4, short</td>
+</tr>
+<tr>
+<td>107</td>
+<td>350; confirmed from 140 (40.00%), miss up to 105 (30.00%)</td>
+</tr>
+<tr>
+<td>109 / 112</td>
+<td>40.65% / 39.30%, both undecided at d = 1</td>
+</tr>
+<tr>
+<td>New rows</td>
+<td>122: confirmed / miss. 124: 167 confirmed, 129 miss. 126: 222 and 221 both undecided. 127: 148/370 undecided at exactly 40%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Scripts are in <code>[scratchpad]/review8/</code>:</p>
+<ul>
+<li><code>rule.py</code>: exact <code>Fraction</code> arithmetic and Wilson bounds.</li>
+<li><code>newrows.py</code>: the numbers for the new rows.</li>
+<li><code>cal.py</code>: the calendar checks.</li>
+<li><code>rows.py</code>: the diff of Fable's rows against the fixture file.</li>
+</ul>
+
+    </article>
+  </main>
+  <nav class="toc-wide" aria-label="Contents"><h2 class="toc-title">Contents</h2><ol class="toc-list"><li><a href="#a-blocking-the-freeze">A. Blocking the freeze</a></li><li><a href="#b-wrong-but-not-blocking">B. Wrong, but not blocking</a></li><li><a href="#c-wording">C. Wording</a></li><li><a href="#d-draft-8-rules-pinned-by-no-row-and-the-rows-to-add">D. Draft 8 rules pinned by no row, and the rows to add</a></li><li><a href="#e-setup-block">E. Setup block</a></li><li><a href="#f-g0-statusmd-32-and-6">F. g0-status.md §3.2 and §6</a></li><li><a href="#g-recomputation">G. Recomputation</a></li></ol></nav>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p><small>© 2026 SORAMITSU</small></p>
+  </div>
+</footer>
+</body>
+</html>
