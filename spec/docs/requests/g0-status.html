@@ -15,8 +15,8 @@
 <meta name="theme-color" content="#b332e6">
 <link rel="icon" href="/favicon.ico" sizes="16x16">
 <link rel="icon" href="/brand/yuna-logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/base.css?v=8783bff">
-<link rel="stylesheet" href="/assets/docs.css?v=8783bff">
+<link rel="stylesheet" href="/assets/base.css?v=3566754">
+<link rel="stylesheet" href="/assets/docs.css?v=3566754">
 </head>
 <body class="docs">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -25,12 +25,11 @@
     <a class="brand" href="/en/"><img class="logo" src="/brand/yuna-logo.svg" alt="YUNA" width="49" height="66"><span class="brand-text"><span class="brand-name">YUNA <span lang="ja">己結</span></span><span class="brand-sub">Specification</span></span></a>
     <nav class="header-nav" aria-label="Site">
       <a href="/en/">About</a>
-      <a href="/card/?lang=en">Prototype</a>
       <a href="/" lang="ja" hreflang="ja">日本語</a>
     </nav>
   </div>
   <div class="draft-note" role="note">
-    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>8783bff</code> (2026-11-27).</p>
+    <p><strong>Working drafts.</strong> These documents are drafts under review and change often. They specify a product that is in development and not yet available. Built from commit <code>3566754</code> (2026-11-27).</p>
   </div>
 </header>
 <div class="docs-layout has-toc">
@@ -95,7 +94,7 @@ curl: (60) SSL: no alternative certificate subject name matches target host name
 <li>An input closes only on the written artifact named for it below, entered in the <a href="/spec/docs/requests/README.html#replies-and-decisions-received">replies and decisions log</a> with a copy. None of these closes an input on its own: a filing, a promise, a meeting, a plan, or an observation.</li>
 <li>An observation is evidence of the state of a network or repository on its date: a survey pass, a TLS check, a commit. It closes an input only where the input is that observation, such as a survey record.</li>
 <li>The four growth-funnel thresholds are hypotheses, and no observation of them exists. No request, reply, decision or deployment confirms them. They are tested only on samples collected from G2, at readouts fixed at G0, under 14.4: F6 at each met baseline, then F7 at the G3 readout, then, for a rate standing as a miss, a retest that clears it if it is not a miss, with F8 after any retest that is a miss.</li>
-<li>The public site deployed to <code>yuna.soramitsu.co.jp</code> on 2026-11-28 (a landing page, a guest web-card prototype with no server, and these documents) is not evidence for any input. In particular, the prototype is not the G0 web-card spike: it does not measure how long browsers keep a collection, and it has no <strong>Open in the app</strong>.</li>
+<li>The public site deployed to <code>yuna.soramitsu.co.jp</code> on 2026-11-28 (a landing page and these documents) is not evidence for any input.</li>
 </ul>
 <h2 id="1-g0-conditions-with-what-remains">1. G0 conditions, with what remains<a class="h-anchor" href="#1-g0-conditions-with-what-remains" aria-hidden="true" tabindex="-1">#</a></h2>
 <h3 id="11-the-g0-row-of-143">1.1 The G0 row of 14.3<a class="h-anchor" href="#11-the-g0-row-of-143" aria-hidden="true" tabindex="-1">#</a></h3>
@@ -151,7 +150,7 @@ curl: (60) SSL: no alternative certificate subject name matches target host name
 <td>The shell is decided by spike, and the spikes are closed: the Rust core on iOS and Android; NFC, including Android card emulation; optical carriers; push; passkey backup per platform; on-device embedding; and the web card's counting and carry-over, covering the reference browsers, the in-app browsers of LINE and the main mail apps, each Open in the app path, and the inline sizes</td>
 <td>Engineering</td>
 <td>Each spike's recorded result</td>
-<td>Open. No spike record exists. The guest web-card prototype is not one (rules above).</td>
+<td>Open. No spike record exists.</td>
 </tr>
 <tr>
 <td>7</td>
@@ -1279,7 +1278,7 @@ curl: (60) SSL: no alternative certificate subject name matches target host name
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a> · <a href="/card/?lang=en">Prototype</a></p>
+    <p>Published by SORAMITSU · <a href="/en/">YUNA</a> · <a href="/spec/">Specification</a></p>
     <p><small>© 2026 SORAMITSU</small></p>
   </div>
 </footer>
